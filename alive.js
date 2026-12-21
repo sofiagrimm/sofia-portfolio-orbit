@@ -13,7 +13,7 @@
   var css = document.createElement('style');
   css.textContent = [
     '.sg-cat{all:unset;box-sizing:border-box;position:fixed;bottom:-6px;right:26px;width:104px;height:84px;z-index:60;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1);transform:translateY(0);-webkit-tap-highlight-color:transparent}',
-    '.sg-cat.left{right:auto;left:96px}',
+    '.sg-cat.left{right:auto;left:110px}',
     '.sg-cat.duck{transform:translateY(62px)}',
     '.sg-cat.hop{animation:sgHop .5s cubic-bezier(.34,1.56,.64,1)}',
     '@keyframes sgHop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(6px) scale(1.08,.9)}55%{transform:translateY(-20px) scale(.94,1.06)}100%{transform:translateY(0) scale(1,1)}}',
