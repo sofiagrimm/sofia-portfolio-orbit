@@ -450,7 +450,7 @@ function hurdle(i) {
   const a = at(i, hw), b = at(i, -hw); addSeg(a[0], a[1], b[0], b[1], 0.14, { hurdle: true });
   paint('hop!', '400 $ "Sofia Hand"', '#c8333b', 0.6, ...at(i - 4, 0), along(i) + Math.PI);
 }
-hurdle(P.crossword.i); hurdle(P.hk.i - 22);
+hurdle(P.crossword.i); hurdle(P.hk.i + 26);
 
 // ---------- coins that tell you something ----------
 const coins = [];
@@ -644,7 +644,7 @@ function frame(now) {
   here = best;
   if (here !== lastHere) {
     lastHere = here;
-    if (here) { cardT.textContent = here.title; cardN.textContent = here.note; cardA.hidden = !here.href; if (here.href) cardA.href = here.href; card.classList.add('on'); word.textContent = here.word; play('paper'); }
+    if (here) { cardT.textContent = here.title; cardN.textContent = here.note; cardA.hidden = !here.href; if (here.href) cardA.href = here.href; card.classList.add('on'); word.textContent = here.word; play('paper'); hint(false); }
     else { card.classList.remove('on'); word.textContent = '___'; }
   }
   renderer.render(scene, camera);
