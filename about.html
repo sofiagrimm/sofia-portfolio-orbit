@@ -9,111 +9,183 @@
 <meta property="og:title" content="About | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
 <meta property="og:url" content="https://www.sofiagrimm.com/about"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcdcda">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="/paper.css">
 <style>
+/* her "Typical Combo" pin: a steel lunch tray, each compartment holding one part of her, labelled by hand */
+.combo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px 60px;align-items:start;margin-top:6px}
+.head{position:relative;margin-bottom:22px}
+.label{display:inline-block;position:relative;background:#cfd7b4;padding:.12em .5em .22em;font:400 clamp(44px,6vw,84px)/1 var(--script);color:#3c2a33;
+  transform:rotate(-2deg);clip-path:polygon(0 6%,3% 0,40% 5%,70% 0,100% 4%,98% 50%,100% 96%,62% 100%,30% 95%,0 100%,2% 52%);box-shadow:0 10px 18px -10px rgba(0,0,0,.4)}
+.label+.label{margin:-8px 0 0 18%;font-size:clamp(34px,4.6vw,64px);transform:rotate(1.5deg);background:#dfe5c7}
+h1{margin:0}
 
-.about{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:60px;align-items:start}
-.letter{padding:56px 60px 60px;transform:rotate(-.6deg)}
-.letter .tape-strip{top:-12px;left:46%}
-.letter h1{font:400 64px/1 var(--hand2);color:var(--navy);margin-bottom:26px}
-.letter p{font-size:18px;line-height:1.75;margin-bottom:16px;max-width:36em}
-.letter .sig{font:400 44px/1 var(--hand);color:var(--navy);margin-top:18px}
-.pics{display:grid;gap:44px;padding-top:30px}
-.pics .polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:44px;margin-top:80px;align-items:start}
-.icard{background:#fffefa;padding:16px 24px 26px;transform:rotate(var(--r,1deg));box-shadow:0 2px 3px rgba(20,10,4,.25),0 18px 30px -14px rgba(20,10,4,.6)}
-.icard h2{font:700 14px/30px var(--typed);border-bottom:1.5px solid #c9473d;margin-bottom:8px}
-.icard p,.icard li{font-size:15.5px;line-height:30px;background-image:repeating-linear-gradient(transparent 0 29px,#c4d6ee 29px 30px)}
-.icard ul{list-style:none}
-.icard .k{font:400 14px/30px var(--typed);color:var(--pencil)}
-.receipt{background:#f7f6f1;font:400 14px/1.7 var(--typed);color:#2a2a2a;padding:26px 24px 34px;transform:rotate(-1.5deg);max-width:420px;
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
-  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
-  filter:drop-shadow(0 16px 18px rgba(20,10,4,.45))}
-.receipt h2{font:700 16px/1.4 var(--typed);text-align:center;letter-spacing:.08em}
-.receipt .c{text-align:center}
-.receipt hr{border:0;border-top:1.5px dashed #888;margin:12px 0}
-.receipt li{list-style:none;display:flex;gap:8px}
-.receipt li span:first-child{flex:1}
-.receipt li span:last-child{white-space:nowrap}
-.sticky{background:#f6e27a;padding:26px 24px;transform:rotate(2deg);box-shadow:0 14px 18px -8px rgba(20,10,4,.5)}
-.sticky h2{font:400 34px/1 var(--hand);color:var(--navy);margin-bottom:8px}
-.sticky p{font:400 22px/1.3 var(--hand2);color:#2d2a40}
-@media (max-width:900px){.about{grid-template-columns:1fr}.pics{grid-template-columns:1fr 1fr;gap:28px}.letter{padding:40px 26px 40px}.letter h1{font-size:50px}}
-@media (max-width:520px){.pics{grid-template-columns:1fr}}
+.tray{position:relative;aspect-ratio:16/11;border-radius:26px;padding:3.2%;
+  background:linear-gradient(135deg,#e9ecef 0%,#b7bcc2 22%,#eef0f2 45%,#a9aeb5 70%,#dfe2e6 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.25),0 30px 50px -22px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.cells{display:grid;height:100%;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3.4%}
+.cell{position:relative;border-radius:18px;container-type:inline-size;
+  background:linear-gradient(160deg,#c3c8ce,#dfe2e6 40%,#b5bac1);box-shadow:inset 0 6px 12px rgba(0,0,0,.28),inset 0 -2px 0 rgba(255,255,255,.7)}
+.cell.big{grid-row:1/3}
+.cell img{position:absolute;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+.tag{position:absolute;z-index:3;background:#fbfaf3;padding:.18em .55em .26em;font:400 clamp(14px,1.5vw,21px)/1 var(--hand);letter-spacing:-.02em;color:#1d1b1a;
+  transform:rotate(var(--r,-3deg));box-shadow:0 3px 6px rgba(0,0,0,.25);white-space:nowrap}
+.scrap{position:absolute;background:#fffdf6;font:400 clamp(13px,1.4vw,20px)/1.25 var(--hand);letter-spacing:-.02em;padding:.6em .8em;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
+.ask{position:absolute;right:-2%;bottom:-6%;z-index:4;background:#f4c3d6;padding:.2em .6em .3em;font:400 clamp(26px,3.2vw,44px)/1 var(--script);color:#3c2a33;transform:rotate(-4deg);box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
 
+/* the receipt: honors, rung up */
+.receipt{position:relative;background:#fbfaf6;padding:30px 26px 34px;font:400 14px/1.5 var(--label);color:#2a2725;transform:rotate(2deg);
+  box-shadow:0 2px 3px rgba(0,0,0,.18),0 26px 40px -20px rgba(0,0,0,.55);
+  -webkit-mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;margin-top:10px}
+.receipt h2{font:500 15px/1.3 var(--label);letter-spacing:.2em;text-align:center}
+.receipt .sub{text-align:center;font:400 18px/1.3 var(--hand);margin:4px 0 14px}
+.receipt ul{list-style:none;border-top:1px dashed #9a948c;border-bottom:1px dashed #9a948c;padding:10px 0}
+.receipt li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:3px 0}
+.receipt li span{flex:1}
+.receipt li b{font-weight:400;white-space:nowrap}
+.receipt .tot{display:flex;justify-content:space-between;margin-top:10px;font-weight:500}
+.receipt .ty{text-align:center;font:400 22px/1 var(--hand);margin-top:16px}
+.receipt .tape{left:40%;top:-12px}
+
+/* the letter */
+.letter{position:relative;max-width:720px;margin:90px 0 0 6%;background:#fffdf8;padding:46px 52px 40px;transform:rotate(-.8deg);
+  box-shadow:0 2px 3px rgba(0,0,0,.18),0 30px 50px -24px rgba(0,0,0,.55)}
+.letter .tape{left:-26px;top:20px;--r:-38deg}
+.letter p{font-size:19px;line-height:1.65;margin-bottom:1em}
+.letter .hi{font:400 46px/1 var(--script);margin-bottom:.4em}
+.letter .sig{font:400 40px/1 var(--script);text-align:right;margin:0}
+
+/* the menu board: education, leadership, languages */
+.menu{max-width:1000px;margin:90px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 70px}
+.menu h2{font:400 44px/1 var(--script);color:var(--plum);margin:28px 0 12px}
+.menu dl{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline}
+.menu dt{font:500 19px/1.4 var(--serif)}
+.menu dt::after{content:""}
+.menu .dots{border-bottom:2px dotted rgba(29,27,26,.35);transform:translateY(-.3em)}
+.menu dd{font:400 19px/1.4 var(--hand);letter-spacing:-.02em;color:var(--soft);text-align:right}
+.menu p{font-size:18px;line-height:1.6}
+.menu .wide{grid-column:1/-1}
+
+@media (max-width:860px){
+  .combo{grid-template-columns:1fr}
+  .tray{transform:none}
+  .letter{margin:60px 0 0;padding:34px 24px 30px}
+  .letter .tape{left:40%;top:-12px;--r:-4deg}
+  .menu{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <a class="dymo" href="index.html" aria-label="Sofia Grimm, back to the desk">SOFIA GRIMM</a>
-  <nav class="tapes" aria-label="Site"><ul><li><a href="about.html" aria-current="page">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+  <a class="name" href="/" aria-label="Sofia Grimm, back to the title page">SOFIA<i>Grimm</i></a>
+  <nav aria-label="Site"><ul class="trk">
+    <li><a href="/research" data-sfx-hover="paper"><b>01</b>research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper"><b>02</b>projects</a></li>
+    <li><a href="/crossword" data-sfx-hover="paper"><b>03</b>crossword</a></li>
+    <li><a href="/about" aria-current="page" data-sfx-hover="paper"><b>04</b>about</a></li>
+    <li><a href="/lab/" data-sfx-hover="paper"><b>05</b>the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper"><b>06</b>contact</a></li>
+  </ul></nav>
 </header>
 <main id="main">
-<div class="about">
-  <article class="letter paper">
-    <span class="tape-strip" aria-hidden="true"></span>
-    <h1>Hi, I'm Sofia!</h1>
-    <p>I grew up in Hong Kong, moved to Chicago at fourteen for high school, and now study Molecular Biophysics &amp; Biochemistry at Yale, with a second major in Ethics, Politics &amp; Economics. I like problems that are half science and half policy.</p>
-    <p>I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics. Right now I'm in the Higley Lab at Yale School of Medicine, studying how locus coeruleus axons degenerate in PPT1-deficient mice and what that means for norepinephrine in Parkinson's disease. I'm also a Biomedical Engineering Innovation Fellow on PCDD, a drug deactivation device at Yale Engineering, where I lead the HPLC work. And I spend a lot of time in the archives with the Harvey Cushing Brain Tumor Registry.</p>
-    <p>Outside the lab I consult, build, and write. I'm Vice President of Yale Healthcare Consulting Collective and Print Managing Editor of the Yale Undergraduate Law Journal. I speak English, Chinese, Spanish, and Latin.</p>
-    <p class="sig">Sofia</p>
-  </article>
-  <div class="pics">
-    <figure class="polaroid" style="--r:3deg"><img src="img/photos/lab-desk.webp" alt="Sofia at a computer in a lab with instruments and freezers" width="640" height="480" loading="lazy"><figcaption>back at the desk</figcaption></figure>
-    <figure class="polaroid" style="--r:-4deg"><img src="img/photos/chalkboard.webp" alt="A chalkboard covered in chemistry notes" width="640" height="480" loading="lazy"><figcaption>a full chalkboard</figcaption></figure>
-    <figure class="polaroid" style="--r:2deg"><img src="img/photos/atrium.webp" alt="A tall atrium with trees and hanging flags" width="480" height="640" loading="lazy"><figcaption>the atrium</figcaption></figure>
+<div class="combo">
+  <section aria-labelledby="t">
+    <div class="head"><h1 id="t"><span class="label">Sofia's</span><br><span class="label">Typical Combo</span></h1></div>
+    <div class="tray" role="img" aria-label="A steel lunch tray holding Sofia's headshot, a photo of her pipetting, a bundle of archive case files, a playing card she drew, a scrap with hello in four languages, and a line of Python.">
+      <div class="cells">
+        <div class="cell big">
+          <img src="/img/stickers/headshot-cut.webp" alt="" width="690" height="682" style="left:4%;bottom:0;width:96%">
+          <span class="tag" style="left:8%;top:8%;--r:-4deg">the main</span>
+        </div>
+        <div class="cell">
+          <img src="/img/stickers/me-bench.webp" alt="" width="565" height="740" style="left:22%;top:-10%;height:118%;width:auto">
+          <span class="tag" style="right:6%;bottom:10%;--r:3deg">wet lab</span>
+        </div>
+        <div class="cell">
+          <img src="/img/desk/case-files.webp" alt="" width="541" height="418" style="left:6%;top:14%;width:88%">
+          <span class="tag" style="left:8%;bottom:8%;--r:-2deg">420 case files</span>
+        </div>
+        <div class="cell">
+          <img src="/img/stickers/cKspade.webp" alt="" width="287" height="390" style="left:30%;top:8%;height:84%;width:auto;transform:rotate(-8deg)">
+          <span class="tag" style="left:6%;bottom:8%;--r:-5deg">drew the deck</span>
+        </div>
+        <div class="cell">
+          <p class="scrap" style="left:9%;top:12%;transform:rotate(3deg)">hello<br>你好<br>hola<br>salve</p>
+          <p class="scrap" style="right:7%;bottom:12%;transform:rotate(-4deg);font-family:var(--label);font-size:clamp(11px,1.1vw,15px)">import torch</p>
+        </div>
+      </div>
+      <p class="ask">Is This All of Me?</p>
+    </div>
+  </section>
+
+  <aside class="receipt" aria-labelledby="hon">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="hon">HONORS &amp; AWARDS</h2>
+    <p class="sub">sofia grimm, new haven ct</p>
+    <ul>
+      <li><span>Rising Leadership Award, Dwight Hall at Yale</span><b>2026</b></li>
+      <li><span>Dean's Research Fellowship, Yale College</span><b>2026</b></li>
+      <li><span>3rd Place Overall, HackDartmouth XI</span><b>2026</b></li>
+      <li><span>Best Solo Hack, YHack</span><b>2026</b></li>
+      <li><span>Gold, Hispanic Heritage Youth Award</span><b>2025</b></li>
+      <li><span>Illinois State Scholar</span><b>2025</b></li>
+      <li><span>National Merit Finalist</span><b>2025</b></li>
+      <li><span>National Honorable Mention, NCWIT Aspirations in Computing</span><b>2024, 2025</b></li>
+      <li><span>Gold, Presidential Service Award</span><b>2024</b></li>
+      <li><span>RISE Global Finalist, Schmidt Futures &amp; Rhodes Trust</span><b>2023</b></li>
+      <li><span>Fan Favorite, Chicago Cubs STEAM Fair</span><b>2023</b></li>
+      <li><span>CCIR STEM Scholarship &amp; Spotlight Scholar</span><b>2023</b></li>
+    </ul>
+    <p class="tot"><span>items</span><span>12</span></p>
+    <p class="ty">thank you, come again</p>
+  </aside>
+</div>
+
+<article class="letter">
+  <span class="tape" aria-hidden="true"></span>
+  <p class="hi">Hi, I'm Sofia!</p>
+  <p>I grew up in Hong Kong, moved to Chicago at fourteen for high school, and now study Molecular Biophysics &amp; Biochemistry at Yale, with a second major in Ethics, Politics &amp; Economics. I like problems that are half science and half policy.</p>
+  <p>I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics. Right now I'm in the Higley Lab at Yale School of Medicine, studying how locus coeruleus axons degenerate in PPT1-deficient mice and what that means for norepinephrine in Parkinson's disease. I'm also a Biomedical Engineering Innovation Fellow on PCDD, a drug deactivation device at Yale Engineering, where I lead the HPLC work. And I spend a lot of time in the archives with the Harvey Cushing Brain Tumor Registry.</p>
+  <p>Outside the lab I consult, build, and write. I'm Vice President of Yale Healthcare Consulting Collective and Print Managing Editor of the Yale Undergraduate Law Journal. I speak English, Chinese, Spanish, and Latin.</p>
+  <p class="sig">Sofia</p>
+</article>
+
+<section class="menu" aria-label="Education, leadership and languages">
+  <div>
+    <h2>education</h2>
+    <dl>
+      <dt>Yale University</dt><span class="dots"></span><dd>class of 2029</dd>
+    </dl>
+    <p>B.S. Molecular Biophysics &amp; Biochemistry<br>Second major: Ethics, Politics &amp; Economics<br>GPA 3.82</p>
+    <h2>certifications</h2>
+    <p>IBM Data Science Professional<br>Microsoft &amp; QubitxQubit Intensive Quantum Winter School</p>
   </div>
-</div>
-
-<div class="row">
-  <section class="icard" style="--r:-1deg" aria-labelledby="ed"><h2 id="ed">EDUCATION</h2>
-    <p>Yale University, class of 2029</p><p>B.S. Molecular Biophysics &amp; Biochemistry</p><p>Second major: Ethics, Politics &amp; Economics</p><p class="k">GPA 3.82</p>
-    <p class="k">certifications</p><p>IBM Data Science Professional</p><p>Microsoft &amp; QubitxQubit Intensive Quantum Winter School</p>
-  </section>
-  <section class="icard" style="--r:1.2deg" aria-labelledby="ld"><h2 id="ld">LEADERSHIP</h2>
-    <ul><li>President, Yale Alzheimer's Buddies</li><li>Vice President, Yale Healthcare Consulting Collective</li><li>Deputy Events Director, Yale College Council</li><li>Print Managing Editor, Yale Undergraduate Law Journal</li><li>Short-Take Editor, Yale Global Health Review</li></ul>
-  </section>
-  <section class="icard" style="--r:-.5deg" aria-labelledby="lg"><h2 id="lg">LANGUAGES</h2>
-    <p>English, native</p><p>Chinese, fluent</p><p>Spanish, heritage</p><p>Latin, working</p>
-    <p class="k">and for computers</p><p>Python, PyTorch, TensorFlow, SQL, JavaScript, NetLogo</p>
-  </section>
-</div>
-
-<div class="row">
-  <section class="receipt" aria-labelledby="hn">
-    <h2 id="hn">HONORS &amp; AWARDS</h2>
-    <p class="c">sofia grimm, new haven ct</p>
-    <hr>
-    <ul>
-      <li><span>Rising Leadership Award, Dwight Hall at Yale</span><span>2026</span></li>
-      <li><span>Dean's Research Fellowship, Yale College</span><span>2026</span></li>
-      <li><span>3rd Place Overall, HackDartmouth XI</span><span>2026</span></li>
-      <li><span>Best Solo Hack, YHack</span><span>2026</span></li>
-    </ul>
-    <hr>
-    <ul>
-      <li><span>Gold, Hispanic Heritage Youth Award</span><span>2025</span></li>
-      <li><span>Illinois State Scholar</span><span>2025</span></li>
-      <li><span>National Merit Finalist</span><span>2025</span></li>
-      <li><span>National Honorable Mention, NCWIT Aspirations in Computing</span><span>2024, 2025</span></li>
-      <li><span>Gold, Presidential Service Award</span><span>2024</span></li>
-      <li><span>RISE Global Finalist, Schmidt Futures &amp; Rhodes Trust</span><span>2023</span></li>
-      <li><span>Fan Favorite, Chicago Cubs STEAM Fair</span><span>2023</span></li>
-      <li><span>CCIR STEM Scholarship &amp; Spotlight Scholar</span><span>2023</span></li>
-    </ul>
-    <hr>
-    <p class="c">items: 12</p>
-  </section>
-  <section class="sticky" aria-labelledby="sk"><h2 id="sk">in the lab, and out of it</h2>
-    <p>proteomics, mass spec, neuroscience, PCR, IHC, perfusions, genetics, capillary zone electrophoresis, liquid chromatography, machine learning. also ethics, policy, consulting, global affairs.</p>
-  </section>
-</div>
+  <div>
+    <h2>leadership</h2>
+    <dl>
+      <dt>Yale Alzheimer's Buddies</dt><span class="dots"></span><dd>president</dd>
+      <dt>Yale Healthcare Consulting Collective</dt><span class="dots"></span><dd>vice president</dd>
+      <dt>Yale College Council</dt><span class="dots"></span><dd>deputy events director</dd>
+      <dt>Yale Undergraduate Law Journal</dt><span class="dots"></span><dd>print managing editor</dd>
+      <dt>Yale Global Health Review</dt><span class="dots"></span><dd>short-take editor</dd>
+    </dl>
+    <h2>languages</h2>
+    <dl>
+      <dt>English</dt><span class="dots"></span><dd>native</dd>
+      <dt>Chinese</dt><span class="dots"></span><dd>fluent</dd>
+      <dt>Spanish</dt><span class="dots"></span><dd>heritage</dd>
+      <dt>Latin</dt><span class="dots"></span><dd>working</dd>
+    </dl>
+  </div>
+  <div class="wide">
+    <h2>in the lab, and out of it</h2>
+    <p>Proteomics, mass spec, neuroscience, PCR, IHC, perfusions, genetics, capillary zone electrophoresis, liquid chromatography, machine learning. Also ethics, policy, consulting, global affairs. For computers: Python, PyTorch, TensorFlow, SQL, JavaScript, NetLogo.</p>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
@@ -121,6 +193,6 @@
   <a href="https://github.com/sofiagrimm">github</a>
   <span>41.3083° N, 72.9279° W</span>
 </footer>
-<script src="gh.js"></script>
+<script src="/sfx.js"></script>
 </body>
 </html>
