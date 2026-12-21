@@ -62,8 +62,8 @@ a{color:inherit;text-decoration:none}
 .c3 .k{left:13%;transform:rotate(-11deg)}.c3 .j{left:43%;transform:rotate(9deg);bottom:17%}
 .c3 .cr{right:8%;top:5%;font:400 calc(var(--cs)*.16)/1 var(--script);color:#fff}
 .c4{background:#efe9dc}
-.c4 .cr{left:9%;top:6%;font:italic 500 calc(var(--cs)*.1)/1.05 var(--serif);color:#111}
-.mini{position:absolute;left:14%;right:14%;bottom:9%;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#111;border:2px solid #111}
+.c4 .cr{left:0;right:0;top:5%;text-align:center;white-space:nowrap;font:italic 500 calc(var(--cs)*.085)/1 var(--serif);color:#111}
+.mini{position:absolute;left:19%;right:19%;bottom:7%;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#111;border:2px solid #111}
 .mini i{aspect-ratio:1;background:#f6f2e8;display:grid;place-items:center;font:500 calc(var(--cs)*.07)/1 var(--label);font-style:normal;text-transform:uppercase}
 .mini i.b{background:#111}
 .c5{background:#ef7fb4}
@@ -149,7 +149,7 @@ a{color:inherit;text-decoration:none}
       c.style.setProperty('--sh', '0 1px 1px rgba(0,0,0,.28),' + (3 * sh) + 'px ' + (9 * sh) + 'px ' + (14 * sh) + 'px -4px rgba(0,0,0,.32)');
       put(c, v[0], v[1], v[2], v[2]);
       var cx = v[0] + v[2] / 2, cy = v[1] + v[2] / 2, a = Math.atan2(cy - d[1], cx - d[0]);
-      if (C.nums) put($('n' + i), C.nums[i][0], C.nums[i][1]); else put($('n' + i), d[0] + C.numR * 1.18 * Math.cos(a) - 8, d[1] + C.numR * 1.18 * Math.sin(a) - 14);
+      if (C.nums) put($('n' + i), C.nums[i][0], C.nums[i][1]); else put($('n' + i), d[0] + C.numR * .9 * Math.cos(a) - 8, d[1] + C.numR * .9 * Math.sin(a) - 14);
     });
     var sl = C.sleeve; put($('sleeve'), sl[0], sl[1], sl[2], sl[3]);
     var t = $('tracks'); t.style.setProperty('--fs', C.tracks[2] + 'px'); put(t, C.tracks[0], C.tracks[1], sl[2] - 2 * C.tracks[0]);
