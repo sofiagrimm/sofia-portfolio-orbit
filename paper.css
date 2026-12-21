@@ -53,3 +53,19 @@ main{max-width:1320px;margin:0 auto;padding:30px 32px 0}
 /* one look for every object: an ink outline and a flat offset shadow, like a sticker */
 .ink{border:var(--line);box-shadow:5px 6px 0 var(--pop)}
 html,body{overflow-x:clip}
+
+/* one header for every page (Dec 21 2026), after the framed portfolio pins on her board:
+   her name centred as the wordmark, four tracks either side, no numbers */
+.top{max-width:none;margin:0;padding:24px 44px 0;display:block;position:relative}
+.top .name{position:absolute;left:50%;top:16px;transform:translateX(-50%);white-space:nowrap;font-size:34px}
+.top .name i{font-size:30px}
+.top nav{width:100%}
+.top .trk{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:0 20px;padding-top:6px}
+.top .trk li:nth-child(4){margin-right:auto}
+.top .trk a{font-size:clamp(17px,1.35vw,21px)}
+@media (max-width:1100px){
+  .top{padding:18px 22px 0;text-align:center}
+  .top .name{position:static;transform:none;display:inline-block}
+  .top .trk{flex-wrap:wrap;justify-content:center;gap:0 14px;padding-top:10px}
+  .top .trk li:nth-child(4){margin-right:0}
+}

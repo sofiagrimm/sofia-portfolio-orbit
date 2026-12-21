@@ -146,3 +146,10 @@ art, a flat tint shape, a pastel ground, a faint second pass off register, the s
 The screenshots of earlier site versions are real records, so they stay, but print as two-colour riso
 (after her risograph pins): dark tones in one ink (cobalt #2346a8, berry #9c1f33 or green #28603a, rotating),
 light tones in the pastel paper, the same inks as the research covers. No dark photographic patches on the page.
+
+## One site, not eight (Dec 21 2026)
+Sofia: "not cohesive". A fresh critic and her saved framed-portfolio pins (Yasmeen Afifi on the grokathon board; measured cream #ebe4d1, olive #7f8a40, rose #d8929f, powder #c0d0df) agreed: every track had its own paper, two pages had no header, and titles used five systems.
+- One sheet: the home page's blush grid (#fdeaf1, pink 30px grid) on every page. Track colours live only in objects.
+- One mat: a 14px oxblood (#6e1a24) frame around the viewport on every page (8px on phones), with a wobbled ink edge. Oxblood comes from the card backs and the felt. The card room's felt sits inside it.
+- One header: "SOFIA Grimm" centred, four tracks left, four right, no numbers. The card room uses it in cream; the home page keeps SOFIA as the hero and shows the right half (about, the lab, contact, the world) in the same spot.
+- One title system: serif caps + script subtitle (RESEARCH / where I've been, ABOUT / all of the above). Crossword keeps its small centred caps by request.

@@ -2,21 +2,19 @@
    Colours measured from her saved Pinterest pins (Dec 2026): the blush Yale pin, the gingham frame,
    the striped "welcome to my journal" wallpaper, the pink walls, the olive playlist site, Capri lemons. */
 html[data-page] body{background-attachment:fixed!important}
-/* home: blush, pink grid (the Yale pin #fdedf2) */
-html[data-page="home"] body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
-/* research: blue lab-notebook graph paper, a darker line every fifth square */
-html[data-page="research"] body{background-color:#e9f1fb!important;background-image:linear-gradient(rgba(37,88,146,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(37,88,146,.22) 1px,transparent 1px),linear-gradient(rgba(37,88,146,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(37,88,146,.09) 1px,transparent 1px)!important;background-size:150px 150px,150px 150px,30px 30px,30px 30px!important}
-/* travel: Capri lemon paper with cobalt ruling */
-html[data-page="travel"] body{background-color:#fcf1c4!important;background-image:linear-gradient(rgba(42,79,168,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(42,79,168,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
-/* crossword: sage, from the olive playlist site */
-html[data-page="crossword"] body{background-color:#e7edda!important;background-image:linear-gradient(rgba(86,94,74,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(86,94,74,.2) 1px,transparent 1px)!important;background-size:30px 30px!important}
-/* about: the striped journal wallpaper */
-html[data-page="about"] body{background-color:#fde9f1!important;background-image:repeating-linear-gradient(90deg,#fde9f1 0 22px,#f8d3e1 22px 44px)!important;background-size:auto!important}
-/* lab: lilac graph paper (glitter eyeshadow pins) */
-html[data-page="lab"] body{background-color:#efe9fa!important;background-image:linear-gradient(rgba(108,82,176,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(108,82,176,.18) 1px,transparent 1px)!important;background-size:30px 30px!important}
-/* contact: the pink wall she keeps pinning */
-html[data-page="contact"] body{background-color:#f592bd!important;background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px)!important;background-size:30px 30px!important}
+/* ONE SHEET (Dec 21 2026). Every track used to have its own paper (blue, lemon, sage, lilac, stripes, hot pink),
+   so the eight pages read as eight sites. Now every page is the home page's blush grid sheet inside one oxblood mat,
+   after the framed-sheet portfolio pins on her grokathon board (Yasmeen Afifi: one frame, one sheet, ~4 colours).
+   Tracks keep their colour only in their objects (cabinet, globe, phone, glassware). */
+html[data-page]:not([data-page="projects"]):not([data-page="world"]) body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
 html[data-page="contact"] .foot,html[data-page="contact"] .foot a{color:#1d1b1a}
+/* the mat: oxblood, from the card backs and the felt, with a wobbly ink line where it meets the sheet */
+html{--mat:#6e1a24;--matw:14px}
+.sg-frame{position:fixed;inset:0;z-index:590;pointer-events:none;border:var(--matw) solid var(--mat)}
+.sg-frame::after{content:"";position:absolute;inset:-1px;border:2px solid #1d1b1a;border-radius:3px;filter:url(#sgFrameWob)}
+html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) body{padding:var(--matw)}
+html[data-page="world"] .sg-frame{display:none}
+@media (max-width:720px){html{--matw:8px}}
 /* projects: the card room. One big hand-inked felt (img/felt-red.webp, drawn by work/felt.py): a wobbling
    printed lattice and a suit in every diamond, after the suit-pattern fabric pin. No glow. */
 html[data-page="projects"]{background:#7a2d27!important}html[data-page="projects"] body{background:transparent!important}

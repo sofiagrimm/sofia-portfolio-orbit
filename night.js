@@ -12,7 +12,7 @@
   // the sky itself (stars, constellations, clouds and grass) unless the page already draws one
   if (!document.querySelector('script[src$="sky.js"]') && !document.body.hasAttribute('data-own-sky')) { var s = document.createElement('script'); s.src = root + 'sky.js'; document.body.appendChild(s); }
   // the menu: ./home ./about ... in pen
-  var links = document.querySelectorAll('nav[aria-label="Site"] a, .nav-links a');
+  var links = document.querySelectorAll('nav[aria-label="Site"]:not(.top nav) a, .nav-links a');
   for (var i = 0; i < links.length; i++) {
     var a = links[i], t = a.textContent.trim().toLowerCase().replace(/&/g, 'and').replace(/\s+/g, a.textContent.trim().toLowerCase() === 'sofia is' ? '-' : '');
     if (t.indexOf('./') !== 0) a.textContent = './' + t;

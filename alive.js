@@ -47,6 +47,12 @@
     '@media print{.sg-cat,.sg-bub{display:none}}'
   ].join('\n');
   document.head.appendChild(css);
+  // the mat around every page (grounds.css .sg-frame), with its own wobble filter for the inked edge
+  if (!document.querySelector('.sg-frame')) {
+    var fr = document.createElement('div'); fr.className = 'sg-frame'; fr.setAttribute('aria-hidden', 'true');
+    fr.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="sgFrameWob"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>';
+    document.body.appendChild(fr);
+  }
 
   // ---------- the cat ----------
   var HINTS = {
