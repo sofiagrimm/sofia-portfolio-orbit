@@ -81,3 +81,21 @@ Every main page is one object from her own boards, set on the same crumpled pape
 
 Shared pieces live in `paper.css`: the name (SOFIA in Garamond + Grimm in Pinyon), the numbered handwritten menu, the paper background, tape, footer.
 Type: EB Garamond for titles and body, Pinyon Script for one accent per page, Jost only for tiny labels, Sofia Hand for anything a person would write by hand.
+
+## The look, as of Dec 21, 2026: one notebook, inked
+
+Every page sits on the same paper: cream `#fdf6ee` with a pink 30px lab-notebook grid.
+Everything placed on it is drawn like a sticker: a 2.5px ink line (`#1d1b1a`) and a flat offset
+shadow in pink `#f6c3d6` or blue `#bcd9ef`, never a soft blur. Drawings are single-ink line art
+that "boils" (an feTurbulence seed changes every ~130ms; off for reduced motion). 3D scenes
+(the world, the brick table) use toon shading with three tones and an ink hull outline, so they
+read as the same clipart.
+
+Type: EB Garamond for titles and body, Pinyon Script for one flourish per heading, Sofia Hand
+(her own handwriting) for notes, menus and labels, Jost only for tiny numbers.
+
+Sound: Kenney CC0 effects (sfx/), one quiet public-domain piano piece per section (music/),
+previewed when hovering a menu link. See sfx/CREDITS.txt and music/CREDITS.txt.
+
+Tracks on the title page: 01 researcher, 02 archivist, 03 traveller, 04 builder, 05 puzzler,
+06 all of the above. Site menu: research, projects, travel, crossword, about, the lab, contact, the world.
