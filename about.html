@@ -87,8 +87,19 @@ h1{margin:0}
 .ask{border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 #1d1b1a}
 .receipt{border-left:2.5px solid #1d1b1a;border-right:2.5px solid #1d1b1a;border-top:2.5px solid #1d1b1a;box-shadow:none;filter:drop-shadow(6px 7px 0 var(--pop))}
 .letter{border:2.5px solid #1d1b1a;box-shadow:8px 9px 0 var(--pop)}
+/* the receipt carries every fact now; the letter is a napkin */
+.receipt h3{font:500 12px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;margin:14px 0 4px;color:#5d5852}
+.receipt ul{padding:6px 0}
+.receipt .ex{font-size:13px;line-height:1.5;margin:4px 0 0;border-bottom:1px dashed #9a948c;padding-bottom:10px}
+.receipt{grid-row:1 / span 2;grid-column:2}
+@media (max-width:860px){.receipt{grid-row:auto;grid-column:auto}.letter{margin:20px 0 0}}
+.receipt li{align-items:flex-start!important}
+.letter{max-width:560px;margin:10px 0 0 6%;padding:34px 40px 30px;background-image:repeating-linear-gradient(45deg,transparent 0 10px,rgba(239,127,180,.06) 10px 20px)}
+.cell .rz{position:absolute;inset:8% 10% 22% 10%;display:block}
+.cell .rz svg{display:block;width:100%;height:100%;border:2px solid #1d1b1a;transform:rotate(-2deg)}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -109,18 +120,18 @@ h1{margin:0}
 <div class="combo">
   <section aria-labelledby="t">
     <div class="head"><h1 id="t"><span class="label">Sofia's</span><br><span class="label">Typical Combo</span></h1></div>
-    <div class="tray" role="img" aria-label="A steel lunch tray holding Sofia's headshot, a photo of her pipetting, a bundle of archive case files, a playing card she drew, a scrap with hello in four languages, and a line of Python.">
+    <div class="tray" role="img" aria-label="A steel lunch tray holding Sofia's headshot, a drawing of a neuron and a lab mouse, a drawing of tied archive case files, a playing card she drew, a scrap with hello in four languages, and a line of Python.">
       <div class="cells">
         <div class="cell big">
           <img src="/img/stickers/headshot-cut.webp" alt="" width="690" height="682" style="left:4%;bottom:0;width:96%">
           <span class="tag" style="left:8%;top:8%;--r:-4deg">the main</span>
         </div>
         <div class="cell">
-          <img src="/img/stickers/me-bench.webp" alt="" width="565" height="740" style="left:22%;top:-10%;height:118%;width:auto">
+          <span class="rz"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#eef2fb"/><g filter="url(#rwob)"><g transform="translate(45 58) scale(1.1) translate(-45 -58)"><circle cx="46" cy="46" r="30" fill="#cddcf5"/></g><g transform="translate(45 58) scale(1.1) translate(-45 -58)" fill="none" stroke="#2346a8" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 44 q4 -6 10 -2 q5 5 0 10 q-6 4 -10 -2 q-2 -3 0 -6z"/><circle cx="45" cy="46" r="1.6"/><path d="M50 50 Q60 58 64 70 Q67 79 75 84 M64 70 q6 -2 9 2 M69 78 q-1 5 3 8"/><path d="M41 42 Q34 32 24 30 M34 33 q-2 -6 -8 -8 M40 51 Q32 58 26 56 M32 56 q-4 4 -2 9 M48 41 Q50 30 58 24 M53 31 q6 -2 8 2"/><path d="M18 92 Q20 84 30 84 Q40 84 42 90 Q43 94 38 95 L22 95 Q17 95 18 92z"/><circle cx="21" cy="84" r="3.2"/><circle cx="25" cy="83" r="2.6"/><path d="M42 92 q8 2 10 -4"/><circle cx="20.5" cy="88" r=".5"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(45 58) scale(1.1) translate(-45 -58)" fill="none" stroke="#2346a8" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 44 q4 -6 10 -2 q5 5 0 10 q-6 4 -10 -2 q-2 -3 0 -6z"/><circle cx="45" cy="46" r="1.6"/><path d="M50 50 Q60 58 64 70 Q67 79 75 84 M64 70 q6 -2 9 2 M69 78 q-1 5 3 8"/><path d="M41 42 Q34 32 24 30 M34 33 q-2 -6 -8 -8 M40 51 Q32 58 26 56 M32 56 q-4 4 -2 9 M48 41 Q50 30 58 24 M53 31 q6 -2 8 2"/><path d="M18 92 Q20 84 30 84 Q40 84 42 90 Q43 94 38 95 L22 95 Q17 95 18 92z"/><circle cx="21" cy="84" r="3.2"/><circle cx="25" cy="83" r="2.6"/><path d="M42 92 q8 2 10 -4"/><circle cx="20.5" cy="88" r=".5"/></g></g></g></svg></span>
           <span class="tag" style="right:6%;bottom:10%;--r:3deg">wet lab</span>
         </div>
         <div class="cell">
-          <img src="/img/desk/case-files.webp" alt="" width="541" height="418" style="left:6%;top:14%;width:88%">
+          <span class="rz"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#fbeaea"/><g filter="url(#rwob)"><g><path d="M12 108 L12 44 Q12 16 45 16 Q78 16 78 44 L78 108Z" fill="#f1c4cc"/></g><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g><g transform="translate(.6 .45)" opacity=".42"><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g></g></g></svg></span>
           <span class="tag" style="left:8%;bottom:8%;--r:-2deg">420 case files</span>
         </div>
         <div class="cell">
@@ -136,70 +147,32 @@ h1{margin:0}
     </div>
   </section>
 
+  <article class="letter">
+  <span class="tape" aria-hidden="true"></span>
+  <p class="hi">Hi, I'm Sofia!</p>
+  <p>I grew up in Hong Kong, moved to Chicago at fourteen for high school, and now study Molecular Biophysics &amp; Biochemistry at Yale. I like problems that are half science and half policy.</p>
+  <p class="sig">Sofia</p>
+</article>
   <aside class="receipt" aria-labelledby="hon">
     <span class="tape" aria-hidden="true"></span>
-    <h2 id="hon">HONORS &amp; AWARDS</h2>
-    <p class="sub">sofia grimm, new haven ct</p>
-    <ul>
-      <li><span>Rising Leadership Award, Dwight Hall at Yale</span><b>2026</b></li>
-      <li><span>Dean's Research Fellowship, Yale College</span><b>2026</b></li>
-      <li><span>3rd Place Overall, HackDartmouth XI</span><b>2026</b></li>
-      <li><span>Best Solo Hack, YHack</span><b>2026</b></li>
-      <li><span>Gold, Hispanic Heritage Youth Award</span><b>2025</b></li>
-      <li><span>Illinois State Scholar</span><b>2025</b></li>
-      <li><span>National Merit Finalist</span><b>2025</b></li>
-      <li><span>National Honorable Mention, NCWIT Aspirations in Computing</span><b>2024, 2025</b></li>
-      <li><span>Gold, Presidential Service Award</span><b>2024</b></li>
-      <li><span>RISE Global Finalist, Schmidt Futures &amp; Rhodes Trust</span><b>2023</b></li>
-      <li><span>Fan Favorite, Chicago Cubs STEAM Fair</span><b>2023</b></li>
-      <li><span>CCIR STEM Scholarship &amp; Spotlight Scholar</span><b>2023</b></li>
-    </ul>
-    <p class="tot"><span>items</span><span>12</span></p>
+    <h2 id="hon">SOFIA'S</h2>
+    <p class="sub">new haven ct, order #2029</p>
+    <h3>the order</h3>
+    <ul><li><span>Yale University</span><b>2029</b></li><li><span>B.S. Molecular Biophysics &amp; Biochemistry</span><b></b></li><li><span>2nd major: Ethics, Politics &amp; Economics</span><b></b></li><li><span>GPA</span><b>3.82</b></li></ul>
+    <h3>add-ons</h3>
+    <ul><li><span>Yale Alzheimer's Buddies</span><b>president</b></li><li><span>Yale Healthcare Consulting Collective</span><b>vice president</b></li><li><span>Yale College Council</span><b>deputy events</b></li><li><span>Yale Undergraduate Law Journal</span><b>print m.e.</b></li><li><span>Yale Global Health Review</span><b>short-take ed.</b></li></ul>
+    <h3>sides</h3>
+    <ul class="sides"><li><span>English</span><b>native</b></li><li><span>Chinese</span><b>fluent</b></li><li><span>Spanish</span><b>heritage</b></li><li><span>Latin</span><b>working</b></li></ul>
+    <h3>honors</h3>
+    <ul><li><span>Rising Leadership Award, Dwight Hall at Yale</span><b>2026</b></li><li><span>Dean's Research Fellowship, Yale College</span><b>2026</b></li><li><span>3rd Place Overall, HackDartmouth XI</span><b>2026</b></li><li><span>Best Solo Hack, YHack</span><b>2026</b></li><li><span>Gold, Hispanic Heritage Youth Award</span><b>2025</b></li><li><span>Illinois State Scholar</span><b>2025</b></li><li><span>National Merit Finalist</span><b>2025</b></li><li><span>National Honorable Mention, NCWIT Aspirations in Computing</span><b>2024, 2025</b></li><li><span>Gold, Presidential Service Award</span><b>2024</b></li><li><span>RISE Global Finalist, Schmidt Futures &amp; Rhodes Trust</span><b>2023</b></li><li><span>Fan Favorite, Chicago Cubs STEAM Fair</span><b>2023</b></li><li><span>CCIR STEM Scholarship &amp; Spotlight Scholar</span><b>2023</b></li></ul>
+    <h3>extras</h3>
+    <p class="ex">IBM Data Science Professional; Microsoft &amp; QubitxQubit Quantum Winter School. Python, PyTorch, TensorFlow, SQL, JavaScript, NetLogo.</p>
+    <p class="tot"><span>items</span><span>25</span></p>
     <p class="ty">thank you, come again</p>
   </aside>
 </div>
 
-<article class="letter">
-  <span class="tape" aria-hidden="true"></span>
-  <p class="hi">Hi, I'm Sofia!</p>
-  <p>I grew up in Hong Kong, moved to Chicago at fourteen for high school, and now study Molecular Biophysics &amp; Biochemistry at Yale, with a second major in Ethics, Politics &amp; Economics. I like problems that are half science and half policy.</p>
-  <p>I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics. Right now I'm in the Higley Lab at Yale School of Medicine, studying how locus coeruleus axons degenerate in PPT1-deficient mice and what that means for norepinephrine in Parkinson's disease. I'm also a Biomedical Engineering Innovation Fellow on PCDD, a drug deactivation device at Yale Engineering, where I lead the HPLC work. And I spend a lot of time in the archives with the Harvey Cushing Brain Tumor Registry.</p>
-  <p>Outside the lab I consult, build, and write. I'm Vice President of Yale Healthcare Consulting Collective and Print Managing Editor of the Yale Undergraduate Law Journal. I speak English, Chinese, Spanish, and Latin.</p>
-  <p class="sig">Sofia</p>
-</article>
 
-<section class="menu" aria-label="Education, leadership and languages">
-  <div>
-    <h2>education</h2>
-    <dl>
-      <dt>Yale University</dt><span class="dots"></span><dd>class of 2029</dd>
-    </dl>
-    <p>B.S. Molecular Biophysics &amp; Biochemistry<br>Second major: Ethics, Politics &amp; Economics<br>GPA 3.82</p>
-    <h2>certifications</h2>
-    <p>IBM Data Science Professional<br>Microsoft &amp; QubitxQubit Intensive Quantum Winter School</p>
-  </div>
-  <div>
-    <h2>leadership</h2>
-    <dl>
-      <dt>Yale Alzheimer's Buddies</dt><span class="dots"></span><dd>president</dd>
-      <dt>Yale Healthcare Consulting Collective</dt><span class="dots"></span><dd>vice president</dd>
-      <dt>Yale College Council</dt><span class="dots"></span><dd>deputy events director</dd>
-      <dt>Yale Undergraduate Law Journal</dt><span class="dots"></span><dd>print managing editor</dd>
-      <dt>Yale Global Health Review</dt><span class="dots"></span><dd>short-take editor</dd>
-    </dl>
-    <h2>languages</h2>
-    <dl>
-      <dt>English</dt><span class="dots"></span><dd>native</dd>
-      <dt>Chinese</dt><span class="dots"></span><dd>fluent</dd>
-      <dt>Spanish</dt><span class="dots"></span><dd>heritage</dd>
-      <dt>Latin</dt><span class="dots"></span><dd>working</dd>
-    </dl>
-  </div>
-  <div class="wide">
-    <h2>in the lab, and out of it</h2>
-    <p>Proteomics, mass spec, neuroscience, PCR, IHC, perfusions, genetics, capillary zone electrophoresis, liquid chromatography, machine learning. Also ethics, policy, consulting, global affairs. For computers: Python, PyTorch, TensorFlow, SQL, JavaScript, NetLogo.</p>
-  </div>
-</section>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
@@ -208,5 +181,6 @@ h1{margin:0}
   <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script src="/sfx.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>
