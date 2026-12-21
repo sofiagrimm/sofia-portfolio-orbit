@@ -115,15 +115,15 @@ const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return
 
 function notFoundPage() {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not on the shelf | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="/site.css">
-<style>.lost{max-width:620px;margin-top:64px;transform:rotate(-.8deg)}.lost h1{font:400 clamp(30px,5vw,44px)/1.15 var(--display);margin:22px 0 4px}</style>
+<title>Fell off the desk | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gochi+Hand&family=Libre+Caslon+Text&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="/desk.css">
+<style>.lost{max-width:560px;margin:70px auto 0;padding:44px 48px 48px;background:#f6e27a;transform:rotate(-3deg);box-shadow:0 18px 24px -10px rgba(20,10,4,.55)}
+.lost h1{font:400 52px/1 var(--hand2);color:var(--navy);margin-bottom:14px}.lost p{font:400 26px/1.25 var(--hand2);color:#2d2a40}</style>
 </head><body>
-<header class="site-head"><a class="site-name" href="/">Sofia Grimm</a>
-<nav class="site-nav" aria-label="Site"><ul><li><a href="/about">about</a></li><li><a href="/research">research</a></li><li><a href="/projects">projects</a></li><li><a href="/lab/">lab</a></li><li><a href="/contact">contact</a></li></ul></nav></header>
-<main id="main"><article class="card lost"><p class="callno">404</p><h1>Not on the shelf.</h1>
-<p class="where">Nothing is filed at this address.</p><p>Try the <a href="/">front page</a>, or one of the drawers above.</p></article></main>
+<header class="top"><a class="dymo" href="/">SOFIA GRIMM</a>
+<nav class="tapes" aria-label="Site"><ul><li><a href="/about">about</a></li><li><a href="/research">research</a></li><li><a href="/projects">projects</a></li><li><a href="/lab/">lab</a></li><li><a href="/contact">contact</a></li></ul></nav></header>
+<main id="main"><div class="lost"><h1>this one fell off the desk.</h1><p>nothing lives at this address. go <a href="/">back to the desk</a>, or pick a label up there.</p></div></main>
 </body></html>`;
 }
 const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });
