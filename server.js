@@ -134,7 +134,7 @@ function notFoundPage() {
   <div class="code">404</div>
   <h1>this page drifted out of orbit</h1>
   <p>Nothing lives at this address. Try one of these instead:</p>
-  <nav aria-label="Site"><a href="/">./home</a><a href="/about">./about</a><a href="/research">./research</a><a href="/projects">./projects</a><a href="/lab/">./lab</a><a href="/contact">./contact</a></nav>
+  <nav aria-label="Site"><a href="/about">./about</a><a href="/research">./research</a><a href="/projects">./projects</a><a href="/lab/">./lab</a><a href="/contact">./contact</a></nav>
 </main><script src="/night.js"></script></body></html>`;
 }
 const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });

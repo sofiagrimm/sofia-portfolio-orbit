@@ -52,6 +52,7 @@ the coordinates line `41.3083° N 72.9279° W`.
 
 ## Structure
 
-Menu, on every page, in this order: home, about, research, projects, lab, contact.
+Menu, on every page, in this order: about, research, projects, lab, contact. Five items, no more
+(Impeccable's working-memory rule). Her name, top left, is the way home.
 Experiments live under `/lab/` and are listed on `lab/index.html`. A new experiment gets a
 thumbnail in `img/lab/` and a polaroid on that page, never its own top-level menu item.
