@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Sofia Grimm</title>
+  <meta name="description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+  <meta property="og:title" content="Projects | Sofia Grimm"><meta property="og:description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
+  <meta property="og:url" content="https://www.sofiagrimm.com/projects"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Reenie+Beanie&display=swap">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;min-height:100%;background:#060d18;font-family:'Inter',sans-serif;color:#e9f0ff;overflow-x:hidden;}
+    canvas{display:block;position:fixed;inset:0;z-index:0}
+    .nebula{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 50% 35% at 20% 60%,rgba(30,70,170,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 30% at 80% 30%,rgba(20,80,190,.07) 0%,transparent 70%),radial-gradient(ellipse 50% 44% at 50% 50%,rgba(15,35,110,.05) 0%,transparent 65%);}
+
+    /* ── NAV ── */
+    /* the pool table (z 500) used to sit over the menu, leaving no way off this page */
+    nav{position:fixed;top:0;left:0;right:0;z-index:520;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;}
+    .nav-name{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:28px;font-weight:300;font-style:italic;letter-spacing:.06em;color:rgba(220,232,255,.9);text-decoration:none;white-space:nowrap;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-links a{font-size:13px;font-weight:400;letter-spacing:.13em;text-transform:uppercase;color:rgba(160,190,255,.5);text-decoration:none;padding:7px 16px;border-radius:4px;transition:color .25s,background .25s;}
+    .nav-links a:hover,.nav-links a.active{color:rgba(220,235,255,.9);background:rgba(100,140,255,.08);}
+    .nav-links .divider{color:rgba(100,130,200,.2);font-size:13px;user-select:none;}
+
+    /* ── PAGE ── */
+    .page{position:relative;z-index:10;max-width:960px;margin:0 auto;padding:110px 32px 100px;}
+    .page-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(160,185,255,.45);margin-bottom:20px;}
+    .page-title{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:54px;font-weight:300;line-height:1.08;color:#eef3ff;margin-bottom:14px;}
+    .page-title em{font-style:italic;color:rgba(190,210,255,.85);}
+    .page-subtitle{font-size:13px;font-weight:300;color:rgba(160,190,255,.40);letter-spacing:.06em;margin-bottom:36px;}
+    .rule{width:48px;height:1px;background:linear-gradient(90deg,rgba(140,170,255,.4),transparent);margin-bottom:44px;}
+
+    /* ── GRID — 4 col desktop, 2 col tablet, 1 col mobile ── */
+    .memory-grid{--cw:clamp(170px,17.5vw,232px);position:relative;height:calc(var(--cw)*1.4 + 110px);margin-top:max(40px,calc(50vh - (var(--cw)*1.4 + 110px)/2 - 110px))}
+    @media(max-width:760px){.memory-grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}}
+    
+
+    /* ── MOBILE NAV ── */
+    @media(max-width:600px){
+      nav{padding:0 20px;height:56px;}
+      .nav-name{font-size:22px;}
+      .nav-links a{font-size:11px;padding:6px 10px;letter-spacing:.08em;}
+      .nav-links .divider{display:none;}
+      .page{padding:80px 18px 80px;}
+      .page-title{font-size:36px;}
+    }
+
+    /* ── CARDS ── */
+    @keyframes cardEntrance{0%{opacity:0;transform:translateY(28px) scale(0.93);}100%{opacity:1;transform:translateY(0) scale(1);}}
+    @keyframes idleFloat{0%,100%{transform:translateY(0px);}50%{transform:translateY(-5px);}}
+    .card-scene{aspect-ratio:3/4;perspective:900px;cursor:pointer;opacity:0;animation:cardEntrance .6s cubic-bezier(.22,1,.36,1) forwards;}
+    .card-scene.floating{animation:idleFloat 4.5s ease-in-out infinite;}
+    .card-scene.revealed{cursor:pointer;}
+    .card-flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1);border-radius:14px;will-change:transform;}
+    .card-scene.flipped .card-flipper{transform:rotateY(180deg);}
+    .card-face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
+    .card-back{background:#0a1230;border:1px solid rgba(130,155,255,.18);display:flex;align-items:center;justify-content:center;transition:box-shadow .22s,border-color .22s;}
+    .card-scene:not(.flipped):hover .card-back,.card-scene.revealed:hover .card-back{box-shadow:0 14px 44px rgba(100,130,255,.30),0 0 0 1px rgba(160,185,255,.20);border-color:rgba(160,185,255,.38);}
+    .card-back svg{width:100%;height:100%;position:absolute;inset:0;}
+    @keyframes shimmerSweep{0%{transform:translateX(-120%) rotate(22deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateX(220%) rotate(22deg);opacity:0;}}
+    .card-back .cb-shimmer{position:absolute;top:0;left:0;width:28%;height:100%;background:linear-gradient(90deg,transparent 0%,rgba(200,215,255,0.11) 50%,transparent 100%);animation:shimmerSweep 4.2s ease-in-out infinite;pointer-events:none;z-index:2;}
+    @keyframes auroraWash{0%{background-position:0% 50%;opacity:0.07;}50%{background-position:100% 50%;opacity:0.13;}100%{background-position:0% 50%;opacity:0.07;}}
+    .card-back .cb-aurora{position:absolute;inset:0;border-radius:14px;background:linear-gradient(120deg,rgba(100,130,255,0),rgba(160,100,255,0.2),rgba(80,180,255,0.15),rgba(100,130,255,0));background-size:300% 300%;animation:auroraWash 6s ease-in-out infinite;pointer-events:none;z-index:1;}
+    @keyframes burstRing{0%{transform:scale(0.5);opacity:0.7;}100%{transform:scale(2.2);opacity:0;}}
+    .card-back .cb-burst{position:absolute;width:60%;padding-top:60%;top:50%;left:50%;margin-top:-30%;margin-left:-30%;border-radius:50%;border:1.5px solid rgba(180,200,255,0.6);pointer-events:none;z-index:3;opacity:0;}
+    .bursting .cb-burst{animation:burstRing .55s cubic-bezier(.22,1,.36,1) forwards;}
+    @keyframes suitPulse{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:.82;transform:scale(1.08);}}
+    @keyframes cornerTwinkle{0%,100%{opacity:.55;}35%{opacity:.92;}65%{opacity:.30;}}
+    @keyframes borderGlow{0%,100%{stroke-opacity:.20;}50%{stroke-opacity:.58;}}
+    @keyframes particleDrift{0%{transform:translateY(0) translateX(0) scale(1);opacity:.65;}33%{transform:translateY(-7px) translateX(4px) scale(1.4);opacity:1;}66%{transform:translateY(5px) translateX(-4px) scale(.7);opacity:.45;}100%{transform:translateY(0) translateX(0) scale(1);opacity:.65;}}
+    @keyframes frameRotate{to{transform:rotate(360deg);}}
+    @keyframes orbitRing{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes orbitRingRev{from{transform:rotate(0deg);}to{transform:rotate(-360deg);}}
+    .card-front{background:rgba(6,14,44,.92);border:1px solid rgba(120,150,240,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:rotateY(180deg);padding:14px 14px 12px;display:flex;flex-direction:column;gap:5px;box-shadow:0 16px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(200,210,255,.05);}
+    .fr-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(140,175,255,.6);font-weight:500;}
+    .fr-date{font-size:11px;letter-spacing:.10em;color:rgba(140,165,220,.45);margin-top:0;}
+    .fr-rule{width:32px;height:1px;background:linear-gradient(90deg,rgba(150,170,255,.35),transparent);margin:2px 0;}
+    .fr-title{font-family:'Inter',serif;font-size:clamp(15px,1.7vw,20px);font-weight:300;line-height:1.2;color:#ddeeff;}
+    .fr-body{font-size:11.5px;font-weight:300;line-height:1.60;color:rgba(195,215,255,.60);flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;}
+    .fr-link{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(160,195,255,.60);text-decoration:none;border-bottom:1px solid rgba(140,180,255,.18);align-self:flex-start;transition:color .2s;margin-top:2px;}
+    .fr-link:hover{color:rgba(210,225,255,.9);}
+    #cardPopupFlipper .fr-body{-webkit-line-clamp:unset;overflow:visible;}
+    #cardPopupOverlay{position:fixed;inset:0;z-index:100;background:rgba(4,8,28,0);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:background .35s ease;}
+    #cardPopupOverlay.visible{background:rgba(4,8,28,0.72);pointer-events:auto;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+    #cardPopupInner{position:relative;width:min(320px,78vw);aspect-ratio:3/4;perspective:900px;opacity:0;transform:scale(0.45) translateY(30px);filter:blur(6px);transition:opacity .50s cubic-bezier(.22,1,.36,1),transform .50s cubic-bezier(.22,1,.36,1),filter .50s cubic-bezier(.22,1,.36,1);}
+    #cardPopupOverlay.visible #cardPopupInner{opacity:1;transform:scale(1) translateY(0);filter:blur(0px);}
+    #cardPopupInner.dismissing{opacity:0;transform:scale(0.45) translateY(30px);filter:blur(6px);transition:opacity .36s cubic-bezier(.55,0,.45,1),transform .36s cubic-bezier(.55,0,.45,1),filter .36s cubic-bezier(.55,0,.45,1);}
+    #cardPopupClose{position:absolute;top:-16px;right:-16px;width:36px;height:36px;background:rgba(12,22,80,0.90);border:1px solid rgba(150,175,255,0.35);border-radius:50%;color:rgba(210,225,255,0.90);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:background .18s,color .18s,transform .18s,box-shadow .18s;backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.5);}
+    #cardPopupClose:hover{background:rgba(80,100,220,0.60);color:#fff;transform:scale(1.15) rotate(90deg);box-shadow:0 6px 28px rgba(80,120,255,.4);}
+    #cardPopupFlipper{cursor:pointer;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1);border-radius:14px;will-change:transform;}
+    #cardPopupFlipper.flipped{transform:rotateY(180deg);}
+
+
+    /* taped ace of clubs poster */
+    .page{position:relative}
+    .poster-card{position:absolute;right:clamp(10px,4vw,60px);top:calc(50vh + (var(--cwg,232px)*1.4 + 110px)/2 + 80px);width:clamp(150px,15vw,190px);transform:rotate(5deg);z-index:12;filter:drop-shadow(0 12px 16px rgba(30,0,0,.5));margin:0}
+    .poster-card svg{display:block;width:100%;height:auto}
+    .poster-card{position:absolute}
+    .poster-base{position:absolute;inset:0}.poster-base svg{width:100%;height:100%}
+    .poster-ink{position:relative}
+    @media(max-width:760px){.poster-card{position:relative;right:auto;top:auto;width:150px;margin:0 auto 18px;transform:rotate(4deg)}}
+    .feltprint{position:absolute;left:50%;bottom:22%;width:100vw;transform:translateX(-50%);z-index:30;pointer-events:none}
+    @media(max-width:760px){.feltprint{display:none}}
+    /* ── shuffle deck ── */
+    .deck-wrap{display:flex;align-items:center;gap:22px;margin:60px 0 26px;position:relative}
+    .deck-wrap .poster-card{position:relative;right:auto;top:auto;margin-left:auto;flex:none}
+    .deck{position:relative;width:clamp(110px,10vw,150px);aspect-ratio:5/7;border:0;background:none;padding:0;cursor:pointer;rotate:-10deg;flex:0 0 auto}
+    .deck .back{position:absolute;inset:0;display:block;border-radius:6px;box-shadow:0 1px 0 #cfccc4,0 2px 3px rgba(0,0,0,.35)}
+    .deck .back svg{display:block;width:100%;height:100%}
+    .deck .b1{translate:0 8px}.deck .b2{translate:1px 6px}.deck .b3{translate:2px 4px}.deck .b4{translate:2px 2px}.deck .b5{translate:3px 0;box-shadow:0 10px 18px rgba(0,0,0,.45)}
+    .deck:hover .b5,.deck:focus-visible .b5{translate:3px -6px}
+    .deck:focus-visible{outline:3px solid #9cc0ff;outline-offset:8px;border-radius:8px}
+    .deck .back{transition:translate .25s ease}
+    @keyframes cutLeft{0%,100%{transform:none}40%{transform:translateX(-62%) rotate(-10deg)}60%{transform:translateX(-62%) rotate(-10deg)}}
+    @keyframes cutRight{0%,100%{transform:none}40%{transform:translateX(62%) rotate(10deg)}60%{transform:translateX(62%) rotate(10deg)}}
+    .deck-label{font-family:'Reenie Beanie',cursive;font-size:34px;line-height:1;color:#f1ecdc;transform:rotate(-3deg)}
+    .card-scene.drawn .card-back{box-shadow:0 0 0 3px #f3b6c8,0 22px 40px rgba(0,0,0,.55)}
+    @media (prefers-reduced-motion:reduce){.deck.shuffling .back{animation:none}}
+    /* ── HAND-PAINTED PLAYING CARDS ── */
+    .card-scene{aspect-ratio:5/7;position:absolute;left:var(--x);top:var(--y);width:var(--cw,clamp(140px,17vw,180px));
+      rotate:var(--r);transform-origin:50% 120%;translate:0 0;transition:translate .3s cubic-bezier(.2,.8,.2,1);z-index:var(--z)}
+    .card-scene:hover,.card-scene:focus-visible{translate:0 -28px;z-index:20;outline:none}
+    .card-scene:focus-visible .card-back{box-shadow:0 0 0 3px #9cc0ff,0 16px 30px rgba(0,0,0,.5)}
+    @media(max-width:760px){
+      .card-scene{position:relative;left:auto;top:auto;width:100%;rotate:var(--rm);transform-origin:50% 50%}
+      .card-scene:hover,.card-scene:focus-visible{translate:0 -8px}
+    }
+    .card-face{border-radius:12px}
+    .card-flipper{border-radius:12px}
+    .card-back{background:transparent;border:0;box-shadow:0 10px 22px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35);display:block;border-radius:14px}
+    .card-scene:not(.flipped):hover .card-back,.card-scene.revealed:hover .card-back{box-shadow:0 22px 40px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.35);border:0}
+    .card-back .cb-aurora,.card-back .cb-shimmer,.card-back .cb-burst{display:none}
+    .card-back svg{position:absolute;inset:0;width:100%;height:100%}
+    #cardPopupInner{aspect-ratio:5/7}
+    .card-front{background:radial-gradient(ellipse at 30% 20%,#fbf7ee 0%,#f3ecdd 70%,#e9e0cc 100%);border:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+      padding:20px 20px 16px;gap:6px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.35);border-radius:12px}
+    .fr-tag{font-family:'Reenie Beanie',cursive;font-size:20px;line-height:1;letter-spacing:0;text-transform:none;color:#8a3d52;font-weight:400}
+    .fr-date{font-family:'Reenie Beanie',cursive;font-size:18px;line-height:1;letter-spacing:0;color:#8a7f6e}
+    .fr-rule{width:40px;height:2px;background:#f3b6c8;margin:4px 0}
+    .fr-title{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,2vw,26px);line-height:1.08;color:#24306b}
+    .fr-body{font-family:'Inter',monospace;font-size:11.5px;line-height:1.55;color:#3b342b}
+    .fr-link{font-family:'Reenie Beanie',cursive;font-size:21px;letter-spacing:0;text-transform:none;color:#24306b;border-bottom:1px solid #24306b55}
+    .fr-link:hover{color:#16204f}
+    .fr-road{position:absolute;right:0;top:0;bottom:0;width:27%;height:100%;border-radius:0 12px 12px 0;pointer-events:none}
+    .card-front:has(.fr-road) > :not(.fr-road){margin-right:25%}
+    .card-front:has(.fr-road) .fr-body{font-size:11px;line-height:1.5}
+    #cardPopupClose{background:#f3ecdd;color:#2b2620;border:0}
+    #cardPopupClose:hover{background:#fff;color:#2b2620;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+    @media (prefers-reduced-motion:reduce){.card-scene{animation:none;opacity:1;transition:none}.card-flipper{transition:none}}
+    .coords{position:fixed;bottom:32px;left:48px;z-index:20;font-size:10px;letter-spacing:.18em;color:rgba(110,130,190,.28);font-weight:300;pointer-events:none;}
+    @media(max-width:600px){.coords{display:none;}}
+  /* decorative playing cards scattered across the page, like a table */
+  body{position:relative}
+  #table{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none;overflow:hidden}
+  #cardframe{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:hidden}
+  #cardframe .fc{position:absolute}
+  #cardframe .rast,#table .pc .rast,.poster-base .rast{border-radius:6.4%/4.6%;box-shadow:0 6px 12px rgba(30,0,0,.45)}
+  #cardframe .fc svg{display:block;width:100%;height:auto}
+  #table .pc{position:absolute;opacity:1}
+  #table .pc svg{display:block;width:100%;height:auto}
+
+    /* red felt card table */
+    html,body{background:#6e1f22}
+    body{background:transparent !important}
+    html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:
+      radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255,140,120,.10) 0%, transparent 60%),
+      radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(30,0,4,.55) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+      linear-gradient(160deg,#842a2c,#6e1f22 55%,#5a1719)}
+    .page-eyebrow{color:rgba(255,226,214,.6)}
+    .page-title{color:#fff6ee}.page-title em{color:#f6c9cf}
+    .page-subtitle{color:rgba(255,226,214,.65)}
+    .rule{background:linear-gradient(90deg,rgba(255,226,214,.5),transparent)}
+    .nav-links a{color:rgba(255,226,214,.65)}
+    .nav-links a:hover,.nav-links a.active{color:#fff6ee;background:rgba(255,255,255,.08)}
+    .nav-links .divider{color:rgba(255,226,214,.25)}
+    .nav-name{color:#fff6ee}
+    .coords{color:rgba(255,226,214,.35)}
+
+    /* keep cards solid: only one face is ever painted, so nothing shows through */
+    .card-face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+    .card-scene:not(.flipped) .card-front{visibility:hidden}
+    .card-scene.flipped .card-back{visibility:hidden}
+    #cardPopupFlipper .card-front{visibility:hidden;transition:visibility 0s .32s}
+    #cardPopupFlipper.flipped .card-front{visibility:visible}
+    #cardPopupFlipper.flipped .card-back{visibility:hidden;transition:visibility 0s .32s}
+    .card-back svg rect:first-of-type{fill-opacity:1}
+
+    /* cards in the hand are flat (no 3D), so overlapping cards can never poke through each other;
+       the turn-over is a quick squash-and-swap instead */
+    .memory-grid .card-flipper{transform-style:flat;transition:none;transform:none !important}
+    .memory-grid .card-face{-webkit-backface-visibility:visible;backface-visibility:visible}
+    .memory-grid .card-front{transform:none}
+    .memory-grid .card-scene,.memory-grid .card-flipper{isolation:isolate}
+    @media(min-width:1200px){.page{min-height:1750px}}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    /* chips you can pick up: the page box lets clicks through to the table except on its own controls */
+    .page{pointer-events:none}
+    .page .card-scene,.page .deck,.page a,.page button{pointer-events:auto}
+    #table .stack{pointer-events:auto;cursor:grab}
+    #table .chip{transform-box:view-box}
+    #table .dice{pointer-events:auto;cursor:pointer}
+    #table .dice:focus{outline:none}#table .dice:focus-visible{outline:2px solid #f3d38a}
+    /* ten tabs: keep them on one line on laptop widths */
+  .nav-links a{white-space:nowrap}
+  @media (max-width:1400px){.nav-links a{padding:7px 10px;letter-spacing:.1em}}
+  @media (max-width:1240px){.nav-links a{padding:6px 7px;font-size:12px;letter-spacing:.07em}.nav-links .divider{display:none}}
+</style>
+  <style>
+    /* six tabs: let the nav scroll sideways on small screens instead of spilling off */
+    @media (max-width:640px){
+      .nav-links{overflow-x:auto;max-width:calc(100vw - 120px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .nav-links::-webkit-scrollbar{display:none}
+      .nav-links a{flex-shrink:0}
+    }
+    /* low, warm casino light: dark corners over the felt */
+    body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;
+      background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 45%,rgba(20,4,4,.55) 100%),linear-gradient(180deg,rgba(10,2,2,.25),transparent 30%)}
+    body::after{will-change:transform}
+    #cardframe,#table,#arch{contain:layout paint}
+    .card-scene{will-change:transform}
+    .rast{display:block;width:100%;height:auto;aspect-ratio:250/350;-webkit-user-drag:none;user-select:none}
+    #cornerSpill{position:absolute;top:84px;right:10px;width:300px;z-index:3;pointer-events:none;filter:drop-shadow(-10px 14px 18px rgba(0,0,0,.45))}
+    #cornerSpill svg{display:block;width:100%;height:auto}
+    #cornerSpill .spill-dice{position:absolute;left:2%;top:46%;width:34%;pointer-events:none}
+    #cornerSpill .stack{pointer-events:auto;cursor:grab}
+    #cornerSpill .spill-dice .dice{pointer-events:auto;cursor:pointer}
+    #cornerSpill .dice:focus{outline:none}#cornerSpill .dice:focus-visible{outline:2px solid #f3d38a}
+    html,body{overflow-x:clip}
+    .chipset{position:relative;width:100%;aspect-ratio:140/120}
+    .chipset .stack{position:absolute;will-change:transform;contain:layout style}
+    .chipset .chip{position:absolute;display:block;height:auto;-webkit-user-drag:none;user-select:none}
+    .chipset .cshadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0))}
+    #table .tuckbox{pointer-events:auto;cursor:grab;touch-action:none}
+    #table .tuckbox.held{cursor:grabbing}
+    #table .tuckbox:focus-visible{outline:2px solid #f3d38a;outline-offset:6px}
+    #table .tuckbox svg{position:relative;z-index:1}
+    #table .tuckpop{position:absolute;left:12%;top:4%;width:76%;z-index:0;pointer-events:none}
+    .sstack{pointer-events:auto;cursor:pointer}
+    .deck-wrap,.feltprint{user-select:none;-webkit-user-select:none}
+    #cardframe .fc.movable,#table .pc.movable{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+    #cardframe .fc.held,#table .pc.held{cursor:grabbing;z-index:5}
+    .movable.held .rast{box-shadow:0 22px 30px rgba(20,0,0,.5);scale:1.05;transition:scale .15s,box-shadow .15s}
+    .movable .rast{transition:scale .2s,box-shadow .2s}
+    @media (max-width:760px){#cardframe .fc.movable{touch-action:auto}}
+    #spot i,#spot b{position:absolute;pointer-events:none}
+    /* the dark of the room: everything away from the lamp dims, smoothly */
+    #spot .shade{z-index:8;background:radial-gradient(var(--rw) var(--rh) at var(--cx) var(--cy),transparent 0%,transparent 50%,rgba(14,2,3,.3) 78%,rgba(10,1,2,.58) 125%,rgba(8,0,1,.7) 200%)}
+    /* light falling on the cloth: lifts and warms what's under it */
+    #spot .pool{z-index:9;border-radius:50%;mix-blend-mode:soft-light;background:radial-gradient(closest-side,rgba(255,232,190,.95),rgba(255,214,160,.65) 45%,rgba(255,200,140,.22) 75%,rgba(255,190,130,0) 100%)}
+    #spot .hot{z-index:9;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,205,.10),rgba(255,236,205,0));filter:blur(8px)}
+    /* the cone of light in the air: very faint, soft-edged, brightest near the lamp */
+    #spot .cone{z-index:9;clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);opacity:.55;
+      background:linear-gradient(180deg,rgba(255,238,205,.11),rgba(255,232,195,.045) 55%,rgba(255,230,190,0) 100%);
+      -webkit-mask:linear-gradient(90deg,transparent 0%,#000 30%,#000 70%,transparent 100%);mask:linear-gradient(90deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+    /* dust drifting through the light */
+    #spot b{z-index:9;width:3px;height:3px;border-radius:50%;background:rgba(255,240,215,.55);filter:blur(.6px);animation:dust 16s linear infinite}
+    @keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translate(22px,70px);opacity:0}}
+    @media (prefers-reduced-motion:reduce){#spot b{animation:none;opacity:.35}}
+    /* the cards in the light read a touch brighter and cast deeper shadows */
+    @media(min-width:760px){#memoryGrid .card-scene{filter:brightness(1.04) drop-shadow(0 22px 18px rgba(12,0,0,.5))}}
+    #table .traychips{position:absolute;left:30%;top:-6%;width:70%;transform:rotate(18deg)}
+    /* thirteen tabs: tighter on laptops so the menu stays on one line */
+  @media (max-width:1700px){.nav-links a{padding:6px 8px !important;font-size:12px !important;letter-spacing:.07em !important}}
+  @media (max-width:1380px){.nav-links a{padding:5px 5px !important;font-size:11px !important;letter-spacing:.04em !important}.nav-links .divider{display:none !important}}
+  /* the logo keeps its original look: light, spaced, italic Bodoni Moda */
+  .nav-name,header .brand,.site>a:first-child{font-family:'Bodoni Moda',Georgia,serif !important;font-weight:300 !important;font-style:italic !important;letter-spacing:.06em !important}
+</style>
+<style>
+  /* the header speaks like Notes: handwritten, light blue, no pill */
+  body > nav .nav-name{font-family:'Reenie Beanie',cursive !important;font-style:normal !important;font-weight:400 !important;letter-spacing:0 !important;font-size:30px !important;color:#c9d6ff !important}
+  body > nav .nav-name::before{content:"./"}
+  body > nav .sgm-btn{font:400 26px/1 'Reenie Beanie',cursive;letter-spacing:0;color:#c9d6ff;background:none;border:0;box-shadow:none;padding:4px 2px}
+  body > nav .sgm-btn::before{content:"./"}
+  body > nav .sgm-btn:hover,body > nav .sgm-btn:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px;outline:none}
+  .sgm-panel a{font-family:'Reenie Beanie',cursive;font-size:26px}
+  .deck-label{color:#fff4c9 !important;text-shadow:0 0 18px rgba(255,236,170,.3)}
+</style>
+<style>
+  /* ── LIST VIEW: every project face up, for anyone who'd rather read than play ──
+     Without JS the list sits in the page. With JS the card table stays the default and the
+     list opens as a fixed sheet over the felt, so the table's measured layout never moves. */
+  .pv-toggle{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:525;gap:4px;padding:5px;background:#f6f1e4;
+    border:1.5px solid rgba(43,39,36,.28);border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  html.js .pv-toggle{display:flex}
+  .pv-toggle button{font:400 23px/1 'Reenie Beanie',cursive;letter-spacing:0;color:#24306b;background:transparent;border:0;border-radius:999px;
+    padding:6px 14px 3px;min-height:34px;cursor:pointer;transition:background .2s,color .2s}
+  .pv-toggle button:hover:not([aria-pressed="true"]){background:#ebe2cf}
+  .pv-toggle button[aria-pressed="true"]{background:#24306b;color:#fbf7ee;cursor:default}
+  .pv-toggle button:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #f6f1e4,0 0 0 4.5px #c8413b}
+  @media (forced-colors:active){.pv-toggle button[aria-pressed="true"]{outline:2px solid CanvasText}}
+
+  .plist{position:relative;z-index:12;pointer-events:auto;max-width:900px;margin:0 auto 64px;color:#2f2a24}
+  html.js .plist{display:none}
+  html.js.list-mode .plist{display:block;position:fixed;inset:0;z-index:510;max-width:none;margin:0;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;padding:136px 20px 90px;
+    background:radial-gradient(ellipse 120% 100% at 50% 40%,transparent 55%,rgba(30,0,4,.5) 100%),linear-gradient(160deg,#842a2c,#6e1f22 55%,#5a1719)}
+  .plist-in{max-width:900px;margin:0 auto}
+  .plist-head{margin:0 4px 22px}
+  .plist-head h2{font:italic 400 clamp(34px,4.4vw,46px)/1.05 'DM Serif Display',Georgia,serif;color:#fff6ee}
+  .plist-head p{font:400 27px/1.1 'Reenie Beanie',cursive;color:#fff4c9;margin-top:6px;transform:rotate(-1.5deg);transform-origin:left center}
+  .plist-items{list-style:none;display:grid;gap:18px}
+  .pl-card{background:radial-gradient(ellipse at 30% 20%,#fbf7ee 0%,#f5efe2 70%,#ede5d3 100%);border-radius:12px;padding:22px 26px 20px;
+    box-shadow:0 14px 30px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.3)}
+  .pl-card h3{font:italic 400 clamp(23px,2.6vw,28px)/1.15 'DM Serif Display',Georgia,serif;color:#24306b}
+  .pl-meta{margin:6px 0 10px;font:400 22px/1.15 'Reenie Beanie',cursive;color:#7a3447}
+  .pl-meta .pl-date{color:#5a5044}
+  .pl-body{font:400 16px/1.65 'Inter',sans-serif;color:#2f2a24;max-width:70ch}
+  .pl-foot{margin-top:12px;font:500 15px/1.4 'Inter',sans-serif;color:#5a5044}
+  .pl-foot a{color:#24306b;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .pl-foot a:hover{color:#16204f;text-decoration-thickness:2px}
+  .pl-foot a:focus-visible{outline:3px solid #c8413b;outline-offset:3px;border-radius:3px}
+  @media(max-width:600px){
+    .pv-toggle{bottom:14px}
+    .pv-toggle button{font-size:21px;padding:5px 11px 2px}
+    html.js.list-mode .plist{padding:118px 14px 70px}
+    .pl-card{padding:18px 18px 16px}
+  }
+  /* while the list is open: the table behind it is hidden from view, the tab order and screen readers */
+  html.list-mode{overflow:hidden !important}
+  html.list-mode body>:not(nav):not(main):not(.pv-toggle):not(script):not(style):not(.sgm-sheet):not(#arrPanel):not(.gh-overlay){visibility:hidden}
+  html.list-mode main>:not(.plist):not(h1){visibility:hidden}
+  html.list-mode #pool,html.list-mode #cardPopupOverlay{display:none !important}
+</style>
+<script>
+  // decide the view before pool.js runs: ?list or #list opens the list, otherwise the visitor's last choice
+  (function () {
+    var d = document.documentElement, q = location.search, v = null; d.classList.add('js');
+    if (/[?&]list\b/.test(q) || location.hash === '#list') v = 'list';
+    else if (!/[?&]arrange\b/.test(q)) { try { v = localStorage.getItem('sg-projects-view'); } catch (e) {} }
+    if (v === 'list') d.classList.add('list-mode');
+  })();
+</script>
+<noscript><style>.memory-grid,.deck-wrap,.poster-card,.feltprint{display:none}.page{min-height:0 !important}</style></noscript>
+</head>
+<body data-menu="compact" data-own-sky>
+<script src="pool.js"></script>
+<div id="table" aria-hidden="true"></div>
+<div id="cardframe" aria-hidden="true"></div>
+  <nav>
+    <a class="nav-name" href="index.html">Sofia Grimm</a>
+    <div class="nav-links">
+      <a href="about.html">About</a><span class="divider">|</span>
+      <a href="research.html">Research</a><span class="divider">|</span>
+      <a href="projects.html">Projects</a><span class="divider">|</span>
+      <a href="lab/index.html" class="active" aria-current="page">Lab</a><span class="divider">|</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+  <div class="pv-toggle" role="group" aria-label="How to show the projects">
+    <button type="button" data-view="list" aria-pressed="false" aria-controls="list">list view</button>
+    <button type="button" data-view="pool" aria-pressed="true">pool table</button>
+  </div>
+  <main class="page">
+    <h1 class="sr-only">Projects: click a card to see what it is, and again to flip it back</h1>
+    <section class="plist" id="list" aria-labelledby="plist-h">
+      <div class="plist-in">
+        <header class="plist-head">
+          <h2 id="plist-h">Projects</h2>
+          <p>all eight cards, face up.</p>
+        </header>
+        <ul class="plist-items">
+          <li><article class="pl-card" aria-labelledby="pl-pcdd">
+            <h3 id="pl-pcdd">PCDD (Patient-Controlled Drug Deactivation Device)</h3>
+            <p class="pl-meta"><span class="pl-tag">Startup · MedTech</span>, <span class="pl-date">Mar 2026 - Present</span></p>
+            <p class="pl-body">Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device at Yale School of Engineering under Dr. Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p>
+            <p class="pl-foot">In progress</p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-vantage">
+            <h3 id="pl-vantage">Vantage: Professional Analytics Terminal</h3>
+            <p class="pl-meta"><span class="pl-tag">Hackathon · React</span>, <span class="pl-date">March 2026</span></p>
+            <p class="pl-body">A trading terminal built on live Polymarket data in React and TypeScript, with order-book charts, payoff curves, Kelly sizing, portfolio analytics, and a perp-hedge overlay that accounts for funding drag. I built and shipped it alone over one hackathon weekend and won Best Solo Hack (and a Framework laptop).</p>
+            <p class="pl-foot"><a href="https://devpost.com/software/vantage-gnt2kb?ref_content=user-portfolio&amp;ref_feature=in_progress" target="_blank" rel="noopener">View project<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">→</span></p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-redcross">
+            <h3 id="pl-redcross">Decision Support Tool for the American Red Cross</h3>
+            <p class="pl-meta"><span class="pl-tag">Healthcare · Consulting</span>, <span class="pl-date">Jan 2026 - Present</span></p>
+            <p class="pl-body">Built for YHCC's Red Cross fleet engagement. It's a Python model that turns regional donation targets into the minimum number of bloodmobiles and support vehicles each region needs, given how often vehicles are actually in use. It then compares that to current inventory to show which regions are over or under, with a mileage-band overlay on top. Sensitivity testing on collection rates is planned.</p>
+            <p class="pl-foot">In progress</p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-asean">
+            <h3 id="pl-asean">ASEAN Market Expansion Strategy for Nicol David Organization</h3>
+            <p class="pl-meta"><span class="pl-tag">Strategy · Consulting</span>, <span class="pl-date">Feb 2026 - Present</span></p>
+            <p class="pl-body">With Yale's Global Strategy Consulting Group, I worked on how the Nicol David Organization could expand across Southeast Asia. We compared ASEAN countries on youth wellbeing needs, schools, funding, and policy, then scored each on impact, ease of entry, funding access, and partners. Singapore came out on top. We recommended registering there as a company limited by guarantee, which donors tend to trust, running the region from Singapore, and starting small pilots in Indonesia next.</p>
+            <p class="pl-foot">In progress</p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-fermilab">
+            <h3 id="pl-fermilab">Gravitational Lens CNN Classifier · Fermilab</h3>
+            <p class="pl-meta"><span class="pl-tag">ML · Astrophysics</span>, <span class="pl-date">2023</span></p>
+            <p class="pl-body">Generated two 40,000-image benchmark datasets of double-source plane lenses and Einstein rings at Fermi National Accelerator Laboratory. Trained CNNs (PyTorch) for automated morphological classification. Published at AGU Annual Meeting.</p>
+            <p class="pl-foot"><a href="https://agu.confex.com/agu/fm23/meetingapp.cgi/Paper/1438256" target="_blank" rel="noopener">View publication<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">→</span></p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-routing">
+            <h3 id="pl-routing">Green Vehicle Routing · CCIR</h3>
+            <p class="pl-meta"><span class="pl-tag">Operations Research · Policy</span>, <span class="pl-date">2022 - 2023</span></p>
+            <p class="pl-body">Built a mixed-integer linear programming model in Julia for the green vehicle routing problem: planning public transit routes that keep costs down while staying within emissions and capacity limits. Done through CCIR's Future Scholar Program, where I was named a Spotlight Scholar.</p>
+            <p class="pl-foot">CCIR Spotlight Scholar</p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-site">
+            <h3 id="pl-site">This Interactive Portfolio</h3>
+            <p class="pl-meta"><span class="pl-tag">Web · 3D Design</span>, <span class="pl-date">April 2026</span></p>
+            <p class="pl-body">A 3D homepage built with Three.js. The constellations twinkle, the ringed planets spin on their own, and the cards are frosted glass. I designed it from scratch.</p>
+            <p class="pl-foot"><a href="orbit.html">View live</a> <span aria-hidden="true">→</span></p>
+          </article></li>
+          <li><article class="pl-card" aria-labelledby="pl-neuroprint">
+            <h3 id="pl-neuroprint">NeuroPrint</h3>
+            <p class="pl-meta"><span class="pl-tag">Hackathon · MedTech</span>, <span class="pl-date">April 2026</span></p>
+            <p class="pl-body">A browser-based tool for tracking Parkinson's at home, built at HackDartmouth. Patients do movement tasks like sit-to-stand, standing balance, gait turns, and shoulder range of motion while MediaPipe tracks their joints in the browser, so raw video never leaves the device. A FastAPI and SQLite backend saves each session, and a React dashboard shows clinicians how a patient's movement changes over time against age-matched references. We placed 3rd overall, won AirPods, and got a fast-track interview with Adaptional, a YC-backed startup.</p>
+            <p class="pl-foot"><a href="https://devpost.com/software/neuroprint-cky41g?ref_content=my-projects-tab&amp;ref_feature=my_projects" target="_blank" rel="noopener">View on Devpost<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">→</span></p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <pattern id="deckLattice" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#2e7656"/><path d="M7 1.5 L12.5 7 L7 12.5 L1.5 7Z" fill="none" stroke="#e9f2e6" stroke-width=".9"/></pattern>
+      <symbol id="deckBack" viewBox="0 0 250 350">
+        <rect x="4" y="4" width="242" height="342" rx="16" fill="#f7f3ea" stroke="#d8d0bf" stroke-width="2"/>
+        <rect x="20" y="20" width="210" height="310" rx="6" fill="#2e7656"/>
+        <rect x="30" y="30" width="190" height="290" fill="url(#deckLattice)" stroke="#e9f2e6" stroke-width="2"/>
+        <g transform="translate(125 175)" fill="none" stroke="#f3f7ef" stroke-width="2.4">
+          <path d="M0 -62 L34 0 L0 62 L-34 0Z" fill="#2e7656"/><path d="M0 -44 L22 0 L0 44 L-22 0Z"/>
+          <path d="M0 -62 C-20 -80 -40 -70 -36 -52 M0 -62 C20 -80 40 -70 36 -52 M0 62 C-20 80 -40 70 -36 52 M0 62 C20 80 40 70 36 52"/>
+          <circle r="6" fill="#f3f7ef"/></g>
+      </symbol></defs></svg>
+    <figure class="poster-card"><div class="poster-base" aria-hidden="true"></div><svg class="poster-ink" viewBox="0 0 250 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ace of clubs: take a look around!">
+  <defs>
+    <filter id="grime" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .35  0 0 0 -1.3 .55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  0 0 0 -2.4 1.4"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="inkwear"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3 1.9" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter>
+    <radialGradient id="aged" cx="45%" cy="42%" r="80%"><stop offset="0" stop-color="#f3efe5"/><stop offset=".7" stop-color="#ebe5d6"/><stop offset="1" stop-color="#d8cfba"/></radialGradient>
+    <clipPath id="cardclip"><rect x="5" y="5" width="240" height="340" rx="12"/></clipPath>
+  </defs>
+
+<text x="66.0" y="81.2" transform="rotate(1.8 66.0 81.2)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="40" fill="#24306b">t</text><text x="83.0" y="83.9" transform="rotate(5.5 83.0 83.9)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="40" fill="#24306b">a</text><text x="100.0" y="82.4" transform="rotate(-3.2 100.0 82.4)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="40" fill="#24306b">k</text><text x="121.2" y="78.2" transform="rotate(-4.6 121.2 78.2)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="40" fill="#24306b">e</text><text x="147.6" y="78.1" transform="rotate(3.5 147.6 78.1)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="40" fill="#24306b">a</text><text x="134.0" y="114.7" transform="rotate(5.3 134.0 114.7)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="42" fill="#c8413b">l</text><text x="153.0" y="114.4" transform="rotate(2.0 153.0 114.4)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="42" fill="#c8413b">o</text><text x="172.0" y="111.5" transform="rotate(-5.9 172.0 111.5)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="42" fill="#c8413b">o</text><text x="191.0" y="109.1" transform="rotate(-0.5 191.0 109.1)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="42" fill="#c8413b">k</text><text x="48.0" y="296.5" transform="rotate(5.5 48.0 296.5)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">a</text><text x="70.0" y="292.2" transform="rotate(-3.2 70.0 292.2)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">r</text><text x="92.0" y="287.6" transform="rotate(-4.6 92.0 287.6)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">o</text><text x="114.0" y="287.8" transform="rotate(4.4 114.0 287.8)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">u</text><text x="136.0" y="292.6" transform="rotate(3.5 136.0 292.6)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">n</text><text x="158.0" y="296.7" transform="rotate(-5.3 158.0 296.7)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">d</text><text x="180.0" y="295.7" transform="rotate(-2.1 180.0 295.7)" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="46" fill="#24306b">!</text><g fill="none" stroke="#24306b" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+    <path d="M40 302 C80 312 150 312 206 298"/>
+    <path d="M176 128 C200 140 206 160 192 176 C182 188 164 184 160 172" stroke-dasharray="3 4"/><path d="M158 166 l1 8 l7 -3"/>
+    <path d="M52 140 l0 10 M47 145 l10 0 M49 142 l6 6 M55 142 l-6 6"/>
+    <path d="M206 236 l0 8 M202 240 l8 0"/>
+    <path d="M38 218 l0 7 M34.5 221.5 l7 0"/></g>
+  
+  <g transform="translate(206 26) rotate(32)"><path d="M-46 -14 L-40 -11 L-46 -7 L-41 -3 L-46 1 L-40 5 L-46 9 L-41 14 L46 14 L41 10 L46 6 L40 2 L46 -2 L41 -6 L46 -10 L40 -14Z" fill="#d9c69c" opacity=".82"/><path d="M-40 -8 L40 -8 M-40 6 L40 6" stroke="#fff" stroke-width="1" opacity=".25"/></g>
+</svg></figure>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="deck-wrap">
+      <button class="deck" id="deck" aria-label="Shuffle the deck and draw a random project">
+        <span class="back b1"><svg viewBox="0 0 250 350" aria-hidden="true"><use href="#deckBack"/></svg></span><span class="back b2"><svg viewBox="0 0 250 350" aria-hidden="true"><use href="#deckBack"/></svg></span><span class="back b3"><svg viewBox="0 0 250 350" aria-hidden="true"><use href="#deckBack"/></svg></span><span class="back b4"><svg viewBox="0 0 250 350" aria-hidden="true"><use href="#deckBack"/></svg></span><span class="back b5"><svg viewBox="0 0 250 350" aria-hidden="true"><use href="#deckBack"/></svg></span>
+      </button>
+      <p class="deck-label">shuffle?</p>
+    </div>
+  </main>
+  <div class="coords">41.3083&deg; N &nbsp; 72.9279&deg; W</div>
+  <div id="cardPopupOverlay">
+    <div id="cardPopupInner">
+      <button id="cardPopupClose" aria-label="Close card">&#x2715;</button>
+      <div id="cardPopupFlipper"></div>
+    </div>
+  </div>
+  <script>
+    const PROJECTS = [
+      { tag:"Startup · MedTech", date:"Mar 2026 – Present", title:"PCDD (Patient-Controlled Drug Deactivation Device)", body:"Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device at Yale School of Engineering under Dr. Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.", link:"#", linkLabel:"In progress →" },
+      { tag:"Hackathon · React", date:"March 2026", title:"Vantage: Professional Analytics Terminal", body:"A trading terminal built on live Polymarket data in React and TypeScript, with order-book charts, payoff curves, Kelly sizing, portfolio analytics, and a perp-hedge overlay that accounts for funding drag. I built and shipped it alone over one hackathon weekend and won Best Solo Hack (and a Framework laptop).", link:"https://devpost.com/software/vantage-gnt2kb?ref_content=user-portfolio&ref_feature=in_progress", linkLabel:"View project →" },
+      { tag:"Healthcare · Consulting", date:"Jan 2026 – Present", title:"Decision Support Tool for the American Red Cross", body:"Built for YHCC's Red Cross fleet engagement. It's a Python model that turns regional donation targets into the minimum number of bloodmobiles and support vehicles each region needs, given how often vehicles are actually in use. It then compares that to current inventory to show which regions are over or under, with a mileage-band overlay on top. Sensitivity testing on collection rates is planned.", link:"#", linkLabel:"In progress →" },
+      { tag:"Strategy · Consulting", date:"Feb 2026 – Present", title:"ASEAN Market Expansion Strategy for Nicol David Organization", body:"With Yale's Global Strategy Consulting Group, I worked on how the Nicol David Organization could expand across Southeast Asia. We compared ASEAN countries on youth wellbeing needs, schools, funding, and policy, then scored each on impact, ease of entry, funding access, and partners. Singapore came out on top. We recommended registering there as a company limited by guarantee, which donors tend to trust, running the region from Singapore, and starting small pilots in Indonesia next.", link:"#", linkLabel:"In progress →" },
+      { tag:"ML · Astrophysics", date:"2023", title:"Gravitational Lens CNN Classifier · Fermilab", body:"Generated two 40,000-image benchmark datasets of double-source plane lenses and Einstein rings at Fermi National Accelerator Laboratory. Trained CNNs (PyTorch) for automated morphological classification. Published at AGU Annual Meeting.", link:"https://agu.confex.com/agu/fm23/meetingapp.cgi/Paper/1438256", linkLabel:"View publication →" },
+      { tag:"Operations Research · Policy", date:"2022 – 2023", title:"Green Vehicle Routing · CCIR", body:"Built a mixed-integer linear programming model in Julia for the green vehicle routing problem: planning public transit routes that keep costs down while staying within emissions and capacity limits. Done through CCIR's Future Scholar Program, where I was named a Spotlight Scholar.", link:"#", linkLabel:"CCIR Spotlight Scholar →" },
+      { tag:"Web · 3D Design", date:"April 2026", title:"This Interactive Portfolio", body:"A 3D homepage built with Three.js. The constellations twinkle, the ringed planets spin on their own, and the cards are frosted glass. I designed it from scratch.", link:"orbit.html", linkLabel:"View live →" },
+      { tag:"Hackathon · MedTech", date:"April 2026", title:"NeuroPrint", body:"A browser-based tool for tracking Parkinson's at home, built at HackDartmouth. Patients do movement tasks like sit-to-stand, standing balance, gait turns, and shoulder range of motion while MediaPipe tracks their joints in the browser, so raw video never leaves the device. A FastAPI and SQLite backend saves each session, and a React dashboard shows clinicians how a patient's movement changes over time against age-matched references. We placed 3rd overall, won AirPods, and got a fast-track interview with Adaptional, a YC-backed startup.", link:"https://devpost.com/software/neuroprint-cky41g?ref_content=my-projects-tab&ref_feature=my_projects", linkLabel:"View on Devpost →" }
+    ];
+
+    // Line-art cat playing cards, after the two of spades Sofia drew.
+    // Each project is a different card; the number of pips in each scene matches the rank.
+    // Suits are SVG paths (not text) so phones never turn them into emoji.
+    const HAND = [
+      {rank:"3", suit:"diamond", label:"PCDD", scene:"lab", img:"img/cards/card-3-diamonds.webp"},
+      {rank:"5", suit:"spade",   label:"Vantage", scene:"laptop", img:"img/cards/card-5-spades.webp"},
+      {rank:"4", suit:"heart",   label:"Red Cross fleet", scene:"car", img:"img/cards/card-4-hearts.webp"},
+      {rank:"6", suit:"club",    label:"ASEAN expansion", scene:"islands", img:"img/cards/card-6-clubs.webp"},
+      {rank:"7", suit:"spade",   label:"Fermilab lenses", scene:"telescope", img:"img/cards/card-7-spades.webp"},
+      {rank:"8", suit:"diamond", label:"green routing", scene:"bus", img:"img/cards/card-8-diamonds.webp"},
+      {rank:"JOKER", suit:null,  label:"this website", scene:"joker", img:"img/cards/card-joker.webp"},
+      {rank:"9", suit:"heart",   label:"NeuroPrint", scene:"stretch", img:"img/cards/card-9-hearts.webp"}
+    ];
+    const SUIT_PATH = {
+      heart:"M50 90 C20 68 5 52 5 33 C5 18 16 8 30 8 C40 8 46 14 50 23 C54 14 60 8 70 8 C84 8 95 18 95 33 C95 52 80 68 50 90Z",
+      diamond:"M50 3 L84 50 L50 97 L16 50Z",
+      spade:"M50 4 C64 25 93 40 93 61 C93 75 81 83 68 81 C62 80 57 77 54 72 C55 81 59 89 67 95 L33 95 C41 89 45 81 46 72 C43 77 38 80 32 81 C19 83 7 75 7 61 C7 40 36 25 50 4Z",
+      club:"M50 10 a18 18 0 1 1 -0.1 0Z M27 41 a18 18 0 1 1 -0.1 0Z M73 41 a18 18 0 1 1 -0.1 0Z M45 58 C45 76 41 86 32 95 L68 95 C59 86 55 76 55 58Z"
+    };
+    const INK="#1c1a19", RED="#c8413b";
+    const isRed=s=>s==='heart'||s==='diamond';
+    const pipC=s=>isRed(s)?RED:INK;
+    function pip(s,x,y,size,rot){
+      const k=size/100;
+      return `<path d="${SUIT_PATH[s]}" fill="${pipC(s)}" transform="translate(${x} ${y}) rotate(${rot||0}) translate(${-size/2} ${-size/2}) scale(${k})"/>`;
+    }
+    const L=`fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+    const W=`fill="#fbf8f1" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+
+    // A sitting cat, drawn around (0,0) = middle of its chest. arm: [x,y] paw position, or null.
+    function cat(x,y,s,o){
+      o=o||{};
+      const flip=o.flip?-1:1;
+      // arm targets are given in card coordinates; convert to the cat's own coordinates
+      if(o.arm) o.arm=[((o.arm[0]-x)/(s*flip)).toFixed(1)*1,((o.arm[1]-y)/s).toFixed(1)*1];
+      const head=`<path d="M-24 -40 C-26 -56 -20 -64 -15 -66 L-18 -82 L-5 -71 C-2 -72 2 -72 5 -71 L18 -82 L15 -66 C20 -64 26 -56 24 -40 C22 -28 11 -24 0 -24 C-11 -24 -22 -28 -24 -40Z" ${W}/>`;
+      const spotHead=o.spots?`<path d="M5 -71 L18 -82 L15 -66 C18 -63 21 -58 22 -54 C14 -56 8 -62 5 -71Z" fill="${INK}"/>`:'';
+      const face=`<ellipse cx="-9" cy="-46" rx="2.2" ry="3.2" fill="${INK}"/><ellipse cx="9" cy="-46" rx="2.2" ry="3.2" fill="${INK}"/>
+        <path d="M-1.8 -39.5 L1.8 -39.5 L0 -37.5Z" fill="${INK}"/><path d="M-4.5 -35.5 Q-2.2 -33 0 -35.5 Q2.2 -33 4.5 -35.5" ${L} stroke-width="1.5"/>
+        <path d="M-14 -40 L-26 -42 M-14 -37 L-25 -35 M14 -40 L26 -42 M14 -37 L25 -35" ${L} stroke-width="1"/>`;
+      const body=`<path d="M-17 -26 C-27 -12 -28 14 -22 30 L22 30 C28 14 27 -12 17 -26" ${W}/>
+        <path d="M22 26 C44 26 48 4 36 -2" ${L}/>
+        <path d="M-14 30 q0 -8 6 -8 q6 0 6 8 M2 30 q0 -8 6 -8 q6 0 6 8" ${L} stroke-width="1.8"/>`;
+      const spotBody=o.spots?`<ellipse cx="-8" cy="6" rx="5" ry="6" fill="${INK}"/>`:'';
+      const bow=o.bow?`<path d="M0 -24 l-8 -5 l0 10z M0 -24 l8 -5 l0 10z" ${W} stroke-width="1.6"/><circle cx="0" cy="-24" r="2" fill="${INK}"/>`:'';
+      const arm=o.arm?`<path d="M12 -18 C${(12+o.arm[0])/2+4} ${(-18+o.arm[1])/2+6} ${o.arm[0]-4} ${o.arm[1]+6} ${o.arm[0]} ${o.arm[1]}" ${L} stroke-width="5.5"/>
+        <path d="M12 -18 C${(12+o.arm[0])/2+4} ${(-18+o.arm[1])/2+6} ${o.arm[0]-4} ${o.arm[1]+6} ${o.arm[0]} ${o.arm[1]}" fill="none" stroke="#fbf8f1" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="${o.arm[0]}" cy="${o.arm[1]}" r="4.2" ${W} stroke-width="1.8"/>`:'';
+      const extra=o.extra||'';
+      return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})">${body}${spotBody}${head}${spotHead}${face}${bow}${extra}${arm}</g>`;
+    }
+
+    const SCENES = {
+      // 3 of diamonds: a cat dropping carbon "crystals" into a flask
+      lab:()=>`
+        <path d="M60 266 L196 266" ${L}/>
+        <path d="M146 196 L146 222 L124 260 Q121 266 128 266 L186 266 Q193 266 190 260 L168 222 L168 196" ${W}/>
+        <path d="M142 196 L172 196" ${L}/><path d="M131 248 L183 248" ${L} stroke-width="1.4" stroke-dasharray="3 4"/>
+        ${pip('diamond',157,254,20)}
+        ${pip('diamond',157,176,20)}
+        ${pip('diamond',157,140,20,12)}
+        <path d="M118 128 L152 162" ${L} stroke-width="3"/><path d="M114 124 l-6 -6" ${L} stroke-width="7"/>
+        ${cat(92,206,1,{arm:[118,128],bow:true})}`,
+      // 5 of spades: a cat watching a chart of spades climb out of a laptop
+      laptop:()=>`
+        <path d="M92 222 L176 222 L190 252 L78 252Z" ${W}/><rect x="98" y="166" width="72" height="56" rx="4" ${W}/>
+        <path d="M104 210 L118 198 L130 204 L146 186 L162 176" ${L} stroke-width="1.6"/>
+        ${pip('spade',120,148,18)}${pip('spade',140,126,18)}${pip('spade',160,104,18)}${pip('spade',180,82,18)}${pip('spade',200,60,18)}
+        <path d="M104 156 C130 140 170 100 196 62" ${L} stroke-width="1.2" stroke-dasharray="2 5"/>
+        ${cat(70,226,.9,{spots:true,arm:[96,196]})}`,
+      // 4 of hearts: a cat driving a little bloodmobile
+      car:()=>`
+        <path d="M58 236 L58 214 Q58 206 66 205 L88 202 L102 176 Q105 170 112 170 L170 170 Q180 170 184 178 L196 202 Q202 204 202 212 L202 236 Q202 242 196 242 L64 242 Q58 242 58 236Z" ${W}/>
+        <circle cx="90" cy="244" r="14" ${W}/><circle cx="90" cy="244" r="4" fill="${INK}"/><circle cx="172" cy="244" r="14" ${W}/><circle cx="172" cy="244" r="4" fill="${INK}"/>
+        <path d="M140 176 L140 202 L188 202 L178 180 Q176 176 170 176Z" ${W}/>
+        <g clip-path="url(#win)">${cat(162,226,.62,{bow:true})}</g>
+        <path d="M40 222 q-6 -6 0 -12 q-6 -8 4 -12" ${L} stroke-width="1.6"/>
+        ${pip('heart',108,222,22)}${pip('heart',38,184,16,-12)}${pip('heart',60,150,14,8)}${pip('heart',40,118,12,-6)}`,
+      // 6 of clubs: club "trees" on islands, a cat planting a flag in Singapore
+      islands:()=>`
+        <path d="M44 250 Q70 222 104 230 Q134 236 148 250Z" ${W}/>
+        <path d="M150 210 Q172 194 202 206 L206 214 L146 214Z" ${W}/>
+        <path d="M40 274 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" ${L} stroke-width="1.6"/>
+        <path d="M40 286 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" ${L} stroke-width="1.6"/>
+        ${pip('club',62,212,24)}${pip('club',90,196,28)}${pip('club',164,180,22)}${pip('club',190,186,18)}
+        <path d="M124 228 L124 168" ${L}/><path d="M124 168 L148 176 L124 184" ${W}/>
+        ${pip('club',80,106,22,-10)}${pip('club',176,112,20,14)}
+        ${cat(116,214,.62,{arm:[124,186],spots:true})}`,
+      // 7 of spades: a cat at a telescope, spades for stars
+      telescope:()=>`
+        <path d="M150 268 L170 214 L190 268 M170 214 L170 268" ${L}/>
+        <g transform="rotate(-38 170 210)"><rect x="132" y="200" width="78" height="20" rx="3" ${W}/><rect x="122" y="203" width="12" height="14" rx="2" ${W}/><path d="M150 200 L150 220 M190 200 L190 220" ${L} stroke-width="1.4"/></g>
+        ${pip('spade',58,74,16)}${pip('spade',96,58,14,10)}${pip('spade',138,70,18)}${pip('spade',188,58,16,-8)}${pip('spade',210,104,14)}${pip('spade',112,104,12,-12)}${pip('spade',162,112,14,6)}
+        ${cat(98,236,.95,{bow:true,arm:[134,200]})}`,
+      // 8 of diamonds: a cat on a little bus, diamonds for stops along the route
+      bus:()=>{
+        const stops=[[56,74],[96,92],[146,78],[194,100],[176,148],[124,140],[76,152],[58,196]];
+        return `<path d="M56 74 C70 96 82 92 96 92 C118 92 130 72 146 78 C170 86 184 90 194 100 C206 116 196 140 176 148 C160 154 140 138 124 140 C104 142 92 156 76 152 C62 150 52 170 58 196" ${L} stroke-width="1.4" stroke-dasharray="3 5"/>
+          ${stops.map(([x,y],i)=>pip('diamond',x,y,16,i%2?8:-8)).join('')}
+          <rect x="76" y="206" width="124" height="52" rx="10" ${W}/>
+          <rect x="88" y="214" width="26" height="20" rx="3" ${W}/><rect x="120" y="214" width="26" height="20" rx="3" ${W}/><rect x="152" y="214" width="26" height="20" rx="3" ${W}/>
+          <circle cx="104" cy="260" r="10" ${W}/><circle cx="176" cy="260" r="10" ${W}/><circle cx="104" cy="260" r="3" fill="${INK}"/><circle cx="176" cy="260" r="3" fill="${INK}"/>
+          <rect x="182" y="214" width="12" height="24" rx="2" ${W}/>
+          <g clip-path="url(#busw)">${cat(133,250,.55,{spots:true})}</g>`;
+      },
+      // Joker: a cat in a ruff juggling three little planets
+      joker:()=>`
+        ${['J','O','K','E','R'].map((c,i)=>`<text x="30" y="${66+i*32}" font-family="'DM Serif Display',Georgia,serif" font-size="28" fill="${INK}" text-anchor="middle">${c}</text>`).join('')}
+        <path d="M100 96 C118 52 168 52 186 96" ${L} stroke-width="1.2" stroke-dasharray="2 5"/>
+        <circle cx="104" cy="98" r="10" ${W}/><circle cx="143" cy="58" r="10" ${W}/><ellipse cx="143" cy="58" rx="18" ry="5" ${L} stroke-width="1.6" transform="rotate(-14 143 58)"/><circle cx="184" cy="98" r="10" fill="${INK}"/>
+        ${cat(143,214,1.05,{arm:[176,106],extra:`<path d="M-20 -26 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l-6 7 l-6 -4 l-6 4 l-6 -4 l-6 4 l-6 -4 l-6 4z" ${W} stroke-width="1.6"/><path d="M-8 -70 L-16 -96 L0 -84 L16 -96 L8 -70" ${W} stroke-width="1.8"/><circle cx="-16" cy="-97" r="3" fill="${INK}"/><circle cx="16" cy="-97" r="3" fill="${INK}"/>`})}
+`,
+      // 9 of hearts: a cat doing a stretch while tracking dots follow its joints
+      stretch:()=>{
+        const trail=[[60,110],[72,92],[88,80],[106,72],[124,70],[142,72],[160,80],[176,92],[188,110]];
+        return `<path d="M60 110 C80 72 168 60 188 110" ${L} stroke-width="1.2" stroke-dasharray="2 5"/>
+          ${trail.map(([x,y])=>pip('heart',x,y,15)).join('')}
+          <rect x="176" y="196" width="24" height="40" rx="4" ${W}/><circle cx="188" cy="208" r="5" ${L} stroke-width="1.6"/><path d="M188 236 L180 266 M188 236 L196 266" ${L} stroke-width="1.6"/>
+          <path d="M60 270 L206 270" ${L}/>
+          ${cat(112,238,1,{arm:[146,150],bow:true,extra:`<circle cx="12" cy="-18" r="3.4" fill="none" stroke="${RED}" stroke-width="1.4"/><circle cx="-12" cy="-18" r="3.4" fill="none" stroke="${RED}" stroke-width="1.4"/><circle cx="-14" cy="24" r="3.4" fill="none" stroke="${RED}" stroke-width="1.4"/>`})}`;
+      }
+    };
+
+    function makeCardBackSVG(idx){
+      const h=HAND[idx]||HAND[0], f=idx+Math.random().toString(36).slice(2,6);
+      const defs=`<defs>
+        <filter id="tex${f}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="${idx+3}" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 -2 1.25"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+        <clipPath id="clip${f}"><rect x="4" y="4" width="242" height="342" rx="10"/></clipPath>
+        <clipPath id="win"><path d="M140 176 L140 202 L188 202 L178 180 Q176 176 170 176Z"/></clipPath>
+        <clipPath id="busw"><rect x="120" y="214" width="26" height="20" rx="3"/></clipPath>
+      </defs>`;
+      const paper=`<g clip-path="url(#clip${f})"><rect x="4" y="4" width="242" height="342" fill="#f6f2e8"/>${h.img?'':`<rect x="4" y="4" width="242" height="342" fill="#fff" filter="url(#tex${f})" opacity=".22"/>`}</g>
+        <rect x="4.5" y="4.5" width="241" height="341" rx="10" fill="none" stroke="#d6cdb9" stroke-width="1"/>`;
+      let corners='';
+      if(h.suit){
+        const c=`<text x="27" y="44" font-family="'DM Serif Display',Georgia,serif" font-size="30" fill="${pipC(h.suit)}" text-anchor="middle">${h.rank}</text>${pip(h.suit,27,62,17)}`;
+        corners=c+`<g transform="rotate(180 125 175)">${c}</g>`;
+      }
+      const label=`<text x="125" y="324" font-family="'Reenie Beanie',cursive" font-size="22" fill="#6a6560" text-anchor="middle">${h.label}</text>`;
+      // drawn illustration if we have one; otherwise the code-drawn scene
+      const art=h.img?`<image href="${h.img}" x="4" y="4" width="242" height="342" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip${f})"/>`:SCENES[h.scene]();
+      const jokerSide=(h.img&&h.rank==='JOKER')?['J','O','K','E','R'].map((c,i)=>`<text x="30" y="${66+i*32}" font-family="'DM Serif Display',Georgia,serif" font-size="28" fill="${INK}" text-anchor="middle">${c}</text>`).join(''):'';
+      return `<svg viewBox="0 0 250 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${paper}${art}${h.img?'':jokerSide+corners}${label}</svg>`;
+    }
+
+    // Winding road with little cars, for the back of the Red Cross card.
+    function roadSVG(){
+      const f='rd'+Math.random().toString(36).slice(2,6);
+      // squeezed into x 20..80 and stretched to the strip's real shape so no curve gets cropped
+      const P=[[64,-10],[8,58],[6,104],[46,140],[86,176],[90,226],[52,264],[14,300],[12,352],[60,410]].map(([x,y])=>[+(20+(x-6)*60/84).toFixed(1),+(y*1.3).toFixed(1)]);
+      // cubic segments: P0 c1 c2 P1, P1 c1 c2 P2 ...
+      const seg=[[P[0],P[1],P[2],P[3]],[P[3],P[4],P[5],P[6]],[P[6],P[7],P[8],P[9]]];
+      const d=`M${P[0]} C${P[1]} ${P[2]} ${P[3]} C${P[4]} ${P[5]} ${P[6]} C${P[7]} ${P[8]} ${P[9]}`;
+      function at(si,t){const [a,b,c,e]=seg[si],u=1-t;
+        const x=u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*e[0], y=u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*e[1];
+        const dx=3*u*u*(b[0]-a[0])+6*u*t*(c[0]-b[0])+3*t*t*(e[0]-c[0]), dy=3*u*u*(b[1]-a[1])+6*u*t*(c[1]-b[1])+3*t*t*(e[1]-c[1]);
+        return [x,y,Math.atan2(dy,dx)*180/Math.PI];}
+      const car=(si,t,col,off)=>{const [x,y,a]=at(si,t);
+        return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+90).toFixed(1)}) translate(${off} 0)">
+          <rect x="-5" y="-8" width="10" height="16" rx="3.5" fill="${col}" stroke="#3a3632" stroke-width=".8"/>
+          <rect x="-3.6" y="-5" width="7.2" height="4" rx="1.2" fill="#bfe0ee" stroke="#3a3632" stroke-width=".5"/>
+          <rect x="-3.6" y="2.4" width="7.2" height="2.6" rx="1" fill="#bfe0ee" stroke="#3a3632" stroke-width=".5" opacity=".8"/></g>`;};
+      return `<svg class="fr-road" viewBox="0 0 100 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><filter id="${f}" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="7" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 -1.6 .9" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="spots"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="spots"/></feMerge></filter></defs>
+        <path d="${d}" fill="none" stroke="#7d7b78" stroke-width="26" stroke-linecap="butt" filter="url(#${f})"/>
+        <path d="${d}" fill="none" stroke="#fbfaf6" stroke-width="21.5" opacity=".95"/>
+        <path d="${d}" fill="none" stroke="#8a8784" stroke-width="18.5" filter="url(#${f})"/>
+        <path d="${d}" fill="none" stroke="#fbfaf6" stroke-width="1.6" stroke-dasharray="5 6"/>
+        <circle cx="60" cy="198" r="2.4" fill="#4a4745" opacity=".6"/><circle cx="31" cy="413" r="2" fill="#4a4745" opacity=".55"/>
+        ${car(0,.18,'#e7d27a',-5)}${car(1,.32,'#e8743b',5)}${car(1,.82,'#e7d27a',-5)}${car(2,.45,'#5f86a8',5)}
+      </svg>`;
+    }
+
+    function makeFrontHTML(p){
+      const linkAttr=(p.link&&p.link!=='#')
+        ?`href="${p.link}" target="_blank" rel="noopener"`
+        :`href="${p.link}"`;
+      return `
+        <span class="fr-tag">${p.tag}</span>
+        <span class="fr-date">${p.date}</span>
+        <div class="fr-rule"></div>
+        <div class="fr-title">${p.title}</div>
+        <div class="fr-body">${p.body}</div>
+        <a class="fr-link" ${linkAttr}>${p.linkLabel}</a>
+        ${/Red Cross/.test(p.title)?roadSVG():''}
+      `;
+    }
+
+    const popupOverlay=document.getElementById('cardPopupOverlay');
+    const popupInner=document.getElementById('cardPopupInner');
+    const popupFlipper=document.getElementById('cardPopupFlipper');
+    const popupClose=document.getElementById('cardPopupClose');
+    let activeSceneEl=null,activeIdx=-1,popupLocked=false;
+
+    function buildPopupCard(idx){
+      popupFlipper.innerHTML='';
+      popupFlipper.classList.remove('flipped');
+      const back=document.createElement('div');
+      back.className='card-face card-back';
+      back.innerHTML=makeCardBackSVG(idx);
+      const aurora=document.createElement('div');aurora.className='cb-aurora';aurora.style.animationDelay=(idx*0.55)+'s';back.appendChild(aurora);
+      const shimmer=document.createElement('div');shimmer.className='cb-shimmer';shimmer.style.animationDelay=(idx*0.60)+'s';back.appendChild(shimmer);
+      const burst=document.createElement('div');burst.className='cb-burst';back.appendChild(burst);
+      const front=document.createElement('div');front.className='card-face card-front';front.innerHTML=makeFrontHTML(PROJECTS[idx]);
+      popupFlipper.appendChild(back);popupFlipper.appendChild(front);
+      return{burst};
+    }
+
+    function openPopup(sceneEl,idx){
+      if(popupLocked)return;
+      popupLocked=true;activeSceneEl=sceneEl;activeIdx=idx;
+      const{burst}=buildPopupCard(idx);
+      popupInner.classList.remove('dismissing');
+      popupOverlay.classList.add('visible');
+      setTimeout(()=>{popupLocked=false;},600);
+      // the cat stays up a good while, then the card turns over on its own; a click turns it sooner
+      clearTimeout(openPopup.auto);
+      openPopup.auto=setTimeout(()=>{if(popupOverlay.classList.contains('visible')&&!popupFlipper.classList.contains('flipped')){
+        popupFlipper.classList.add('flipped');popupInner.classList.add('bursting');burst.addEventListener('animationend',()=>{popupInner.classList.remove('bursting');},{once:true});}},5000);
+    }
+
+    function closePopup(){
+      if(popupLocked||!activeSceneEl)return;
+      popupLocked=true;
+      popupInner.classList.add('dismissing');
+      setTimeout(()=>{
+        popupOverlay.classList.remove('visible');
+        popupInner.classList.remove('dismissing');
+        if(popupFlipper.classList.contains('flipped')){activeSceneEl.classList.add('flipped','revealed');activeSceneEl.setAttribute('aria-label',PROJECTS[activeIdx].title+', turned over; press to flip back');}else activeSceneEl.classList.remove('flipped','revealed');
+        activeSceneEl=null;activeIdx=-1;popupLocked=false;
+      },380);
+    }
+
+    popupClose.addEventListener('click',closePopup);
+    popupOverlay.addEventListener('click',(e)=>{if(e.target===popupOverlay)closePopup();});
+    popupFlipper.addEventListener('click',(e)=>{if(e.target.closest('.fr-link')||popupLocked)return;clearTimeout(openPopup.auto);popupFlipper.classList.toggle('flipped');});
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closePopup();});
+
+    const grid=document.getElementById('memoryGrid');
+    PROJECTS.forEach((p,i)=>{
+      const scene=document.createElement('div');scene.className='card-scene';scene.style.animationDelay=(i*0.07)+'s';const n=PROJECTS.length,c=(n-1)/2,off=i-c;scene.style.setProperty('--r',(off*6.5)+'deg');scene.style.setProperty('--x',`calc(50% - var(--cw)/2 + ${off}*var(--cw)*.56)`);scene.style.setProperty('--y',(Math.abs(off)*Math.abs(off)*4+24)+'px');scene.style.setProperty('--z',i+1);scene.style.setProperty('--rm',((i%2?1:-1)*(1.5+i%3))+'deg');scene.tabIndex=0;scene.setAttribute('role','button');scene.setAttribute('aria-label',p.title);
+      const flipper=document.createElement('div');flipper.className='card-flipper';
+      const back=document.createElement('div');back.className='card-face card-back';back.innerHTML=makeCardBackSVG(i);
+      const aurora=document.createElement('div');aurora.className='cb-aurora';aurora.style.animationDelay=(i*0.55)+'s';back.appendChild(aurora);
+      const shimmer=document.createElement('div');shimmer.className='cb-shimmer';shimmer.style.animationDelay=(i*0.60)+'s';back.appendChild(shimmer);
+      const burst=document.createElement('div');burst.className='cb-burst';back.appendChild(burst);
+      const front=document.createElement('div');front.className='card-face card-front';front.innerHTML=makeFrontHTML(p);
+      flipper.appendChild(back);flipper.appendChild(front);scene.appendChild(flipper);grid.appendChild(scene);
+      scene.addEventListener('animationend',(e)=>{
+        if(e.animationName==='cardEntrance'){
+          scene.style.opacity='1';scene.style.animation='none';
+          
+        }
+      },{once:true});
+      // face up: open it. Already turned over: flip it back to the picture side.
+      const act=()=>{
+        if(popupLocked)return;
+        if(scene.classList.contains('flipped')){
+          const fl=scene.querySelector('.card-flipper'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const swap=()=>{scene.classList.remove('flipped','revealed');scene.setAttribute('aria-label',p.title);};
+          if(still){swap();return;}
+          fl.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:160,easing:'ease-in'}).finished.then(()=>{swap();fl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:180,easing:'ease-out'});});
+          return;}
+        openPopup(scene,i);
+      };
+      scene.addEventListener('click',(e)=>{if(e.target.closest('.fr-link'))return;act();});
+      scene.addEventListener('keydown',(e)=>{if((e.key==='Enter'||e.key===' ')&&e.target===scene){e.preventDefault();act();}});
+    });
+
+    // Shuffle & draw: riffle the deck, then pull a random project card (never the same one twice in a row).
+    (function(){
+      const deck=document.getElementById('deck'),scenes=[...document.querySelectorAll('#memoryGrid .card-scene')];
+      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let last=-1,busy=false;
+      deck.addEventListener('click',()=>{
+        if(busy||popupLocked)return; busy=true;
+        let i; do{i=Math.floor(Math.random()*scenes.length);}while(scenes.length>1&&i===last); last=i;
+        scenes.forEach(s=>s.classList.remove('drawn'));
+        const finish=()=>{scenes[i].classList.add('drawn');openPopup(scenes[i],i);busy=false;};
+        if(still){finish();return;}
+        // riffle: split into two halves, then drop the cards back in alternately, each one landing on top
+        const backs=[...deck.querySelectorAll('.back')];
+        const split=backs.map((b,k)=>b.animate([{transform:'none'},{transform:`translateX(${k%2?58:-58}%) rotate(${k%2?9:-9}deg)`}],{duration:240,easing:'ease-out',fill:'forwards'}));
+        Promise.all(split.map(a=>a.finished)).then(()=>{
+          let z=10;const order=[1,2,3,4,0];
+          order.forEach((k,n)=>setTimeout(()=>{const b=backs[k];b.style.zIndex=z++;
+            const a=b.animate([{transform:`translateX(${k%2?58:-58}%) rotate(${k%2?9:-9}deg)`},{transform:'translateY(-6px)'},{transform:'none'}],{duration:170,easing:'ease-in',fill:'forwards'});
+            if(n===order.length-1)a.finished.then(()=>{backs.forEach(x=>{x.getAnimations().forEach(an=>an.cancel());x.style.zIndex='';});finish();});
+          },n*110));
+        });
+      });
+    })();
+  </script>
+<script>
+// Hand-inked, watercolor playing cards scattered like a table. Purely decorative.
+// Skips the combos already used for projects (3♦ 5♠ 4♥ 6♣ 7♠ 8♦ 9♥ and the Joker).
+(function(){
+  const SUIT={
+    heart:"M50 90 C20 68 5 52 5 33 C5 18 16 8 30 8 C40 8 46 14 50 23 C54 14 60 8 70 8 C84 8 95 18 95 33 C95 52 80 68 50 90Z",
+    diamond:"M50 3 L86 50 L50 97 L14 50Z",
+    spade:"M50 4 C64 25 93 40 93 61 C93 75 81 83 68 81 C62 80 57 77 54 72 C55 81 59 89 67 95 L33 95 C41 89 45 81 46 72 C43 77 38 80 32 81 C19 83 7 75 7 61 C7 40 36 25 50 4Z",
+    club:"M50 12 a17 17 0 1 1 -0.1 0Z M28 42 a17 17 0 1 1 -0.1 0Z M72 42 a17 17 0 1 1 -0.1 0Z M46 58 C46 76 42 86 33 95 L67 95 C58 86 54 76 54 58Z"
+  };
+  const RED="#cf4540",INK="#262838";
+  const col=s=>(s==='heart'||s==='diamond')?RED:INK;
+  let uid=0;
+
+  // hand-inked court figures: a crowned king, a queen with a flower, a jack in a feathered cap,
+  // drawn once and mirrored top-to-bottom the way real court cards are
+  function court(rank,suit,c,f){
+    const robe=c, trim='#e2b54e', skin='#f6dcc4', hair={K:'#e8e2d4',Q:'#d9a441',J:'#7a4a2a'}[rank];
+    const hat={
+      K:`<path d="M96 66 L100 46 L110 58 L125 40 L140 58 L150 46 L154 66Z" fill="${trim}" stroke="${INK}" stroke-width="1.6"/><circle cx="125" cy="52" r="3" fill="${c}"/><circle cx="104" cy="56" r="2" fill="${c}"/><circle cx="146" cy="56" r="2" fill="${c}"/>`,
+      Q:`<path d="M100 66 Q103 50 112 54 Q118 42 125 50 Q132 42 138 54 Q147 50 150 66Z" fill="${trim}" stroke="${INK}" stroke-width="1.6"/><circle cx="125" cy="50" r="3" fill="#fff"/>`,
+      J:`<path d="M98 68 Q104 46 128 46 Q150 48 154 68Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/><path d="M146 50 Q170 30 178 52 Q164 44 150 58" fill="${trim}" stroke="${INK}" stroke-width="1.4"/>`}[rank];
+    const held={
+      K:`<path d="M168 98 L168 168" stroke="${INK}" stroke-width="3"/><path d="M160 104 H176" stroke="${INK}" stroke-width="3"/><path d="M168 98 L168 70" stroke="#c9ccd2" stroke-width="5" stroke-linecap="round"/>`,
+      Q:`<path d="M78 120 Q74 100 84 96" stroke="#5c8a4a" stroke-width="2.4" fill="none"/><circle cx="84" cy="92" r="7" fill="#e58fa5" stroke="${INK}" stroke-width="1.2"/><circle cx="84" cy="92" r="2.4" fill="${trim}"/>`,
+      J:`<path d="M82 166 L92 82" stroke="${INK}" stroke-width="2.4"/><path d="M92 82 L86 72 L98 76Z" fill="#c9ccd2" stroke="${INK}" stroke-width="1.2"/>`}[rank];
+    const beard=rank==='K'?`<path d="M110 92 Q125 118 140 92 Q134 104 125 106 Q116 104 110 92Z" fill="${hair}" stroke="${INK}" stroke-width="1.2"/>`:'';
+    const half=`
+      <g filter="url(#ink${f})" transform="translate(125 175) scale(.86) translate(-125 -170)">
+        <path d="M84 175 Q86 130 104 116 Q125 108 146 116 Q164 130 166 175Z" fill="${robe}" opacity=".85" stroke="${INK}" stroke-width="1.8"/>
+        <path d="M104 116 L125 175 L146 116" fill="#f4efe4" stroke="${INK}" stroke-width="1.4"/>
+        <path d="M112 122 L125 160 L138 122" fill="none" stroke="${trim}" stroke-width="3"/>
+        ${[0,1,2,3].map(k=>`<circle cx="${92+k*22}" cy="${150+(k%2)*8}" r="3" fill="${trim}"/>`).join('')}
+        <path d="M100 66 Q100 98 112 104 Q125 112 138 104 Q150 98 150 66Z" fill="${hair}" stroke="${INK}" stroke-width="1.4"/>
+        <ellipse cx="125" cy="84" rx="17" ry="20" fill="${skin}" stroke="${INK}" stroke-width="1.6"/>
+        <path d="M117 82 q3 -3 6 0 M127 82 q3 -3 6 0" stroke="${INK}" stroke-width="1.4" fill="none"/>
+        <path d="M121 94 q4 3 8 0" stroke="#b5554f" stroke-width="1.6" fill="none"/>
+        <circle cx="114" cy="90" r="3" fill="#ef9a9a" opacity=".6"/><circle cx="136" cy="90" r="3" fill="#ef9a9a" opacity=".6"/>
+        ${beard}${hat}${held}
+      </g>`;
+    return `<rect x="58" y="58" width="134" height="234" rx="4" fill="#fbf7ee" stroke="${INK}" stroke-width="2" filter="url(#ink${f})"/>
+      <clipPath id="cc${f}"><rect x="60" y="60" width="130" height="230"/></clipPath>
+      <g clip-path="url(#cc${f})">${half}<g transform="rotate(180 125 175)">${half}</g></g>
+      <path d="M60 175 H190" stroke="${INK}" stroke-width="1.4" filter="url(#ink${f})"/>
+      <g transform="translate(160 64) scale(.2)"><path d="${SUIT[suit]}" fill="${c}"/></g><g transform="rotate(180 125 175) translate(160 64) scale(.2)"><path d="${SUIT[suit]}" fill="${c}"/></g>`;
+  }
+  function card(rank,suit){
+    const f='t'+(uid++), c=col(suit);
+    const paint=(x,y,size,op)=>{const k=size/100;return `<g transform="translate(${x-size/2} ${y-size/2}) scale(${k})"><path d="${SUIT[suit]}" fill="${c}" opacity="${op||.82}" filter="url(#wc${f})"/><path d="${SUIT[suit]}" fill="none" stroke="${c}" stroke-width="${1.3/k}" opacity=".45" filter="url(#wc${f})"/></g>`;};
+    const corner=`<text x="30" y="50" font-family="'DM Serif Display',Georgia,serif" font-size="34" fill="${c}" text-anchor="middle">${rank}</text>${paint(30,72,22,.9)}`;
+    let mid='';
+    if(rank==='A') mid=paint(125,170,120);
+    else if(['K','Q','J'].includes(rank)) mid=court(rank,suit,c,f);
+    else { mid=(PIPS[rank]||[]).map(([col,y])=>paint(PIP[col],y,38)).join(''); }
+    return `<svg viewBox="0 0 250 350" xmlns="http://www.w3.org/2000/svg"><defs>
+      <filter id="wc${f}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${uid}"/><feDisplacementMap in="SourceGraphic" scale="6"/><feGaussianBlur stdDeviation=".5"/></filter>
+      <filter id="ink${f}"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="${uid+7}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <linearGradient id="pp${f}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfaf3"/><stop offset=".75" stop-color="#f5efe2"/><stop offset="1" stop-color="#e6ddca"/></linearGradient></defs>
+      <rect x="6" y="6" width="238" height="338" rx="16" fill="url(#pp${f})"/>
+      <path d="M234 24 L238 326" stroke="#b8b0a1" stroke-width="9" opacity=".3" filter="url(#wc${f})"/>
+      <rect x="6" y="6" width="238" height="338" rx="16" fill="none" stroke="#38342f" stroke-width="3" filter="url(#ink${f})"/>
+      ${corner}<g transform="rotate(180 125 175)">${corner}</g>${mid}</svg>`;
+  }
+
+
+  // Hand-inked cards use several texture filters each, and there are dozens of them on the
+  // table. Drawing them live made the page heavy, so each design is turned into an image once
+  // (with the corner font tucked inside) and reused.
+  const ART={},ARTSRC={};let FELL='';
+  function artURL(key,svg){
+    const withFont=FELL?svg.replace(/<svg([^>]*)>/,`<svg$1><style>@font-face{font-family:'Inter';src:url(${FELL}) format('woff2')}</style>`):svg;
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(withFont);
+  }
+  const BITMAP={},BITMAP_WAIT={};
+  function bitmapize(url,w,h,apply){
+    if(BITMAP[url])return apply(BITMAP[url]);
+    (BITMAP_WAIT[url]=BITMAP_WAIT[url]||[]).push(apply);if(BITMAP_WAIT[url].length>1)return;
+    const im=new Image();im.decoding='async';
+    im.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+      c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);BITMAP[url]=u;(BITMAP_WAIT[url]||[]).forEach(f=>f(u));delete BITMAP_WAIT[url];},'image/png');}catch(e){}};
+    im.src=url;
+  }
+  const PREBUILT=k=>'img/table/'+k.replace('10','T')+'.webp';
+  function art(key,make){
+    if(/^(c(10|[2-9AJQK])(spade|heart|diamond|club)|back)$/.test(key)){
+      const im=new Image();im.decoding='async';im.loading='lazy';im.alt='';im.className='rast';im.dataset.art=key;im.src=PREBUILT(key);im.draggable=false;return im;}
+    if(!ARTSRC[key])ARTSRC[key]=make();
+    if(!ART[key])ART[key]=artURL(key,ARTSRC[key]);
+    const im=new Image();im.decoding='async';im.alt='';im.className='rast';im.dataset.art=key;im.src=ART[key];im.draggable=false;
+    const url=ART[key];bitmapize(url,500,700,u=>{if(im.dataset.art===key&&ART[key]===url)im.src=u;});return im;
+  }
+  function setArt(el,key,make){el.textContent='';el.appendChild(art(key,make));}
+  // (the corner font is baked into the pre-drawn card images, so nothing needs fetching here)
+  const GREEN="#2e7656";
+  function back(){
+    const f='b'+(uid++);
+    return `<svg viewBox="0 0 250 350" xmlns="http://www.w3.org/2000/svg"><defs>
+      <pattern id="gl${f}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${GREEN}"/><path d="M7 1.5 L12.5 7 L7 12.5 L1.5 7Z" fill="none" stroke="#e9f2e6" stroke-width=".9"/></pattern></defs>
+      <rect x="4" y="4" width="242" height="342" rx="16" fill="#f7f3ea" stroke="#d8d0bf" stroke-width="2"/>
+      <rect x="20" y="20" width="210" height="310" rx="6" fill="${GREEN}"/>
+      <rect x="30" y="30" width="190" height="290" fill="url(#gl${f})" stroke="#e9f2e6" stroke-width="2"/>
+      <g transform="translate(125 175)" fill="none" stroke="#f3f7ef" stroke-width="2.4">
+        <path d="M0 -62 L34 0 L0 62 L-34 0Z" fill="${GREEN}"/><path d="M0 -44 L22 0 L0 44 L-22 0Z"/>
+        <path d="M0 -62 C-20 -80 -40 -70 -36 -52 M0 -62 C20 -80 40 -70 36 -52 M0 62 C-20 80 -40 70 -36 52 M0 62 C20 80 40 70 36 52"/>
+        <circle r="6" fill="#f3f7ef"/></g></svg>`;
+  }
+  // Chips drawn as real stacks seen from a little above. Each chip design is drawn once into an
+  // image and every chip on the table is just that picture, positioned with plain CSS, so lifting
+  // and dropping them is handled by the graphics card instead of redrawing vector art every frame.
+  const CHIP_RX=22,CHIP_RY=10,CHIP_TH=6.2;
+  const CHIP_COL=[['#1d7a4f','#f4f1ea'],['#f4f1ea','#1d7a4f'],['#c8232c','#f6f2ec'],['#151517','#f2f1ec'],['#2457a8','#f4f1ea'],['#e0b23f','#7a5a1c']];
+  const CHIP_IMG={};
+  function chipSrc(c,turnIdx){
+    const key=c+'-'+turnIdx;if(CHIP_IMG[key])return CHIP_IMG[key];
+    const [col,edge]=CHIP_COL[c],RX=CHIP_RX,RY=CHIP_RY,TH=CHIP_TH,turn=turnIdx*11.25*Math.PI/180;
+    let band=`<path d="M${-RX} 0 A${RX} ${RY} 0 0 0 ${RX} 0 L${RX} ${TH} A${RX} ${RY} 0 0 1 ${-RX} ${TH}Z" fill="${col}"/>`;
+    for(let k=0;k<8;k++){const th=(k/8)*Math.PI*2+turn,cc=Math.cos(th),sn=Math.sin(th);if(sn<=.05)continue;
+      const bx=RX*cc,by=RY*sn,w=Math.max(.8,3.6*sn);band+=`<rect x="${(bx-w).toFixed(2)}" y="${(by+.4).toFixed(2)}" width="${(2*w).toFixed(2)}" height="${(TH-.8).toFixed(2)}" fill="${edge}"/>`;}
+    band+=`<path d="M${-RX} 0 A${RX} ${RY} 0 0 0 ${RX} 0 L${RX} ${TH} A${RX} ${RY} 0 0 1 ${-RX} ${TH}Z" fill="url(#s)"/>`;
+    let top=`<ellipse rx="${RX}" ry="${RY}" fill="${col}"/>`;
+    for(let k=0;k<8;k++){const th=(k/8)*Math.PI*2+turn;
+      top+=`<g transform="translate(${(RX*.86*Math.cos(th)).toFixed(2)} ${(RY*.86*Math.sin(th)).toFixed(2)}) scale(1 ${RY/RX})"><rect x="-2.6" y="-1.8" width="5.2" height="3.6" fill="${edge}" transform="rotate(${(th*180/Math.PI+90).toFixed(1)})"/></g>`;}
+    top+=`<ellipse rx="${RX*.66}" ry="${RY*.66}" fill="none" stroke="${edge}" stroke-width=".9" opacity=".75"/><ellipse rx="${RX*.56}" ry="${RY*.56}" fill="${col}" stroke="#000" stroke-opacity=".25" stroke-width=".6"/><ellipse rx="${RX}" ry="${RY}" fill="url(#t)"/>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-RX-2} ${-RY-2} ${2*RX+4} ${2*RY+TH+4}" width="${(2*RX+4)*4}" height="${(2*RY+TH+4)*4}"><defs>
+      <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+      <radialGradient id="t" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient></defs>${band}${top}</svg>`;
+    return (CHIP_IMG[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+  }
+  function chips(stacks){
+    const RX=CHIP_RX,RY=CHIP_RY,TH=CHIP_TH,IW=2*RX+4,IH=2*RY+TH+4;
+    let html='<div class="chipset">';
+    stacks.forEach(([x,y0,n,c],k)=>{
+      const y=y0-(n-1)*2,sx=x-RX-6,sy=y-RY-6,sw=2*RX+12,sh=(n-1)*TH+2*RY+TH+18;
+      html+=`<div class="stack" data-n="${n}" data-sw="${sw}" style="left:${sx/140*100}%;top:${sy/120*100}%;width:${sw/140*100}%;height:${sh/120*100}%">`+
+        `<i class="cshadow" style="left:${(x-RX*1.25+2-sx)/sw*100}%;top:${(y+(n-1)*TH+TH+RY*.55-RY*1.15-sy)/sh*100}%;width:${RX*2.5/sw*100}%;height:${RY*2.3/sh*100}%"></i>`;
+      for(let j=n-1;j>=0;j--){
+        const jit=Math.sin((j+1)*12.9898+(k+n)*78.233)*43758.5453,f=jit-Math.floor(jit),dx=(f-.5)*2.6,cx=x+dx,cy=y+j*TH;
+        html+=`<img class="chip" data-j="${j}" alt="" draggable="false" src="img/table/chip${c||0}-${Math.floor(f*8)}.webp" style="left:${(cx-RX-2-sx)/sw*100}%;top:${(cy-RY-2-sy)/sh*100}%;width:${IW/sw*100}%">`;
+      }
+      html+='</div>';
+    });
+    return html+'</div>';
+  }
+  // one dice design everywhere on the table: red translucent casino dice with white pips
+  function dice(list){
+    list=list||[[24,28,-14,5],[62,32,22,3]];
+    const pipsAt={1:[[0,0]],2:[[-7,-7],[7,7]],3:[[-7,-7],[0,0],[7,7]],4:[[-7,-7],[7,-7],[-7,7],[7,7]],5:[[-7,-7],[7,-7],[0,0],[-7,7],[7,7]],6:[[-7,-7],[7,-7],[-7,0],[7,0],[-7,7],[7,7]]};
+    // each die is its own group (shadow, body, pips) so it can be picked up and rolled
+    const die=(x,y,r,v)=>`<g class="die" data-x="${x}" data-y="${y}" data-r="${r}" data-v="${v}" transform="translate(${x} ${y}) rotate(${r})">`+
+      `<rect class="dshadow" x="-12" y="-9" width="28" height="28" rx="6" fill="#000" opacity=".35"/>`+
+      `<g class="dbody"><rect x="-15" y="-14" width="28" height="28" rx="6" fill="url(#dieGlass)" opacity=".94"/>`+
+      `<rect x="-13.3" y="-12.3" width="24.6" height="24.6" rx="4.8" fill="none" stroke="#ff8a8a" stroke-width=".9" opacity=".5"/>`+
+      `<g class="pips">${pipsAt[v].map(([a,b])=>`<circle cx="${a-1}" cy="${b}" r="2.6" fill="#fff8f4"/>`).join('')}</g>`+
+      `<path d="M-11 -9 Q-4 -13.5 7 -11.5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round"/></g></g>`;
+    return `<svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"><defs><linearGradient id="dieGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset=".45" stop-color="#c3161f"/><stop offset="1" stop-color="#6e070c"/></linearGradient></defs>`+
+      `<g class="dice"><rect x="4" y="6" width="82" height="50" rx="10" fill="#000" opacity="0"/>${list.map(d=>die(...d)).join('')}</g></svg>`;
+  }
+
+  // more things on the table: the card case, a dealer button, a score pad and loose chips
+  function deckBox(){
+    // tuck box at playing-card scale: open flap, thumb notch, a little depth, gold-foil details
+    const corner=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="none" stroke="#d8b46a" stroke-width="1.1" stroke-linecap="round"><path d="M0 0 C10 0 14 4 14 12 M0 0 C0 10 4 14 12 14"/><circle cx="4" cy="4" r="1.6" fill="#d8b46a"/></g>`;
+    return `<svg viewBox="0 0 180 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="tbLat" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#2e7656"/><path d="M5 1 L9 5 L5 9 L1 5Z" fill="none" stroke="#e9f2e6" stroke-width=".6"/></pattern>
+        <linearGradient id="tbSide" x1="0" x2="1"><stop offset="0" stop-color="#173f2f"/><stop offset="1" stop-color="#0f2e22"/></linearGradient>
+        <linearGradient id="tbFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1ebde"/><stop offset="1" stop-color="#ddd4c1"/></linearGradient>
+        <linearGradient id="tbFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#c99a45"/><stop offset="1" stop-color="#f0d38a"/></linearGradient>
+        <linearGradient id="tbSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="tbFront"><path d="M12 42 H76 A14 14 0 0 0 104 42 H160 V242 H12Z"/></clipPath>
+      </defs>
+      <ellipse cx="90" cy="246" rx="82" ry="6" fill="#000" opacity=".25"/>
+      <!-- flap folded back -->
+      <path d="M14 42 L24 10 Q26 3 33 3 H139 Q146 3 148 10 L160 42Z" fill="url(#tbFlap)" stroke="#cfc6b3" stroke-width="1.1"/>
+      <path d="M62 5 Q90 -4 116 5" fill="none" stroke="#cfc6b3" stroke-width="1.1"/>
+      <path d="M14 42 L160 42" stroke="#b9ae97" stroke-width="1.4"/>
+      <!-- cards inside -->
+      <path d="M16 42 H158 V52 H16Z" fill="#f7f3ea"/>${[0,1,2,3,4].map(i=>`<path d="M16 ${43+i*2} H158" stroke="#ddd6c6" stroke-width=".6"/>`).join('')}
+      <!-- side -->
+      <path d="M160 42 L172 34 V234 L160 242Z" fill="url(#tbSide)"/>${[70,110,150,190].map(y=>`<path d="M160 ${y} L172 ${y-8}" stroke="#2a5d46" stroke-width=".6"/>`).join('')}
+      <!-- front -->
+      <g clip-path="url(#tbFront)">
+        <rect x="12" y="42" width="148" height="200" fill="#f7f3ea"/>
+        <rect x="20" y="50" width="132" height="184" rx="4" fill="url(#tbLat)"/>
+        <rect x="20" y="50" width="132" height="184" rx="4" fill="none" stroke="#f1f6ee" stroke-width="1.6"/>
+        <rect x="27" y="57" width="118" height="170" rx="2" fill="none" stroke="url(#tbFoil)" stroke-width="1.4"/>
+        <rect x="74" y="40" width="30" height="18" fill="#2e7656"/><path d="M78 47 L89 54 L100 47" fill="none" stroke="#e9f2e6" stroke-width=".8"/>
+        <rect x="12" y="42" width="148" height="200" fill="url(#tbSheen)"/>
+      </g>
+      <path d="M12 42 H76 A14 14 0 0 0 104 42 H160 V242 H12Z" fill="none" stroke="#d8d0bf" stroke-width="1.4"/>
+      ${corner(32,62,0)}${corner(140,62,90)}${corner(140,222,180)}${corner(32,222,270)}
+      <!-- label -->
+      <ellipse cx="86" cy="140" rx="52" ry="44" fill="#f7f3ea" stroke="url(#tbFoil)" stroke-width="2.4"/>
+      <ellipse cx="86" cy="140" rx="45" ry="37" fill="none" stroke="#c99a45" stroke-width=".8"/>
+      <path d="M86 103 l5 6 l-5 6 l-5 -6z" fill="url(#tbFoil)"/>
+      <text x="86" y="133" text-anchor="middle" font-family="'Inter',sans-serif" font-size="19" fill="#1f4f3a">Sofia</text>
+      <text x="86" y="153" text-anchor="middle" font-family="'Inter',sans-serif" font-size="19" fill="#1f4f3a">Grimm</text>
+      <text x="86" y="167" text-anchor="middle" font-family="Inter,monospace" font-size="5.6" letter-spacing="1.6" fill="#8a6a2c">PLAYING CARDS</text>
+      <rect x="44" y="206" width="84" height="14" rx="2" fill="#f7f3ea"/>
+      <text x="86" y="216" text-anchor="middle" font-family="Inter,monospace" font-size="6.2" letter-spacing="1.2" fill="#1f4f3a">NEW HAVEN, CT</text>
+    </svg>`;
+  }
+  // a black chip tray, like the ones on a dealer's table: channels of chips lying on their sides,
+  // a couple of loose chips resting on top
+  function chipTray(){
+    const cols=[['#1f7a4f','#e9f2e6'],['#1f8fa0','#e8f6f8'],['#18181b','#efefef'],['#c94f7c','#fbe3ec'],['#18181b','#efefef'],['#d8a83a','#fff4d6']];
+    const chan=(x,c,k)=>{let g=`<rect x="${x}" y="22" width="44" height="236" rx="22" fill="#0b0b0d"/><rect x="${x+3}" y="22" width="38" height="236" rx="19" fill="url(#trTrough)"/>`;
+      const top=k%2?40:70;
+      g+=`<rect x="${x+4}" y="${top}" width="36" height="${244-top}" rx="6" fill="${c[0]}"/>`;
+      for(let y=top+3;y<250;y+=7.5)g+=`<path d="M${x+5} ${y} H${x+39}" stroke="#000" stroke-opacity=".28" stroke-width="1"/>`+
+        [8,20,32].map((dx,j)=>`<rect x="${x+dx-3+((y/7.5|0)%2)*2}" y="${y+1.4}" width="5" height="3.6" fill="${c[1]}" opacity="${.85-j*.05}"/>`).join('');
+      g+=`<rect x="${x+4}" y="${top}" width="36" height="${244-top}" rx="6" fill="url(#trRound)"/>`;
+      return g;};
+    return `<svg viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+      <defs>
+        <linearGradient id="trBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset=".25" stop-color="#16161a"/><stop offset="1" stop-color="#050506"/></linearGradient>
+        <linearGradient id="trTrough" x1="0" x2="1"><stop offset="0" stop-color="#2d2d33"/><stop offset=".5" stop-color="#0d0d10"/><stop offset="1" stop-color="#26262b"/></linearGradient>
+        <linearGradient id="trRound" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        <radialGradient id="trChip" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="10" y="16" width="320" height="280" rx="18" fill="#000" opacity=".45"/>
+      <rect x="0" y="0" width="320" height="276" rx="16" fill="url(#trBody)"/>
+      <path d="M14 8 H306" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
+      ${cols.map((c,k)=>chan(14+k*50,c,k)).join('')}
+    </svg>`;
+  }
+  function dealer(){
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="54" r="44" fill="#00000055"/><circle cx="50" cy="50" r="44" fill="#f7f4ec" stroke="#d4ccbb" stroke-width="2"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#1d1d1d" stroke-width="1.4"/>
+      <text x="50" y="57" text-anchor="middle" font-family="'Inter',sans-serif" font-size="19" letter-spacing="1" fill="#1d1d1d">DEALER</text></svg>`;
+  }
+  function scorepad(){
+    // a page from an old scorebook: blue-ruled tables with Date / Name / Score, filled in by hand
+    const B='#3f5a8f',PEN='#24306b';
+    const tally=(x,y,n)=>{let t='';for(let i=0;i<n;i++){const g=Math.floor(i/5),k=i%5;
+      t+=k<4?`<path d="M${x+g*13+k*2.4} ${y-7} l.6 7.5" stroke="${PEN}" stroke-width="1.1" stroke-linecap="round"/>`:`<path d="M${x+g*13-1.5} ${y-1.5} l11 -5" stroke="${PEN}" stroke-width="1.1" stroke-linecap="round"/>`;}return t;};
+    const table=(y0,cols)=>{
+      const x0=12,x1=148,lw=30,rh=15,cw=(x1-x0-lw)/3;let g=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${rh*3}" fill="none" stroke="${B}" stroke-width="1"/>`;
+      for(let r=1;r<3;r++)g+=`<path d="M${x0} ${y0+r*rh} H${x1}" stroke="${B}" stroke-width=".7"/>`;
+      g+=`<path d="M${x0+lw} ${y0} V${y0+rh*3}" stroke="${B}" stroke-width=".7"/>`;
+      for(let c=1;c<3;c++)g+=`<path d="M${x0+lw+c*cw} ${y0} V${y0+rh*3}" stroke="${B}" stroke-width=".7"/>`;
+      ['Date','Name','Score'].forEach((l,r)=>{g+=`<text x="${x0+4}" y="${y0+r*rh+10.5}" font-family="'Inter',sans-serif" font-size="7.4" fill="${B}">${l}</text>`;});
+      cols.forEach((col,c)=>{const cx=x0+lw+c*cw+cw/2;
+        col.forEach((v,r)=>{if(!v)return;const cy=y0+r*rh+11;
+          if(typeof v==='number')g+=tally(cx-v*1.3-2,cy,v);
+          else g+=`<text x="${cx}" y="${cy}" text-anchor="middle" font-family="'Reenie Beanie',cursive" font-size="${v.length>8?9:10.5}" fill="${PEN}">${v}</text>`;});});
+      return g;};
+    return `<svg viewBox="0 0 160 226" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="3" width="156" height="221" fill="#000" opacity=".18"/>
+      <rect width="156" height="222" fill="#f7f3e8"/><rect width="156" height="222" fill="url(#pageAge)" opacity=".6"/>
+      <defs><radialGradient id="pageAge" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#d9cdb2"/></radialGradient></defs>
+      <path d="M136 2 V14" stroke="#9b9585" stroke-width=".6"/><text x="142" y="11" font-family="'Inter',sans-serif" font-style="italic" font-size="6.5" fill="#6b6658">17</text>
+      <text x="80" y="24" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="700" font-size="13" fill="${B}">Scorebook</text>
+      ${table(34,[['fall 26','projects',8],['fall 26','labs',5],['fall 26','coffees','∞']])}
+      ${table(90,[['2025','hackathons',2],['2026','cards',8],['','','']])}
+      ${table(146,[['today','you','?'],['','',''],['','','']])}
+      <g transform="rotate(-24 110 205)"><rect x="56" y="200" width="94" height="8" rx="2" fill="#e8b93a"/><path d="M150 200 l13 4 l-13 4z" fill="#e6c79a"/><path d="M159 202.8 l4 1.2 l-4 1.2z" fill="#333"/><rect x="50" y="200" width="8" height="8" rx="1.5" fill="#d98a9a"/><rect x="57" y="200" width="3" height="8" fill="#b9b9b9"/></g>
+    </svg>`;
+  }
+
+  // piles of green-backed cards, chip stacks, dice and a few face-up cards
+  const LAYOUT=[
+    {prop:'box', anchor:'deck', dx:330, dy:-30, w:176, rot:-8},
+    {chips:[[24,30,1,3]], anchor:'deck', dx:210, dy:150, w:240, rot:0},
+    {prop:'dealer', x:28, y:66, w:124, rot:0},
+    {prop:'tray', x:6, y:70, w:330, rot:-24, wide:1},
+    {prop:'pad', x:60, y:60, w:200, rot:5, wide:1},
+    {chips:[[24,30,5,2],[60,42,3,3],[96,30,2,5]], x:40, y:70, w:300, rot:0},
+    {dice:1, x:30, y:80, w:150, rot:12},
+    {pile:3, x:80, y:62, w:168, rot:14, wide:1},
+    {one:['K','diamond'], x:12, y:58, w:160, rot:-14, wide:1},
+    {dice:1, x:72, y:82, w:140, rot:-28},
+    {chips:[[30,40,6,3],[66,46,4,2],[100,32,2,1]], x:47, y:77, w:280, rot:0, wide:1},
+    {chips:[[24,30,2,4],[52,48,1,0]], x:84, y:32, w:220, rot:0, wide:1}
+  ];
+  const table=document.getElementById('table');
+  // props either sit at a spot on the table (percentages) or next to the shuffle deck
+  function placeAt(el,g){
+    if(g.anchor==='deck'){const d=document.querySelector('.deck');if(d){const r=d.getBoundingClientRect();el.style.left=(r.left+scrollX+g.dx)+'px';el.style.top=(r.top+scrollY+g.dy)+'px';return;}}
+    el.style.left=g.x+'%';el.style.top=g.y+'%';
+  }
+  function lay(){
+    const h=Math.max(document.documentElement.scrollHeight,innerHeight), mobile=innerWidth<760;
+    table.style.height=h+'px'; table.innerHTML='';
+    LAYOUT.forEach((g,gi)=>{
+      if(mobile&&(gi%2||g.y<14)) return;
+      if(g.wide&&innerWidth<1200) return;   // only where there's room beside the hand            // fewer cards on phones, none over the nav
+      const scale=mobile?.42:1, w=g.w*scale;
+      if(g.prop){const el=document.createElement('div');el.className='pc';el.dataset.spec=JSON.stringify(g);el.style.width=(g.w*scale)+'px';placeAt(el,g);el.style.transform=`rotate(${g.rot}deg)`;el.innerHTML={box:deckBox,dealer:dealer,pad:scorepad,tray:chipTray}[g.prop]()+(g.prop==='tray'?`<div class="traychips">${chips([[70,40,2,2],[104,30,1,3]])}</div>`:'');table.appendChild(el);return;}
+      if(g.chips||g.dice){const el=document.createElement('div');el.className='pc';el.dataset.spec=JSON.stringify(g);el.style.width=(g.w*scale)+'px';placeAt(el,g);el.style.transform=`rotate(${g.rot}deg)`;el.innerHTML=g.chips?chips(g.chips):dice();table.appendChild(el);return;}
+      const list=g.pile?Array.from({length:g.pile},()=>null):(g.fan||[g.one]);
+      list.forEach((rs,k)=>{
+        const el=document.createElement('div'); el.className='pc';el.dataset.spec=JSON.stringify(g);
+        const spread=(k-(list.length-1)/2);
+        el.style.width=w+'px';
+        const off=g.pile?k*3:spread*w*.42, tilt=g.pile?(k%2?4:-3):spread*11;
+        el.style.left=`calc(${g.x}% + ${off}px)`;
+        el.style.top=`calc(${g.y}% + ${g.pile?k*-3:Math.abs(spread)*8}px)`;
+        el.style.transform=`rotate(${g.rot+tilt}deg)`;
+        el.style.transformOrigin='50% 110%';
+        if(rs)setArt(el,'c'+rs[0]+rs[1],()=>card(rs[0],rs[1]));else setArt(el,'back',back);
+        table.appendChild(el);
+      });
+    });
+  }
+
+  // A border of real-looking printed cards piled down the left edge and along the bottom.
+  // Avoids the card values used for projects (3♦ 5♠ 4♥ 6♣ 7♠ 8♦ 9♥) and on the table (A♥ K♦).
+  const PIP={L:78,C:125,R:172};
+  const PIPS={2:[['C',78],['C',272]],3:[['C',78],['C',175],['C',272]],4:[['L',78],['R',78],['L',272],['R',272]],
+    5:[['L',78],['R',78],['C',175],['L',272],['R',272]],6:[['L',78],['R',78],['L',175],['R',175],['L',272],['R',272]],
+    7:[['L',78],['R',78],['C',126],['L',175],['R',175],['L',272],['R',272]],8:[['L',78],['R',78],['C',126],['L',175],['R',175],['C',224],['L',272],['R',272]],
+    9:[['L',78],['R',78],['L',143],['R',143],['C',175],['L',207],['R',207],['L',272],['R',272]],10:[['L',78],['R',78],['C',110],['L',143],['R',143],['L',207],['R',207],['C',240],['L',272],['R',272]]};
+  function printed(rank,suit){
+    const c=(suit==='heart'||suit==='diamond')?'#c62d33':'#141414', f='p'+(uid++);
+    const pip=(x,y,sz,flip)=>{const k=sz/100;return `<path d="${SUIT[suit]}" fill="${c}" transform="translate(${x} ${y}) rotate(${flip?180:0}) translate(${-sz/2} ${-sz/2}) scale(${k})"/>`;};
+    const corner=`<text x="24" y="44" font-family="'DM Serif Display',Georgia,serif" font-size="30" font-weight="700" fill="${c}" text-anchor="middle">${rank}</text>${pip(24,64,20)}`;
+    let mid='';
+    if(PIPS[rank]) mid=PIPS[rank].map(([col,y])=>pip(PIP[col],y,40,y>175)).join('');
+    else { // court card: framed panel with a bold patterned figure, mirrored
+      const fig=`<path d="M100 74 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 v10 h-48z" fill="#e8b93a" stroke="#141414" stroke-width="1.6"/>
+        <circle cx="125" cy="104" r="17" fill="#f3d6b8" stroke="#141414" stroke-width="1.6"/>
+        <path d="M90 128 Q125 116 160 128 L170 175 L80 175Z" fill="#c62d33" stroke="#141414" stroke-width="1.6"/>
+        <path d="M104 126 L125 175 L146 126" fill="#2c5aa0" stroke="#141414" stroke-width="1.4"/>
+        <path d="M86 150 h78 M84 162 h82" stroke="#e8b93a" stroke-width="5"/><path d="M86 150 h78 M84 162 h82" stroke="#141414" stroke-width="1" stroke-dasharray="4 4"/>
+        ${pip(95,92,26)}`;
+      mid=`<rect x="56" y="48" width="138" height="254" fill="#fdfcf8" stroke="#141414" stroke-width="2"/>
+        <g clip-path="url(#cp${f})">${fig}<g transform="rotate(180 125 175)">${fig}</g></g><path d="M56 175 h138" stroke="#141414" stroke-width="1.4"/>`;
+    }
+    return `<svg viewBox="0 0 250 350" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cp${f}"><rect x="57" y="49" width="136" height="252"/></clipPath>
+      <linearGradient id="sh${f}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f7f6f2"/><stop offset="1" stop-color="#e9e6df"/></linearGradient></defs>
+      <rect x="3" y="3" width="244" height="344" rx="14" fill="url(#sh${f})" stroke="#cfcac0" stroke-width="2"/>
+      ${corner}<g transform="rotate(180 125 175)">${corner}</g>${mid}</svg>`;
+  }
+  const BORDER_CARDS=[['5','club'],['8','heart'],['9','spade'],['10','heart'],['J','spade'],['9','club'],['6','spade'],['J','heart'],['10','club'],['8','spade'],['7','club'],['3','heart'],['2','heart'],['Q','heart'],['8','club'],['2','spade'],['10','spade'],['K','club'],['4','spade'],['6','heart'],['Q','diamond'],['7','diamond'],['5','heart'],['10','diamond']];
+  const frame=document.getElementById('cardframe');
+  function rnd(seed){let x=Math.sin(seed*99.13)*43758.5453;return x-Math.floor(x);}
+  function buildFrame(){
+    const vw=innerWidth,mobile=vw<760,w=mobile?72:138,h=w*1.4;frame.innerHTML='';let i=0;
+    const vh=Math.max(document.documentElement.scrollHeight,innerHeight);frame.style.height=vh+'px';
+    const place=(x,y,rot)=>{const [r,s]=BORDER_CARDS[i%BORDER_CARDS.length];const el=document.createElement('div');el.className='fc';el.dataset.card=r+'|'+s;el.style.width=w+'px';
+      el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`rotate(${rot}deg)`;setArt(el,'c'+r+s,()=>card(r,s));frame.appendChild(el);i++;};
+    // left edge, top to bottom
+    // a messy spill down each side: two loose layers, overlapping, every card at its own angle
+    if(vw>=1100){
+      // top-left heap: thick at the corner, thinning out down and to the right
+      // (kept to the left of the shuffle deck so its label stays readable)
+      const dk=document.querySelector('.deck'),lim=dk?dk.getBoundingClientRect().left+scrollX-w*.75:w*1.3;
+      for(let k=0;k<14;k++){const a=rnd(k+41),b=rnd(k+43);place(Math.min(-w*.6+a*a*w*1.9,lim),84+b*b*h*2.3,(rnd(k+47)-.5)*80);}
+      // bottom-left heap, mirrored up from the bottom of the page
+      for(let k=0;k<14;k++){const a=rnd(k+61),b=rnd(k+63);place(-w*.6+a*a*w*1.9,vh-h*.7-b*b*h*2.3,(rnd(k+67)-.5)*80);}
+    }
+    // bottom edge, left to right
+    // bottom row sits below the hand; if there isn't room under it, leave the row out
+    if(mobile) return;
+    const fanBottom=document.getElementById('memoryGrid').getBoundingClientRect().bottom+scrollY+12;
+    const rowTop=Math.max(vh-h*.5,fanBottom);
+    if(vh-rowTop>=h*.28){
+      // the bottom row trails off toward the right instead of running the whole way across
+      for(let x=-w*.3;x<vw*.62;x+=w*.62){place(x,rowTop+rnd(i+3)*h*.12+Math.max(0,x/vw)*h*.5,(rnd(i+11)-.5)*50);}
+      for(let x=-w*.05;x<vw*.4;x+=w*.75){place(x,rowTop-h*.38+rnd(i+4)*h*.18+Math.max(0,x/vw)*h*.5,(rnd(i+12)-.5)*60);}
+    }
+  }
+  const pb=document.querySelector('.poster-base');if(pb)setArt(pb,'cAclub',()=>card('A','club'));
+  // ── the printed arch: fitted around the hand, and nothing else on the table may touch it
+  const NSA='http://www.w3.org/2000/svg';
+  const arch=document.createElementNS(NSA,'svg');arch.id='arch';arch.setAttribute('aria-hidden','true');
+  arch.style.cssText='position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible';
+  document.body.insertBefore(arch,document.body.firstChild);
+  let A=null;
+  const docBox=el=>{const r=el.getBoundingClientRect();return{l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY};};
+  // A pendant lamp hanging above the hand: everything outside its light falls away into shadow,
+  // the felt under it warms and lifts (lighting the cloth rather than painting haze on top),
+  // a faint cone of light hangs in the air with a few specks of dust drifting through it.
+  function spotlight(){
+    let sp=document.getElementById('spot');
+    if(!sp){sp=document.createElement('div');sp.id='spot';sp.setAttribute('aria-hidden','true');
+      sp.innerHTML='<i class="shade"></i><i class="cone"></i><i class="pool"></i><i class="hot"></i>'+'<b></b>'.repeat(9);document.body.appendChild(sp);}
+    const sc=[...document.querySelectorAll('#memoryGrid .card-scene')].map(docBox);if(!sc.length||innerWidth<760){sp.style.display='none';return;}
+    sp.style.display='';
+    const l=Math.min(...sc.map(b=>b.l)),r=Math.max(...sc.map(b=>b.r)),t=Math.min(...sc.map(b=>b.t)),bt=Math.max(...sc.map(b=>b.b));
+    const cx=(l+r)/2,cy=(t+bt)/2+(bt-t)*.08,w=(r-l)*1.35,h=(bt-t)*1.55;
+    const set=(q,o)=>Object.assign(sp.querySelector(q).style,o);
+    const docH=document.documentElement.scrollHeight;
+    set('.shade',{left:'0px',top:'0px',width:'100%',height:docH+'px','--cx':cx+'px','--cy':cy+'px','--rw':(w*.62)+'px','--rh':(h*.62)+'px'});
+    set('.pool',{left:(cx-w/2)+'px',top:(cy-h/2)+'px',width:w+'px',height:h+'px'});
+    set('.hot',{left:(cx-w*.28)+'px',top:(cy-h*.3)+'px',width:(w*.56)+'px',height:(h*.5)+'px'});
+    set('.cone',{left:(cx-w*.5)+'px',top:'-40px',width:w+'px',height:(cy+40)+'px'});
+    sp.querySelectorAll('b').forEach((d,k)=>{const f=k/9;Object.assign(d.style,{left:(cx-w*.25+w*.5*((k*37%9)/9))+'px',top:(cy*(.15+.7*((k*53%9)/9)))+'px',animationDelay:(-k*1.7)+'s',animationDuration:(14+k%4*3)+'s'});});
+  }
+  function fitArch(){
+    const scenes=[...document.querySelectorAll('#memoryGrid .card-scene')];
+    if(!scenes.length||innerWidth<760){arch.innerHTML='';A=null;return;}
+    const W=document.documentElement.clientWidth,cx=W/2,th=Math.max(36,Math.min(56,W*.036));
+    // real corners of each tilted card in the hand
+    const corners=[];
+    scenes.forEach(sc=>{
+      const rot=getComputedStyle(sc).rotate,ang=(parseFloat(rot)||0)*Math.PI/180;
+      const prev=sc.style.rotate;sc.style.rotate='0deg';const r=docBox(sc);sc.style.rotate=prev;
+      const ox=(r.l+r.r)/2,oy=r.t+(r.b-r.t)*1.2;
+      [[r.l,r.t],[r.r,r.t],[r.l,r.b],[r.r,r.b]].forEach(([x,y])=>{const dx=x-ox,dy=y-oy;
+        corners.push([ox+dx*Math.cos(ang)-dy*Math.sin(ang),oy+dx*Math.sin(ang)+dy*Math.cos(ang)]);});
+    });
+    // the arch runs between the things at the top of the table and the hand
+    const tops=[document.querySelector('.deck'),document.querySelector('.poster-card'),...document.querySelectorAll('#table .pc')]
+      .filter(el=>el&&el.offsetParent!==null).map(docBox);
+    const fanTop=Math.min(...corners.map(c=>c[1])),fanBottom=Math.max(...corners.map(c=>c[1]));
+    const topItems=tops.filter(b=>b.b<fanTop);
+    const topLimit=Math.max(70,...topItems.map(b=>b.b))+14;
+    const outTop=Math.min(topLimit,fanTop-th-28),inTop=outTop+th;
+    const aOut=W/2,aIn=aOut-th;
+    // lowest the arch's feet can sit while every card corner stays inside the inner curve
+    let base=fanBottom+30;
+    for(let pass=0;pass<4;pass++){
+      corners.forEach(([x,y])=>{if(y>=base)return;const dx=(x-cx)/(aIn-14);if(Math.abs(dx)>=1){base=Math.min(base,y-2);return;}
+        const k=Math.sqrt(1-dx*dx);const lim=(y-14-k*inTop)/(1-k);if(lim<base)base=Math.max(inTop+60,lim);});
+    }
+    const bIn=base-inTop,bOut=base-outTop;
+    A={cx,base,aIn,bIn,aOut,bOut};
+    arch.setAttribute('height',document.documentElement.scrollHeight);
+    const tA=aIn+th*.3,tB=bIn+th*.3,fs=th*.56;
+    // printed like a blackjack layout: two thin gold rules, big serif caps between them, a line
+    // of italic house rules tucked inside, and betting circles along the outside
+    const GOLDP='#d9a956',iA=aIn-th*.42,iB=bIn-th*.42,ifs=fs*.62;
+    const spots=[];
+    [.16,.3,.7,.84].forEach((f,k)=>{const ang=Math.PI*(1-f),ex=cx+Math.cos(ang)*(aOut+th*.95),ey=base-Math.sin(ang)*(bOut+th*.95);
+      spots.push({x:ex,y:ey,r:th*.42,label:k===1?'P':(k===2?'P':'')});});
+    A.spots=spots;
+    arch.innerHTML=`<defs><path id="arcText" d="M${cx-tA} ${base} A${tA} ${tB} 0 0 1 ${cx+tA} ${base}"/>
+        <path id="arcRule" d="M${cx-iA} ${base} A${iA} ${iB} 0 0 1 ${cx+iA} ${base}"/></defs>
+      <path d="M${cx-aOut} ${base} A${aOut} ${bOut} 0 0 1 ${cx+aOut} ${base} L${cx+aIn} ${base} A${aIn} ${bIn} 0 0 0 ${cx-aIn} ${base}Z" fill="none"/>
+      <path d="M${cx-aOut} ${base} A${aOut} ${bOut} 0 0 1 ${cx+aOut} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.4" opacity=".9"/>
+      <path d="M${cx-aIn} ${base} A${aIn} ${bIn} 0 0 1 ${cx+aIn} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.4" opacity=".9"/>
+      <text font-family="'DM Serif Display',Georgia,serif" font-style="italic" font-size="${fs*1.5}" letter-spacing="${fs*.04}" fill="${GOLDP}"><textPath href="#arcText" startOffset="50%" text-anchor="middle">pick a card, any card!</textPath></text>
+      <text font-family="'Reenie Beanie',cursive" font-size="${ifs*1.55}" fill="#f1ecdc" opacity=".9"><textPath href="#arcRule" startOffset="50%" text-anchor="middle">Sofia must stand on eight projects, and draw to curiosity</textPath></text>
+      ${spots.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="none" stroke="${GOLDP}" stroke-width="2" opacity=".85"/>${p.label?`<text x="${p.x}" y="${p.y+p.r*.32}" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="700" font-size="${p.r*.9}" fill="${GOLDP}">${p.label}</text>`:''}`).join('')}`;
+  }
+  function inBand(x,y){
+    if(!A)return false;
+    if(A.spots&&A.spots.some(p=>Math.hypot(x-p.x,y-p.y)<p.r+6))return true;
+    if(y>A.base)return false;const dx=x-A.cx,dy=A.base-y;
+    return (dx/A.aOut)**2+(dy/A.bOut)**2<=1&&(dx/A.aIn)**2+(dy/A.bIn)**2>=1;
+  }
+  // anything loose on the table that would sit on the arch is pushed outward clear of it, or left off;
+  // anything that would end up under the hand is left off too
+  // Overlap checks work on plain rectangles worked out with arithmetic. Everything on the table
+  // is measured once up front, then decisions are made, then the page is changed in one go.
+  // (Measuring after every change forced the browser to re-lay the page hundreds of times,
+  // which is what made zooming in and out so slow.)
+  const hit=(b,c,pad)=>!(b.r<c.l+pad||b.l>c.r-pad||b.b<c.t+pad||b.t>c.b-pad);
+  const shift=(b,dx,dy)=>({l:b.l+dx,r:b.r+dx,t:b.t+dy,b:b.b+dy});
+  function bandHitBox(b,pad=8){
+    if(!A)return false;
+    for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){if(inBand(b.l-pad+(b.r-b.l+2*pad)*i/8,b.t-pad+(b.b-b.t+2*pad)*j/8))return true;}
+    return false;
+  }
+  function touchesBand(el,pad=8){return bandHitBox(docBox(el),pad);}
+  let HAND=[];
+  const measureHand=()=>{HAND=[...document.querySelectorAll('#memoryGrid .card-scene')].map(docBox);};
+  const handHit=b=>HAND.some(c=>hit(b,c,16));
+  function overlapsHand(el){return handHit(docBox(el));}
+  function propBoxes(){ // chip groups have lots of empty space around them, so use their actual stacks
+    const out=[];document.querySelectorAll('#table .pc').forEach(o=>{if(o.style.display==='none')return;
+      const parts=o.querySelectorAll('.stack');(parts.length?[...parts]:[o]).forEach(p=>out.push(docBox(p)));});return out;
+  }
+  function overlapsAny(el,sel,pad=10){
+    const b=docBox(el);return [...document.querySelectorAll(sel)].some(o=>{if(o===el||o.style.display==='none')return false;
+      const parts=o.querySelectorAll('.stack').length?[...o.querySelectorAll('.stack')]:[o];
+      return parts.some(p=>hit(b,docBox(p),pad));});
+  }
+  function clearArch(){
+    if(!A)return;
+    measureHand();
+    const W=document.documentElement.clientWidth;
+    const items=[...document.querySelectorAll('#table .pc, #cardframe .fc')];
+    items.forEach(el=>{el.style.translate='';});
+    const boxes=items.map(docBox);             // one measurement pass
+    const plan=items.map((el,i)=>{            // decide with arithmetic only
+      const b=boxes[i];
+      if(el.closest('#table')&&handHit(b))return {hide:true};
+      if(!bandHitBox(b))return null;
+      const mx=(b.l+b.r)/2-A.cx,my=A.base-(b.t+b.b)/2,len=Math.hypot(mx,my)||1,ux=mx/len,uy=-my/len;
+      for(let k=1;k<=8;k++){const nb=shift(b,ux*k*26,uy*k*26);if(!bandHitBox(nb)){
+        if(nb.r>W+40||nb.l<-60||nb.t<60||(el.closest('#table')&&handHit(nb)))return {hide:true};
+        return {dx:ux*k*26,dy:uy*k*26};}}
+      return {hide:true};
+    });
+    plan.forEach((p,i)=>{if(!p)return;if(p.hide)items[i].style.display='none';else items[i].style.translate=`${p.dx}px ${p.dy}px`;});  // one write pass
+  }
+
+  // ── Counting chips: hover lifts a stack up off the felt, fanned out between your fingers;
+  //    move away and they drop back one at a time, each with a little clack.
+  const chipAudio={ctx:null,
+    // one master volume for the whole table, kept low: these should be felt more than heard
+    out(){const c=this.ctx;if(!this.m){this.m=c.createGain();this.m.gain.value=.32;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;this.m.connect(lp).connect(c.destination);}return this.m;},
+    init(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+    // a tiny xylophone: notes from a pentatonic scale so anything played together sounds sweet
+    note(f,dur=.35,gain=.06,type='triangle',delay=0,glide=0){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime+delay;
+      const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type=type;o2.type='sine';o.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f*4,t);
+      if(glide){o.frequency.exponentialRampToValueAtTime(f*glide,t+dur*.6);o2.frequency.exponentialRampToValueAtTime(f*4*glide,t+dur*.6);}
+      const g2=c.createGain();g2.gain.value=.18;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g);o2.connect(g2).connect(g);g.connect(this.out());o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);},
+    PENTA:[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760],
+    // shared building blocks: a filtered burst of noise, and a tone with a quick attack and decay
+    burst(dur,type,f,q,gain,delay=0){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime+delay,len=Math.ceil(c.sampleRate*dur),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+      for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.exp(-k/(c.sampleRate*dur*.22));const s=c.createBufferSource();s.buffer=buf;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+      const g=c.createGain();g.gain.value=gain;s.connect(fl).connect(g).connect(this.out());s.start(t);},
+    tone(f,dur,gain,type='sine',delay=0,to=0){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+      if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur*.8);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g).connect(this.out());o.start(t);o.stop(t+dur+.03);},
+    // CHIPS: clay chips meeting clay chips. A bright, glassy click with a little ceramic ring,
+    // and a tiny glockenspiel ping that climbs as the stack builds back up.
+    clack(i,n,vol=1){const p=1+(Math.random()-.5)*.08;
+      this.burst(.03,'bandpass',4200*p,6,.5*vol);this.burst(.02,'bandpass',6100*p,8,.25*vol,.004);
+      this.tone(3400*p,.09,.05*vol,'sine',0,3100*p);
+      this.tone(this.PENTA[Math.min(9,5+(n-1-i))]*2,.25,.006*vol,'sine',.01);},
+    // DICE: acrylic dice tumbling on felt. A hollow wooden "tok" (like a temple block) and a soft
+    // muffled thud from the felt underneath, a different block note on every bounce.
+    tok(vol=1,b=0){const blocks=[784,659.25,880,587.33,1046.5],f=blocks[(b+Math.floor(Math.random()*2))%blocks.length];
+      this.tone(f,.09,.05*vol,'triangle',0,f*.86);
+      this.burst(.04,'bandpass',1300,3,.18*vol);this.burst(.07,'lowpass',260,.7,.3*vol);},
+    // cards: a soft paper slide, a crisp snap when one flips, a riffle for the shuffle
+    paper(dur,f,gain){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime,len=Math.ceil(c.sampleRate*dur),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+      for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.sin(Math.PI*k/len);const s=c.createBufferSource();s.buffer=buf;const fl=c.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=.8;
+      const g=c.createGain();g.gain.value=gain;s.connect(fl).connect(g).connect(this.out());s.start(t);},
+    slide(){this.paper(.12,2400,.02);},
+    snap(){this.tone(1046.5,.4,.012,'sine');const c=this.ctx;if(!c||c.state!=='running')return;this.paper(.05,3600,.22);const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(300,t+.05);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0005,t+.06);o.connect(g).connect(this.out());o.start(t);o.stop(t+.07);},
+    riffle(){for(let k=0;k<26;k++)setTimeout(()=>this.paper(.018,3000+Math.random()*1500,.1),240+k*22+Math.random()*8);setTimeout(()=>this.paper(.08,1800,.12),240+26*22+60);},
+    lift(){const c=this.ctx;if(!c||c.state!=='running')return;const t=c.currentTime,len=Math.ceil(c.sampleRate*.18),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+      for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*.5*Math.sin(Math.PI*k/len);const s=c.createBufferSource();s.buffer=buf;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=2500;
+      const g=c.createGain();g.gain.value=.05;s.connect(f).connect(g).connect(this.out());s.start(t);}
+  };
+  // card sounds: brush past a card, flip one, shuffle the deck
+  let lastSlide=0;
+  document.querySelectorAll('#memoryGrid .card-scene').forEach(sc=>sc.addEventListener('pointerenter',()=>{const t=performance.now();if(t-lastSlide>90){lastSlide=t;chipAudio.slide();}}));
+  document.addEventListener('click',e=>{if(e.target.closest('#memoryGrid .card-scene, #cardPopupFlipper'))setTimeout(()=>chipAudio.snap(),e.target.closest('#cardPopupFlipper')?0:420);},true);
+  const deckEl=document.getElementById('deck');if(deckEl)deckEl.addEventListener('click',()=>{chipAudio.init();chipAudio.riffle();},true);
+  // browsers only allow sound after a click or key press, so the first one anywhere switches it on
+  ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>chipAudio.init(),{once:false,passive:true}));
+  const stillChips=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // each stack runs a tiny physics sim: springs lift the chips into a loose fan, then on
+  // release each chip falls under gravity, bounces once or twice, and clacks as it lands
+  function bitmapChips(){
+    const RX=CHIP_RX,RY=CHIP_RY,TH=CHIP_TH,W=(2*RX+4)*4,H=(2*RY+TH+4)*4;
+    document.querySelectorAll('.chipset .chip[data-src]').forEach(im=>{const [c,t]=im.dataset.src.split('-').map(Number),url=chipSrc(c,t);
+      bitmapize(url,W,H,u=>{im.src=u;});});
+  }
+  function wireChips(){
+    document.querySelectorAll('#table .stack, #cornerSpill .stack').forEach(st=>{
+      if(st.dataset.wired)return;st.dataset.wired='1';
+      const els=[...st.querySelectorAll('.chip')].sort((a,b)=>b.dataset.j-a.dataset.j); // bottom first
+      const n=els.length,sw=+st.dataset.sw||56;
+      // y: height above its resting place (negative = up), all in the table's drawing units
+      const chips=els.map((el,i)=>({el,i,y:0,vy:0,x:0,vx:0,r:0,vr:0,w:0,vw:0,sq:0,mode:'rest'}));
+      let raf=0,last=0,timers=[],k=1;
+      const render=c=>{const tilt=c.r+c.w*1.4,sy=1-Math.abs(c.w)*.012-c.sq;
+        c.el.style.transform=`translate3d(${(c.x*k).toFixed(2)}px,${(c.y*k).toFixed(2)}px,0) rotate(${tilt.toFixed(2)}deg) scaleY(${sy.toFixed(3)})`;};
+      function loop(now){
+        const dt=Math.min(.033,(now-(last||now))/1000)||.016;last=now;let busy=false;
+        chips.forEach((c,idx)=>{
+          if(c.mode==='lift'){ // held: a loose fan between the fingers, each chip a little further over
+            const ty=-(9+c.i*7+(c.i*c.i)*.3),tx=c.i*.9-n*.3,tr=-2+c.i*.5;
+            c.vy+=((ty-c.y)*260-c.vy*22)*dt;c.vx+=((tx-c.x)*180-c.vx*18)*dt;c.vr+=((tr-c.r)*160-c.vr*16)*dt;
+            c.y+=c.vy*dt;c.x+=c.vx*dt;c.r+=c.vr*dt;
+            if(Math.abs(c.vy)+Math.abs(ty-c.y)>.05)busy=true;
+          }else if(c.mode==='fall'){ // let go: gravity, a slight drift back to centre, a quick straightening
+            c.vy+=980*dt;c.y+=c.vy*dt;c.x+=(0-c.x)*Math.min(1,dt*7);c.r+=(0-c.r)*Math.min(1,dt*6);
+            if(c.y>=0){c.y=0;const hit=c.vy;
+              if(hit>55){c.vy=-hit*.18;c.vw+=(Math.random()<.5?-1:1)*hit*.12;c.sq=Math.min(.08,hit*.0007);
+                chipAudio.clack(c.i,n,Math.min(1,hit/260));
+                // the chips already down take the knock and give a little
+                for(let j=0;j<idx;j++){const d=chips[j];if(d.mode!=='lift'){d.vy+=hit*.05*(1-(idx-j)/(n+1));if(d.mode==='rest')d.mode='settle';}}}
+              else{c.vy=0;c.mode='settle';}}
+            busy=true;
+          }
+          if(c.mode==='settle'||c.mode==='fall'){ // rocking to a stop, like a coin
+            c.vw+=(-c.w*420-c.vw*9)*dt;c.w+=c.vw*dt;c.sq+=(0-c.sq)*Math.min(1,dt*18);
+            if(c.mode==='settle'){c.vy+=((0-c.y)*300-c.vy*24)*dt;c.y+=c.vy*dt;c.x*=.8;c.r*=.8;
+              if(Math.abs(c.w)+Math.abs(c.vw)*.05+Math.abs(c.y)+Math.abs(c.vy)*.02<.02){c.w=c.vw=c.y=c.vy=c.sq=0;c.x=c.r=0;c.mode='rest';}else busy=true;}
+          }
+          render(c);
+        });
+        if(busy)raf=requestAnimationFrame(loop);else{raf=0;last=0;}
+      }
+      const go=()=>{if(!raf)raf=requestAnimationFrame(loop);};
+      const clear=()=>{timers.forEach(clearTimeout);timers=[];};
+      const raise=()=>{clear();chipAudio.lift();k=st.clientWidth/sw;
+        if(stillChips){chips.forEach(c=>{c.y=-(9+c.i*7);render(c);});return;}
+        chips.forEach(c=>{c.mode='lift';c.vy-=40+c.i*8;});go();};
+      const drop=()=>{clear();
+        if(stillChips){chips.forEach(c=>{c.y=0;c.x=0;c.r=0;render(c);});chipAudio.clack(0,n,.5);return;}
+        // count them down: the bottom chip lets go first, then each one on top of it, a beat apart
+        chips.forEach((c,j)=>timers.push(setTimeout(()=>{c.mode='fall';c.vy=Math.min(c.vy,0)*.3;go();},j*70+Math.random()*12)));};
+      st.addEventListener('pointerenter',raise);
+      st.addEventListener('pointerleave',drop);
+      st.addEventListener('pointerdown',e=>{chipAudio.init();if(e.pointerType!=='mouse'){raise();timers.push(setTimeout(drop,700));}});
+    });
+  }
+  // fill open felt between the hand and the bottom row with more loose cards, wherever nothing else is
+  function fillEmpty(){
+    document.querySelectorAll('#cardframe .fc.extra').forEach(e=>e.remove());
+    const vw=document.documentElement.clientWidth;if(vw<760)return;
+    const w=138,h=w*1.4,frameEl=document.getElementById('cardframe');
+    measureHand();
+    const fanBottom=Math.max(...HAND.map(b=>b.b));
+    const docH=document.documentElement.scrollHeight,bottomRow=[...frameEl.querySelectorAll('.fc:not(.extra)')].map(docBox).filter(b=>b.t>docH-h*1.4);
+    const floor=bottomRow.length?Math.min(...bottomRow.map(b=>b.t)):docH-40;
+    // the shuffle deck, its label, the card box and the poster count as things to keep clear of
+    const props=propBoxes().concat([...document.querySelectorAll('.deck-wrap > *, .poster-card')].map(docBox));
+    let placed=0;const top=fanBottom-h*.3,span=floor-top-h;
+    if(span<h*.3)return;
+    // try lots of spots, working out each card's tilted footprint with arithmetic, and only add the keepers
+    const frag=document.createDocumentFragment();
+    for(let k=0;k<700&&placed<34;k++){
+      const x=w*.1+rnd(k+101)*(vw-w*1.2),y=top+rnd(k+211)*span;if(x>vw*.6)continue;
+      const rot=(rnd(k+37)-.5)*80,rad=rot*Math.PI/180,c=Math.abs(Math.cos(rad)),sn=Math.abs(Math.sin(rad));
+      const hw=(w*c+h*sn)/2,hh=(w*sn+h*c)/2,cx=x+w/2,cy=y+h/2,b={l:cx-hw,r:cx+hw,t:cy-hh,b:cy+hh};
+      if(handHit(b)||bandHitBox(b)||props.some(p=>hit(b,p,4))||b.b>floor+h*.4)continue;
+      const [r,s]=BORDER_CARDS[(k*7+3)%BORDER_CARDS.length];
+      const el=document.createElement('div');el.className='fc extra';el.dataset.card=r+'|'+s;el.style.width=w+'px';
+      el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`rotate(${rot}deg)`;
+      setArt(el,'c'+r+s,()=>card(r,s));frag.appendChild(el);placed++;
+    }
+    frameEl.appendChild(frag);
+  }
+
+  // ── Dice: click (or tap) a pair to roll it. They hop, tumble and skid, faces flickering,
+  //    clatter as they land and settle on new numbers.
+  const PIPS6={1:[[0,0]],2:[[-7,-7],[7,7]],3:[[-7,-7],[0,0],[7,7]],4:[[-7,-7],[7,-7],[-7,7],[7,7]],5:[[-7,-7],[7,-7],[0,0],[-7,7],[7,7]],6:[[-7,-7],[7,-7],[-7,0],[7,0],[-7,7],[7,7]]};
+  const setFace=(d,v)=>{d.dataset.v=v;d.querySelector('.pips').innerHTML=PIPS6[v].map(([a,b])=>`<circle cx="${a-1}" cy="${b}" r="2.6" fill="#fff"/>`).join('');};
+  function rollPair(g){
+    if(g.dataset.rolling)return;g.dataset.rolling='1';chipAudio.init();
+    const dice=[...g.querySelectorAll('.die')];let done=0;
+    dice.forEach((d,k)=>{
+      let x=+d.dataset.x,y=+d.dataset.y,r=+d.dataset.r,z=0,vx=(Math.random()-.5)*5+(k?2:-2),vy=(Math.random()-.5)*4,vz=4+Math.random()*2,vr=(Math.random()<.5?-1:1)*(18+Math.random()*14);
+      const body=d.querySelector('.dbody'),sh=d.querySelector('.dshadow');let frame=0,bounces=0;
+      (function step(){
+        frame++;vz-=.55;z+=vz;x+=vx;y+=vy;r+=vr;
+        if(z<=0){z=0;if(vz<-1.4){vz=-vz*.42;vx*=.7;vy*=.7;vr*=.6;bounces++;chipAudio.tok(Math.min(1,.35+bounces*.12),bounces);}else{vz=0;vx*=.8;vy*=.8;vr*=.75;}}
+        if(frame%4===0&&(z>0||Math.abs(vr)>2))setFace(d,1+Math.floor(Math.random()*6));
+        // keep them on their own patch of felt
+        if(x<12||x>78){vx=-vx*.6;x=Math.max(12,Math.min(78,x));}if(y<14||y>46){vy=-vy*.6;y=Math.max(14,Math.min(46,y));}
+        d.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(1)})`);
+        body.setAttribute('transform',`translate(0 ${(-z).toFixed(2)}) scale(${(1+z*.012).toFixed(3)})`);
+        sh.setAttribute('opacity',(1-Math.min(.6,z*.03)).toFixed(2));
+        if(z>0||Math.abs(vx)+Math.abs(vy)+Math.abs(vr)>.25)requestAnimationFrame(step);
+        else{d.dataset.x=x;d.dataset.y=y;d.dataset.r=r;setFace(d,1+Math.floor(Math.random()*6));if(++done===dice.length)delete g.dataset.rolling;}
+      })();
+    });
+  }
+  function wireDice(){
+    document.querySelectorAll('#table .dice, #cornerSpill .dice').forEach(g=>{if(g.dataset.wired)return;g.dataset.wired='1';
+      g.setAttribute('role','button');g.setAttribute('aria-label','Roll the dice');g.setAttribute('tabindex','0');
+      g.addEventListener('click',()=>rollPair(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rollPair(g);}});});
+  }
+
+  function cornerSpill(){
+    let old=document.getElementById('cornerSpill');if(old)old.remove();
+    if(innerWidth<760)return;
+    // black and red stacks spilling in from the corner, some tall, some short, a couple knocked over
+    const stacks=[[112,30,6,3],[90,44,3,3],[128,58,4,2],[104,70,7,2],[78,26,2,2],[126,92,5,3],[96,98,2,3],[64,56,1,2],[118,8,3,3],[82,82,4,3]];
+    const el=document.createElement('div');el.id='cornerSpill';
+    el.innerHTML=chips(stacks)+`<div class="spill-dice">${dice([[20,20,-14,5],[46,44,10,6],[70,22,-8,3]])}</div>`;
+    document.body.appendChild(el);
+  }
+  function shadeC(hex,k){const n=parseInt(hex.slice(1),16),f=c=>Math.round(k>0?c+(255-c)*k:c*(1+k));return '#'+((1<<24)+(f(n>>16)<<16)+(f(n>>8&255)<<8)+f(n&255)).toString(16).slice(1);}
+
+  // ── The card box: click it, or grab it and shake it, and it rattles. Shake hard enough and a
+  //    card hops up out of the top and drops back in.
+  function wireBox(){
+    const box=[...document.querySelectorAll('#table .pc')].find(e=>e.dataset.spec&&JSON.parse(e.dataset.spec).prop==='box');
+    if(!box||box.dataset.wired)return;box.dataset.wired='1';
+    box.classList.add('tuckbox');box.setAttribute('role','button');box.tabIndex=0;box.setAttribute('aria-label','Shake the card box');
+    const base=box.style.transform;let busy=false,drag=null,energy=0,lastX=0,lastY=0,lastHop=0;
+    // the hidden card that pops out of the top
+    const pop=document.createElement('div');pop.className='tuckpop';pop.appendChild(art('back',back));box.insertBefore(pop,box.firstChild);
+    const rattle=(v)=>{chipAudio.burst(.12,'highpass',5200,.7,.12+v*.2);chipAudio.burst(.09,'lowpass',320,.8,.25*v,.03);chipAudio.tone(180,.12,.06*v,'sine',.02,120);
+      for(let k=0;k<Math.round(3+v*5);k++)setTimeout(()=>chipAudio.paper(.025,2200+Math.random()*1400,.05+v*.08),k*30+Math.random()*12);};
+    const hop=()=>{const t=performance.now();if(t-lastHop<700)return;lastHop=t;chipAudio.slide();
+      pop.animate([{transform:'translateY(0)'},{transform:'translateY(-42%) rotate(-4deg)',offset:.4},{transform:'translateY(-38%) rotate(3deg)',offset:.6},{transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.3,.7,.3,1)'});};
+    function shake(){
+      if(busy)return;busy=true;chipAudio.init();rattle(.8);
+      box.animate([0,1,2,3,4,5,6,7,8].map(i=>({transform:`${base} translate(${i===8?0:(i%2?7:-7)*(1-i/9)}px,${i===8?0:(i%2?-3:3)*(1-i/9)}px) rotate(${i===8?0:(i%2?4:-4)*(1-i/9)}deg)`})),{duration:620,easing:'ease-out'}).finished.then(()=>{busy=false;});
+      setTimeout(hop,180);
+    }
+    box.addEventListener('click',e=>{if(drag&&drag.moved)return;shake();});
+    box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake();}});
+    // grab and shake: the box follows your hand a little and rattles with how hard you shake
+    box.addEventListener('pointerdown',e=>{chipAudio.init();drag={x:e.clientX,y:e.clientY,moved:false};lastX=e.clientX;lastY=e.clientY;energy=0;box.setPointerCapture(e.pointerId);box.classList.add('held');});
+    box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;
+      const v=Math.hypot(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY;energy=energy*.85+v*.15;
+      const cx=Math.max(-40,Math.min(40,dx*.35)),cy=Math.max(-30,Math.min(30,dy*.35));
+      box.style.transform=`${base} translate(${cx}px,${cy}px) rotate(${Math.max(-12,Math.min(12,dx*.06))}deg)`;
+      if(v>6&&Math.random()<Math.min(.9,v/40))rattle(Math.min(1,v/40));
+      if(energy>14)hop();});
+    const release=()=>{if(!drag)return;box.classList.remove('held');
+      box.animate([{transform:box.style.transform},{transform:base}],{duration:420,easing:'cubic-bezier(.3,1.5,.5,1)'});box.style.transform=base;
+      if(drag.moved){chipAudio.thumpSoft&&chipAudio.thumpSoft();rattle(.4);}setTimeout(()=>{drag=null;},0);};
+    box.addEventListener('pointerup',release);box.addEventListener('pointercancel',release);
+  }
+
+  // ── Every other chip on the table answers too: the chips in the top-right spill and the loose
+  //    chips on the tray lift when you point at them and drop back with a clack (tap on phones).
+  function wireLooseChips(){
+    document.querySelectorAll('.sstack').forEach(g=>{
+      if(g.dataset.wired)return;g.dataset.wired='1';const n=+g.dataset.n||1;let up=false,anim=null;
+      g.style.transformBox='fill-box';g.style.transformOrigin='50% 60%';
+      const lift=()=>{if(up)return;up=true;chipAudio.lift();if(anim)anim.cancel();
+        anim=g.animate([{transform:'translate(0,0)'},{transform:'translate(0,-16px) rotate(-3deg) scale(1.04)'}],{duration:320,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'forwards'});};
+      const drop=()=>{if(!up)return;up=false;if(anim)anim.cancel();
+        anim=g.animate([{transform:'translate(0,-16px) rotate(-3deg) scale(1.04)'},{transform:'translate(0,1.5px)',offset:.7},{transform:'translate(0,-2px)',offset:.85},{transform:'translate(0,0)'}],{duration:380,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'});
+        for(let k=0;k<Math.min(n,4);k++)setTimeout(()=>chipAudio.clack(k,n,.6),260+k*70);};
+      g.addEventListener('pointerenter',lift);g.addEventListener('pointerleave',drop);
+      g.addEventListener('pointerdown',e=>{chipAudio.init();if(e.pointerType!=='mouse'){lift();setTimeout(drop,600);}});
+    });
+  }
+
+  // ── Loose cards: pick any background card up and move it. It lifts off the felt as you grab
+  //    it, swings a little as you drag, slides on with whatever speed you let go at, and comes to
+  //    rest. Double-click a card to flip it face down (and back).
+  function wireCardDrag(){
+    if(window.__arranging)return;
+    const sel='#cardframe .fc, #table .pc';
+    document.querySelectorAll(sel).forEach(el=>{
+      if(el.dataset.drag)return;
+      const spec=el.dataset.spec?JSON.parse(el.dataset.spec):null;
+      if(el.closest('#table')&&!(spec&&(spec.pile||spec.one)))return;   // only cards, not chips, dice or the box
+      el.dataset.drag='1';el.classList.add('movable');
+      let st=null,raf=0;
+      const rotOf=()=>{const m=/rotate\((-?[\d.]+)deg\)/.exec(el.style.transform||'');return m?+m[1]:0;};
+      const parentBox=()=>{const p=el.offsetParent||document.body;return {w:p.scrollWidth||document.documentElement.clientWidth,h:p.scrollHeight||document.documentElement.scrollHeight};};
+      function begin(e){
+        if(e.button!==0)return;e.preventDefault();cancelAnimationFrame(raf);chipAudio.init();chipAudio.slide();
+        // fold any nudge and percentage placement into plain pixels so it can move freely
+        const tr=(el.style.translate||'0px 0px').split(' ').map(parseFloat);
+        const x=el.offsetLeft+(tr[0]||0),y=el.offsetTop+(tr[1]||0);
+        el.style.translate='';el.style.left=x+'px';el.style.top=y+'px';
+        st={x,y,rot:rotOf(),px:e.clientX,py:e.clientY,vx:0,vy:0,t:performance.now(),moved:false};
+        el.parentNode.appendChild(el);el.classList.add('held');el.setPointerCapture(e.pointerId);
+      }
+      function move(e){
+        if(!st)return;const now=performance.now(),dt=Math.max(8,now-st.t),dx=e.clientX-st.px,dy=e.clientY-st.py;
+        if(Math.abs(dx)+Math.abs(dy)>2)st.moved=true;
+        st.x+=dx;st.y+=dy;st.vx=st.vx*.6+dx/dt*16*.4;st.vy=st.vy*.6+dy/dt*16*.4;st.px=e.clientX;st.py=e.clientY;st.t=now;
+        const swing=Math.max(-14,Math.min(14,st.vx*1.2));
+        el.style.left=st.x+'px';el.style.top=st.y+'px';el.style.transform=`rotate(${(st.rot+swing).toFixed(1)}deg)`;
+      }
+      function end(){
+        if(!st)return;el.classList.remove('held');const s0=st;st=null;
+        if(!s0.moved){el.style.transform=`rotate(${s0.rot}deg)`;return;}
+        chipAudio.slide();
+        // glide on and settle, spinning a touch in the direction it was thrown
+        let x=s0.x,y=s0.y,vx=s0.vx,vy=s0.vy,rot=s0.rot+Math.max(-14,Math.min(14,s0.vx*1.2)),vr=s0.vx*.25;const B=parentBox();
+        (function glide(){vx*=.9;vy*=.9;vr*=.88;x+=vx;y+=vy;rot+=vr;
+          if(x<-el.offsetWidth*.6||x>B.w-el.offsetWidth*.4){vx=-vx*.5;x=Math.max(-el.offsetWidth*.6,Math.min(B.w-el.offsetWidth*.4,x));}
+          if(y<40||y>B.h-el.offsetHeight*.5){vy=-vy*.5;y=Math.max(40,Math.min(B.h-el.offsetHeight*.5,y));}
+          el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`rotate(${rot.toFixed(1)}deg)`;
+          if(Math.abs(vx)+Math.abs(vy)+Math.abs(vr)>.15)raf=requestAnimationFrame(glide);})();
+      }
+      el.addEventListener('pointerdown',begin);el.addEventListener('pointermove',move);
+      el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+      // flip it over
+      el.addEventListener('dblclick',e=>{e.preventDefault();const im=el.querySelector('img.rast');if(!im)return;chipAudio.snap();
+        const face=el.dataset.face||im.dataset.art;
+        el.animate([{scale:'1 1'},{scale:'0 1'}],{duration:130,easing:'ease-in'}).finished.then(()=>{
+          const down=im.dataset.art!=='back';el.dataset.face=face;
+          const [r,s]=(el.dataset.card||'').split('|');
+          im.replaceWith(down?art('back',back):(face==='back'?art('back',back):art(face,()=>card(r,s))));
+          el.animate([{scale:'0 1'},{scale:'1 1'}],{duration:150,easing:'ease-out'});});});
+    });
+  }
+  {const pc=document.querySelector('.poster-card'),dw=document.querySelector('.deck-wrap');if(pc&&dw&&innerWidth>=760)dw.appendChild(pc);}
+  function layoutTable(){
+    if(window.__arranging&&layoutTable.done)return;layoutTable.done=true;
+    // measure the table where it really sits, even while the opening is sliding it into view
+    const de=document.documentElement,pm=de.classList.contains('pool-moving');
+    const kids=[...document.body.children],saved=kids.map(k=>k.style.transform);
+    if(pm){de.classList.remove('pool-moving');kids.forEach(k=>{if(k.id!=='pool')k.style.transform='';});}
+    cornerSpill();lay();buildFrame();fitArch();clearArch();fillEmpty();spotlight();wireChips();wireDice();wireBox();wireLooseChips();wireCardDrag();
+    if(pm){de.classList.add('pool-moving');kids.forEach((k,i)=>{if(k.id!=='pool')k.style.transform=saved[i];});}
+  }
+  if(/[?&]buildart\b/.test(location.search))window.__tableArt={card,back,chipSrc,artURL,CHIP_COL};
+  window.__lt=layoutTable;layoutTable();const firstW=innerWidth;addEventListener('load',()=>{if(innerWidth!==firstW)layoutTable();});
+  let laidW=innerWidth;
+  addEventListener('resize',()=>{clearTimeout(layoutTable.t);layoutTable.t=setTimeout(()=>{if(Math.abs(innerWidth-laidW)<2)return;laidW=innerWidth;layoutTable();},300);});
+
+})();
+</script>
+<script>
+// list view / pool table switch. The choice is remembered; ?list or #list always opens the list.
+(function () {
+  var d = document.documentElement, KEY = 'sg-projects-view';
+  var box = document.querySelector('.pv-toggle'), list = document.getElementById('list');
+  if (!box || !list) return;
+  var btns = [].slice.call(box.querySelectorAll('button[data-view]'));
+  // end the pool opening the way its own skip button does (stops the sound, frees the page)
+  function endPool() { var p = document.getElementById('pool'), s = p && p.querySelector('.skip'); if (s) s.click(); }
+  // drop ?list / #list from the address once the visitor picks the table, so a reload keeps their choice
+  function cleanURL() {
+    try {
+      var u = new URL(location.href), ch = false;
+      if (u.hash === '#list') { u.hash = ''; ch = true; }
+      if (u.searchParams.has('list')) { u.searchParams.delete('list'); ch = true; }
+      if (ch) history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function mark(view) { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); }); }
+  function show(view, save) {
+    var on = view === 'list';
+    d.classList.toggle('list-mode', on); mark(view);
+    if (on) { endPool(); list.scrollTop = 0; } else cleanURL();
+    if (save) { try { localStorage.setItem(KEY, view); } catch (e) {} }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-view');
+      if ((v === 'list') === d.classList.contains('list-mode')) return;
+      show(v, true);
+    });
+  });
+  addEventListener('hashchange', function () { if (location.hash === '#list' && !d.classList.contains('list-mode')) show('list', false); });
+  if (d.classList.contains('list-mode')) { mark('list'); endPool(); } else mark('pool');
+})();
+</script>
+<script src="gh.js"></script>
+<script src="arrange.js"></script>
+<script src="roulette.js"></script>
+<script src="night.js"></script>
+<script src="nav.js" defer></script>
+</body>
+</html>

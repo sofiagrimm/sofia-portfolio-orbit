@@ -1,575 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research | Sofia Grimm</title>
-  <meta name="description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-  <meta property="og:title" content="Research | Sofia Grimm"><meta property="og:description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
-  <meta property="og:url" content="https://www.sofiagrimm.com/research"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
-  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300;400;500;600&family=Reenie+Beanie&display=swap">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html,body{width:100%;height:100%;background:#060d18;font-family:'Inter',sans-serif;color:#e9f0ff;}
-
-    body { overflow: hidden; }
-
-    .nebula{
-      position:fixed;inset:0;z-index:1;pointer-events:none;
-      background:
-        radial-gradient(ellipse 55% 38% at 15% 55%, rgba(40,70,180,0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 45% 32% at 82% 28%, rgba(30,80,200,0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 44% at 50% 50%, rgba(20,40,120,0.05) 0%, transparent 65%);
-    }
-
-    nav{
-      position:fixed;top:0;left:0;right:0;z-index:20;
-      display:flex;align-items:center;justify-content:space-between;
-      padding:0 48px;height:68px;
-    }
-    .nav-name{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:28px;font-weight:300;font-style:italic;
-      letter-spacing:0.06em;color:rgba(220,232,255,0.9);text-decoration:none;white-space:nowrap;}
-    .nav-links{display:flex;align-items:center;gap:4px;}
-    .nav-links a{font-size:13px;font-weight:400;letter-spacing:0.13em;text-transform:uppercase;
-      color:rgba(160,190,255,0.5);text-decoration:none;padding:7px 16px;border-radius:4px;
-      transition:color .25s,background .25s;}
-    .nav-links a:hover,.nav-links a.active{color:rgba(220,235,255,0.9);background:rgba(100,140,255,0.18);}
-    .nav-links .divider{color:rgba(100,130,200,0.2);font-size:13px;user-select:none;}
-
-    .page-shell{
-      position:fixed;inset:0;z-index:10;
-      display:grid;
-      grid-template-columns: clamp(270px, 30vw, 400px) 1fr;
-      padding-top:68px;
-    }
-
-    .left-panel{
-      overflow-y:auto;overflow-x:hidden;
-      padding:48px 28px 60px 40px;
-      display:flex;flex-direction:column;
-      border-right:1px solid rgba(100,130,220,0.10);
-      background:rgba(6,13,24,0.65);
-      
-      scrollbar-width:thin;scrollbar-color:rgba(80,110,200,0.2) transparent;
-    }
-    .left-panel::-webkit-scrollbar{width:4px;}
-    .left-panel::-webkit-scrollbar-track{background:transparent;}
-    .left-panel::-webkit-scrollbar-thumb{background:rgba(80,110,200,0.30000000000000004);border-radius:2px;}
-
-    .page-eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(176,198,255,0.72);margin-bottom:18px;}
-    .page-title{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:46px;font-weight:300;line-height:1.08;color:#eef3ff;margin-bottom:28px;}
-    .page-title em{font-style:italic;color:rgba(190,210,255,0.85);}
-    .rule{width:48px;height:1px;background:linear-gradient(90deg,rgba(140,170,255,0.4),transparent);margin-bottom:32px;}
-
-    .section-label{
-      font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
-      color:rgba(170,195,255,0.7);margin-bottom:16px;margin-top:40px;
-      display:flex;align-items:center;gap:10px;
-    }
-    .left-panel>*{flex-shrink:0}
-    .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(100,130,200,0.18),transparent);}
-    .section-label:first-of-type{margin-top:0;}
-
-    .entry{
-      position:relative;overflow:hidden;
-      padding:18px 18px 16px 20px;
-      border-radius:14px;
-      background:rgba(8,14,46,0.65);
-      border:1px solid rgba(100,130,220,0.13);
-      
-      transition:border-color .28s, transform .28s, box-shadow .28s, background .28s;
-      cursor:pointer;
-      margin-bottom:10px;
-      flex-shrink:0;
-    }
-    .entry::before{
-      content:'';
-      position:absolute;left:0;top:0;bottom:0;width:3px;
-      background:var(--stripe);
-      border-radius:14px 0 0 14px;
-    }
-    .entry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .entry.active,.entry:hover{
-      transform:translateX(4px);
-      background:rgba(12,20,58,0.82);
-      border-color:var(--border);
-      box-shadow:0 8px 36px rgba(0,0,0,0.38), -4px 0 28px var(--glow);
-    }
-    .entry-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;margin-bottom:7px;}
-    .entry-label{font-size:10.5px;font-weight:500;letter-spacing:0.20em;text-transform:uppercase;color:var(--accent);}
-    .entry-loc{font-size:10px;letter-spacing:0.10em;text-transform:uppercase;color:rgba(170,192,255,0.66);white-space:nowrap;flex-shrink:0;}
-    .entry-title{font-size:15px;font-weight:400;color:rgba(220,234,255,0.92);line-height:1.45;margin-bottom:5px;}
-    .entry-body{font-size:13.5px;font-weight:400;line-height:1.6;color:rgba(200,216,255,0.76);}
-
-    .e--cyan  {--stripe:linear-gradient(180deg,rgba(40,210,255,0.8),rgba(40,210,255,0.1));--border:rgba(60,220,255,0.36);--glow:rgba(40,200,255,0.07);--accent:rgba(100,225,255,0.88);}
-    .e--blue  {--stripe:linear-gradient(180deg,rgba(80,140,255,0.8),rgba(80,140,255,0.1));--border:rgba(100,160,255,0.40);--glow:rgba(80,140,255,0.08);--accent:rgba(140,190,255,0.88);}
-    .e--violet{--stripe:linear-gradient(180deg,rgba(140,110,255,0.8),rgba(140,110,255,0.1));--border:rgba(150,125,255,0.40);--glow:rgba(130,100,255,0.08);--accent:rgba(185,170,255,0.88);}
-    .e--mint  {--stripe:linear-gradient(180deg,rgba(68,238,170,0.8),rgba(68,238,170,0.1));--border:rgba(80,235,175,0.38);--glow:rgba(68,238,170,0.07);--accent:rgba(130,245,200,0.88);}
-    .e--purple{--stripe:linear-gradient(180deg,rgba(180,100,255,0.8),rgba(180,100,255,0.1));--border:rgba(190,120,255,0.40);--glow:rgba(160,80,255,0.08);--accent:rgba(210,165,255,0.88);}
-    .e--green {--stripe:linear-gradient(180deg,rgba(40,220,140,0.8),rgba(40,220,140,0.1));--border:rgba(60,230,150,0.36);--glow:rgba(40,200,120,0.07);--accent:rgba(80,235,165,0.88);}
-    .e--gold  {--stripe:linear-gradient(180deg,rgba(255,200,60,0.8),rgba(255,200,60,0.1));--border:rgba(255,215,90,0.36);--glow:rgba(240,180,40,0.08);--accent:rgba(255,220,100,0.90);}
-    .e--rose  {--stripe:linear-gradient(180deg,rgba(255,100,160,0.8),rgba(255,100,160,0.1));--border:rgba(255,130,175,0.36);--glow:rgba(240,80,140,0.07);--accent:rgba(255,155,190,0.88);}
-    .e--orange{--stripe:linear-gradient(180deg,rgba(255,150,50,0.8),rgba(255,150,50,0.1));--border:rgba(255,170,70,0.36);--glow:rgba(240,130,30,0.07);--accent:rgba(255,185,100,0.90);}
-
-    .right-panel{
-      position:relative;
-      display:flex;align-items:center;justify-content:center;
-      overflow:hidden;
-    }
-    #globeCanvas{display:block;width:100%;height:100%;cursor:grab;}
-    #globeCanvas:active{cursor:grabbing;}
-    .globe-label{
-      position:absolute;top:28px;left:50%;transform:translateX(-50%);
-      font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
-      color:rgba(140,170,255,0.35);pointer-events:none;white-space:nowrap;
-    }
-
-    #pinTooltip{
-      position:absolute;z-index:30;pointer-events:none;
-      font-size:11px;letter-spacing:.10em;
-      color:rgba(220,235,255,0.88);
-      background:rgba(6,12,40,0.92);
-      border:1px solid rgba(120,150,255,0.22);
-      padding:8px 14px;border-radius:12px;
-      opacity:0;transition:opacity .15s;
-      white-space:nowrap;
-      box-shadow:0 8px 32px rgba(0,0,0,0.5);
-    }
-    #pinTooltip .tt-label{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(150,180,255,0.45);margin-bottom:3px;}
-    #pinTooltip .tt-name{font-family:'Inter',serif;font-size:18px;font-weight:300;line-height:1.2;color:#eef3ff;}
-    #pinTooltip .tt-sub{font-size:11px;font-weight:300;color:rgba(190,210,255,0.55);margin-top:2px;}
-
-    .coords{position:fixed;bottom:28px;left:40px;z-index:20;font-size:10px;letter-spacing:0.18em;color:rgba(110,130,190,0.28);font-weight:300;pointer-events:none;}
-    .tagline{position:fixed;bottom:28px;right:40px;z-index:20;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(110,130,190,0.28);font-weight:300;pointer-events:none;}
-
-    @media (max-width: 1100px) {
-      nav { padding: 0 32px; }
-      .left-panel { padding: 40px 22px 50px 32px; }
-      .page-title { font-size: 40px; }
-      .entry { padding: 15px 15px 13px 18px; }
-      .entry-title { font-size: 14px; }
-      .entry-body { font-size: 13px; }
-      .coords, .tagline { display: none; }
-    }
-
-    @media (max-width: 900px) {
-      nav { padding: 0 24px; height: 58px; }
-      .nav-name { font-size: 22px; }
-      .nav-links a { font-size: 11px; padding: 6px 10px; letter-spacing: 0.08em; }
-      .nav-links .divider { display: none; }
-      .page-shell { padding-top: 58px; }
-      .left-panel { padding: 32px 16px 40px 24px; }
-      .page-title { font-size: 34px; margin-bottom: 20px; }
-      .rule { margin-bottom: 24px; }
-      .section-label { margin-top: 28px; margin-bottom: 12px; }
-      .entry { padding: 13px 13px 11px 16px; margin-bottom: 8px; border-radius: 11px; }
-      .entry-title { font-size: 14px; }
-      .entry-body { font-size: 13px; line-height: 1.6; }
-      .globe-label { font-size: 9px; top: 16px; }
-    }
-
-    @media (max-width: 700px) {
-      body { overflow: auto; }
-      .page-shell {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: calc(100vh - 58px);
-      }
-      .left-panel {
-        overflow: visible;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid rgba(100,130,220,0.10);
-        padding: 28px 20px 32px;
-      }
-      .right-panel {
-        height: 52vw;
-        min-height: 260px;
-        max-height: 420px;
-        flex-shrink: 0;
-      }
-      .globe-label { display: none; }
-      #pinTooltip { font-size: 10px; padding: 6px 11px; }
-    }
-
-    @media (max-width: 420px) {
-      nav { padding: 0 16px; }
-      .nav-links a { font-size: 10px; padding: 5px 7px; }
-      .left-panel { padding: 22px 16px 28px; }
-      .page-title { font-size: 30px; }
-      .entry-loc { display: none; }
-    }
-    /* ten tabs: keep them on one line on laptop widths */
-  .nav-links a{white-space:nowrap}
-  @media (max-width:1400px){.nav-links a{padding:7px 10px;letter-spacing:.1em}}
-  @media (max-width:1240px){.nav-links a{padding:6px 7px;font-size:12px;letter-spacing:.07em}.nav-links .divider{display:none}}
-  html,body{overflow-x:clip}
-</style>
-  <style>
-    /* six tabs: let the nav scroll sideways on small screens instead of spilling off */
-    @media (max-width:640px){
-      .nav-links{overflow-x:auto;max-width:calc(100vw - 120px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-      .nav-links::-webkit-scrollbar{display:none}
-      .nav-links a{flex-shrink:0}
-    }
-    /* thirteen tabs: tighter on laptops so the menu stays on one line */
-  @media (max-width:1700px){.nav-links a{padding:6px 8px !important;font-size:12px !important;letter-spacing:.07em !important}}
-  @media (max-width:1380px){.nav-links a{padding:5px 5px !important;font-size:11px !important;letter-spacing:.04em !important}.nav-links .divider{display:none !important}}
-  /* the logo keeps its original look: light, spaced, italic Bodoni Moda */
-  .nav-name,header .brand,.site>a:first-child{font-family:'Bodoni Moda',Georgia,serif !important;font-weight:300 !important;font-style:italic !important;letter-spacing:.06em !important}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Sofia Grimm</title>
+<meta name="description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+<meta property="og:title" content="Research | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
+<meta property="og:url" content="https://www.sofiagrimm.com/research"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6eaee">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>.aside{margin-top:56px;font-size:26px}.aside a{font-family:var(--hand)}</style>
 </head>
-<body data-own-sky>
-  <div class="nebula"></div>
-  <nav>
-    <a class="nav-name" href="index.html">Sofia Grimm</a>
-    <div class="nav-links">
-      <a href="about.html">About</a><span class="divider">|</span>
-      <a href="research.html" class="active" aria-current="page">Research</a><span class="divider">|</span>
-      <a href="projects.html">Projects</a><span class="divider">|</span>
-      <a href="lab/index.html">Lab</a><span class="divider">|</span>
-      <a href="contact.html">Contact</a>
-    </div>
-  </nav>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head">
+  <a class="site-name" href="index.html">Sofia Grimm</a>
+  <nav class="site-nav" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html" aria-current="page">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+</header>
+<main id="main">
+<h1 class="page-title">Where I've explored.</h1>
+<p class="lede">I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics.</p>
 
-  <div class="page-shell">
-    <div class="left-panel">
-      <div class="page-eyebrow">Research</div>
-      <h1 class="page-title">Where I've<br><em>explored.</em></h1>
-      <div class="rule"></div>
+<section aria-labelledby="r-now"><h2 id="r-now">Now, at Yale</h2><p class="section-note">New Haven</p><div class="drawer">
+<article class="card has-art"><img class="art" src="img/table/cKspade.webp" alt="King of spades from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
+  <p class="callno">QP 360
+.G75</p>
+  <h3>Higley Lab, Locus Coeruleus</h3>
+  <p class="where">Neuroscience, Yale SOM. New Haven, CT.</p>
+  <p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</p>
+</article>
+<article class="card has-art"><img class="art" src="img/table/cJclub.webp" alt="Jack of clubs from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
+  <p class="callno">R 489
+.C9 G75</p>
+  <h3>Harvey Cushing Brain Tumor Registry</h3>
+  <p class="where">History of Medicine, Yale. New Haven, CT.</p>
+  <p>Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p>
+</article>
+<article class="card has-art"><img class="art" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="148" height="208" loading="lazy">
+  <p class="callno">RS 199
+.G75</p>
+  <h3>PCDD, Activated-Carbon Screening</h3>
+  <p class="where">Biomedical Engineering, Yale SEAS. New Haven, CT.</p>
+  <p>Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p>
+</article>
+</div></section>
 
-      <div class="section-label">Active</div>
+<section aria-labelledby="r-before"><h2 id="r-before">Earlier</h2><p class="section-note">Batavia, East Lansing, Palo Alto, Cambridge</p><div class="drawer">
+<article class="card has-art"><img class="art" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="148" height="208" loading="lazy">
+  <p class="callno">QB 857
+.G75 2023</p>
+  <h3>Gravitational Lens CNN</h3>
+  <p class="where">Astrophysics, Fermilab. Batavia, IL.</p>
+  <p>Generated 40,000-image benchmark datasets of double-source plane gravitational lenses &amp; Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.</p>
+</article>
+<article class="card has-art"><img class="art" src="img/table/cTdiamond.webp" alt="Ten of diamonds from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
+  <p class="callno">QD 79
+.G75</p>
+  <h3>Sun Lab, Top-Down Proteomics</h3>
+  <p class="where">Proteomics, Michigan State. East Lansing, MI.</p>
+  <p>Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.</p>
+</article>
+<article class="card has-art"><img class="art" src="img/table/c2club.webp" alt="Two of clubs from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
+  <p class="callno">QH 470
+.G75</p>
+  <h3>Stan-X, Enhancer Trap Line</h3>
+  <p class="where">Genetics, Stanford. Palo Alto, CA.</p>
+  <p>Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.</p>
+</article>
+<article class="card has-art"><img class="art" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="148" height="208" loading="lazy">
+  <p class="callno">TA 1001
+.G75 2023</p>
+  <h3>Cambridge Centre for International Research</h3>
+  <p class="where">STEM Research, CCIR. Cambridge, UK.</p>
+  <p>Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.</p>
+</article>
+</div></section>
 
-      <div class="entry e--cyan active" data-pin="higley" onclick="focusPin('higley',this)">
-        <div class="entry-header">
-          <span class="entry-label">Neuroscience &middot; Yale SOM</span>
-          <span class="entry-loc">New Haven, CT</span>
-        </div>
-        <div class="entry-title">Higley Lab · Locus Coeruleus</div>
-        <div class="entry-body">Characterizing <strong style="color:rgba(220,234,255,0.8)">locus coeruleus axon degeneration</strong> in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</div>
-      </div>
+<section aria-labelledby="r-clin"><h2 id="r-clin">Clinical</h2><p class="section-note">all in Spanish</p><div class="drawer">
+<article class="card has-art"><img class="art" src="img/cards/card-6-clubs-alt.webp" alt="A cat in a hat with a suitcase and a plane" width="148" height="208" loading="lazy">
+  <p class="callno">R 690
+.G75</p>
+  <h3>Clínica Santa Isabel, Medical Shadowing</h3>
+  <p class="where">Medical Shadowing, Clínica Santa Isabel. Sevilla, Spain.</p>
+  <p>Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.</p>
+</article>
+</div></section>
 
-      <div class="entry e--violet" data-pin="cushing" onclick="focusPin('cushing',this)">
-        <div class="entry-header">
-          <span class="entry-label">History of Medicine &middot; Yale</span>
-          <span class="entry-loc">New Haven, CT</span>
-        </div>
-        <div class="entry-title">Harvey Cushing Brain Tumor Registry</div>
-        <div class="entry-body">Archival research with Dr. Megann Licskai on Cushing&rsquo;s brain tumor registry. I&rsquo;ve transcribed all <strong style="color:rgba(220,234,255,0.8)">420 case files</strong> and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</div>
-      </div>
-
-      <div class="entry e--mint" data-pin="pcdd" onclick="focusPin('pcdd',this)">
-        <div class="entry-header">
-          <span class="entry-label">Biomedical Engineering &middot; Yale SEAS</span>
-          <span class="entry-loc">New Haven, CT</span>
-        </div>
-        <div class="entry-title">PCDD · Activated-Carbon Screening</div>
-        <div class="entry-body">Biomedical Engineering Innovation Fellow on a <strong style="color:rgba(220,234,255,0.8)">patient-controlled drug deactivation device</strong> under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the <strong style="color:rgba(220,234,255,0.8)">DEA non-retrievable standard</strong>.</div>
-      </div>
-
-      <div class="section-label">Prior Research</div>
-
-      <div class="entry e--gold" data-pin="fermilab" onclick="focusPin('fermilab',this)">
-        <div class="entry-header">
-          <span class="entry-label">Astrophysics &middot; Fermilab</span>
-          <span class="entry-loc">Batavia, IL</span>
-        </div>
-        <div class="entry-title">Gravitational Lens CNN</div>
-        <div class="entry-body">Generated 40,000-image benchmark datasets of <strong style="color:rgba(220,234,255,0.8)">double-source plane gravitational lenses</strong> &amp; Einstein rings. Trained PyTorch CNNs for automated morphological classification. <strong style="color:rgba(255,220,100,0.9)">Published at AGU Annual Meeting 2023.</strong></div>
-      </div>
-
-      <div class="entry e--rose" data-pin="msu" onclick="focusPin('msu',this)">
-        <div class="entry-header">
-          <span class="entry-label">Proteomics &middot; Michigan State</span>
-          <span class="entry-loc">East Lansing, MI</span>
-        </div>
-        <div class="entry-title">Sun Lab · Top-Down Proteomics</div>
-        <div class="entry-body">Established the first <strong style="color:rgba(220,234,255,0.8)">solid-phase microextraction CZE-MS/MS</strong> system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.</div>
-      </div>
-
-      <div class="entry e--blue" data-pin="stanford" onclick="focusPin('stanford',this)">
-        <div class="entry-header">
-          <span class="entry-label">Genetics &middot; Stanford</span>
-          <span class="entry-loc">Palo Alto, CA</span>
-        </div>
-        <div class="entry-title">Stan-X · Enhancer Trap Line</div>
-        <div class="entry-body">Developed an enhancer-trapped Drosophila line on the <strong style="color:rgba(220,234,255,0.8)">LexA-LexAop</strong> binary expression system, now deposited at the <strong style="color:rgba(220,234,255,0.8)">Bloomington Drosophila Stock Center</strong>. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.</div>
-      </div>
-
-
-      <div class="entry e--purple" data-pin="cambridge" onclick="focusPin('cambridge',this)">
-        <div class="entry-header">
-          <span class="entry-label">STEM Research &middot; CCIR</span>
-          <span class="entry-loc">Cambridge, UK</span>
-        </div>
-        <div class="entry-title">Cambridge Centre for International Research</div>
-        <div class="entry-body">Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. <strong style="color:rgba(210,165,255,0.9)">2023.</strong></div>
-      </div>
-
-      <div class="section-label">Clinical</div>
-      <div class="entry e--orange" data-pin="sevilla" onclick="focusPin('sevilla',this)">
-        <div class="entry-header">
-          <span class="entry-label">Medical Shadowing &middot; Clínica Santa Isabel</span>
-          <span class="entry-loc">Sevilla, Spain</span>
-        </div>
-        <div class="entry-title">Clínica Santa Isabel · Medical Shadowing</div>
-        <div class="entry-body">Shadowed doctors at <strong style="color:rgba(220,234,255,0.8)">Clínica Santa Isabel</strong> in Sevilla, Spain, all in Spanish.</div>
-      </div>
-
-    </div>
-
-    <div class="right-panel">
-      <div class="globe-label">drag to rotate &nbsp;&middot;&nbsp; hover pins to explore</div>
-      <canvas id="globeCanvas"></canvas>
-      <div id="pinTooltip">
-        <div class="tt-label" id="ttLabel"></div>
-        <div class="tt-name" id="ttName"></div>
-        <div class="tt-sub" id="ttSub"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="coords">41.3083&deg; N &nbsp; 72.9279&deg; W</div>
-  <div class="tagline">science across the world</div>
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "./vendor/three.module.min.js"
-    }
-  }
-  </script>
-
-  <script type="module">
-    import * as THREE from 'three';
-
-    const PINS = {
-      higley:   { lat:41.3028, lng:-72.9399, label:'Neuroscience · Yale SOM',                    name:'Higley Lab',              sub:'New Haven, CT',    color:0x44ccff, glowColor:'rgba(68,204,255,'  },
-      fermilab: { lat:41.8420, lng:-88.2568, label:'Astrophysics · Fermilab',                    name:'Gravitational Lens CNN',  sub:'Batavia, IL',      color:0xffcc44, glowColor:'rgba(255,204,68,' },
-      msu:      { lat:42.7018, lng:-84.4822, label:'Proteomics · Michigan State',                 name:'Sun Lab',                sub:'East Lansing, MI', color:0xff6699, glowColor:'rgba(255,102,153,'},
-      stanford: { lat:37.4275, lng:-122.1697,label:'Genetics · Stanford',                        name:'Stan-X',                 sub:'Palo Alto, CA',    color:0x5588ff, glowColor:'rgba(85,136,255,' },
-      sevilla:  { lat:37.3891, lng:-5.9845,  label:'Medical Shadowing · Clínica Santa Isabel',   name:'Clínica Santa Isabel',   sub:'Sevilla, Spain',   color:0xff9944, glowColor:'rgba(255,153,68,' },
-      cushing:  { lat:41.3026, lng:-72.9346, label:'History of Medicine · Yale',                name:'Cushing Brain Tumor Registry', sub:'New Haven, CT', color:0x8c6eff, glowColor:'rgba(140,110,255,' },
-      pcdd:     { lat:41.3162, lng:-72.9226, label:'Biomedical Engineering · Yale SEAS',        name:'PCDD',                    sub:'New Haven, CT',    color:0x44eeaa, glowColor:'rgba(68,238,170,' },
-      cambridge:{ lat:52.2053, lng:0.1218,   label:'STEM Research · CCIR',                       name:'Cambridge Centre',        sub:'Cambridge, UK',    color:0xcc88ff, glowColor:'rgba(204,136,255,' },
-    };
-
-    const canvas = document.getElementById('globeCanvas');
-    const container = canvas.parentElement;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-    renderer.setClearColor(0x060d18, 1);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1000);
-    camera.position.set(0, 0, 3.2);
-
-    function resize() {
-      const w = container.clientWidth, h = container.clientHeight;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    new ResizeObserver(resize).observe(container);
-
-    scene.add(new THREE.AmbientLight(0x1a2a4a, 2.2));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.0);
-    sun.position.set(5, 3, 5);
-    scene.add(sun);
-    const rim = new THREE.DirectionalLight(0x8899ff, 0.8);
-    rim.position.set(-4, 2, -3);
-    scene.add(rim);
-
-    const GLOBE_R = 1.0;
-
-    async function buildEarthTexture() {
-      const W = 2048, H = 1024;
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const ctx = c.getContext('2d');
-      const ocean = ctx.createLinearGradient(0, 0, 0, H);
-      ocean.addColorStop(0, '#0a1a3d'); ocean.addColorStop(0.5, '#0d2248'); ocean.addColorStop(1, '#081630');
-      ctx.fillStyle = ocean; ctx.fillRect(0, 0, W, H);
-      function px(lon, lat) { return [(lon + 180) / 360 * W, (90 - lat) / 180 * H]; }
-      function drawRings(rings) {
-        ctx.beginPath();
-        for (const ring of rings) {
-          if (ring.length < 3) continue;
-          const [x0, y0] = px(ring[0][0], ring[0][1]); ctx.moveTo(x0, y0);
-          for (let i = 1; i < ring.length; i++) { const [x, y] = px(ring[i][0], ring[i][1]); ctx.lineTo(x, y); }
-          ctx.closePath();
-        }
-        ctx.fill(); ctx.stroke();
-      }
-      try {
-        const res = await fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson');
-        const gj = await res.json();
-        ctx.fillStyle = '#1a3a2a'; ctx.strokeStyle = '#2e4832'; ctx.lineWidth = 0.5;
-        for (const f of gj.features) {
-          const g = f.geometry;
-          if (g.type === 'Polygon') drawRings(g.coordinates);
-          else if (g.type === 'MultiPolygon') for (const poly of g.coordinates) drawRings(poly);
-        }
-      } catch(e) {
-        ctx.fillStyle = '#1a3a2a'; ctx.strokeStyle = '#2e4832'; ctx.lineWidth = 0.8;
-        const fallback = [
-          [[-170,72],[-50,72],[-50,15],[-80,8],[-80,25],[-115,25],[-120,35],[-125,50],[-140,60],[-170,65]],
-          [[-35,-5],[-35,-55],[-70,-55],[-80,-35],[-80,-5],[-60,5],[-50,5]],
-          [[-10,72],[30,72],[30,35],[40,15],[15,0],[-18,15],[-10,35]],
-          [[25,72],[65,72],[70,60],[45,40],[30,42],[25,50]],
-          [[60,60],[130,60],[140,45],[140,25],[100,5],[70,15],[60,25],[55,40]],
-          [[114,-20],[155,-20],[152,-38],[130,-38],[115,-35]],
-          [[-180,-70],[180,-70],[180,-90],[-180,-90]]
-        ];
-        for (const poly of fallback) {
-          ctx.beginPath();
-          const [x0, y0] = px(poly[0][0], poly[0][1]); ctx.moveTo(x0, y0);
-          for (let i = 1; i < poly.length; i++) { const [x, y] = px(poly[i][0], poly[i][1]); ctx.lineTo(x, y); }
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 0.04; ctx.strokeStyle = '#8899cc'; ctx.lineWidth = 1;
-      for (let lat = -90; lat <= 90; lat += 30) { const y = (90-lat)/180*H; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-      for (let lng = -180; lng <= 180; lng += 30) { const x = (lng+180)/360*W; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      ctx.globalAlpha = 1;
-      return c;
-    }
-
-    const earthGeo = new THREE.SphereGeometry(GLOBE_R, 128, 64);
-    const earthMat = new THREE.MeshPhongMaterial({ color:0x0d2248, shininess:12, specular:new THREE.Color(0x112244) });
-    const earthMesh = new THREE.Mesh(earthGeo, earthMat);
-    scene.add(earthMesh);
-    buildEarthTexture().then(ec => {
-      const tex = new THREE.CanvasTexture(ec); tex.needsUpdate = true;
-      earthMat.map = tex; earthMat.color.set(0xffffff); earthMat.needsUpdate = true;
-    });
-
-    const atmGeo = new THREE.SphereGeometry(GLOBE_R * 1.025, 64, 32);
-    const atmMat = new THREE.ShaderMaterial({
-      side:THREE.FrontSide, transparent:true, depthWrite:false,
-      uniforms:{ glowColor:{ value:new THREE.Color(0x1a3a7a) } },
-      vertexShader:`varying vec3 vNormal;varying vec3 vViewDir;void main(){vNormal=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vViewDir=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
-      fragmentShader:`uniform vec3 glowColor;varying vec3 vNormal;varying vec3 vViewDir;void main(){float rim=1.-clamp(dot(vNormal,vViewDir),0.,1.);float a=pow(rim,3.5)*.55;gl_FragColor=vec4(glowColor,a);}`
-    });
-    scene.add(new THREE.Mesh(atmGeo, atmMat));
-
-    const N = 8000, sPos = new Float32Array(N*3);
-    for (let i=0;i<N;i++){const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=200+Math.random()*100;sPos[i*3]=r*Math.sin(ph)*Math.cos(th);sPos[i*3+1]=r*Math.sin(ph)*Math.sin(th);sPos[i*3+2]=r*Math.cos(ph);}
-    const sGeo=new THREE.BufferGeometry();sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
-    scene.add(new THREE.Points(sGeo,new THREE.PointsMaterial({color:0xd0e4ff,size:0.3,transparent:true,opacity:0.7,sizeAttenuation:true})));
-
-    function latLngToVec3(lat,lng,r){
-      const phi=(90-lat)*Math.PI/180,theta=(lng+180)*Math.PI/180;
-      return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));
-    }
-
-    const pinObjects=[], pinGroup=new THREE.Group();
-    Object.entries(PINS).forEach(([id,pin])=>{
-      const pos=latLngToVec3(pin.lat,pin.lng,GLOBE_R+0.01);
-      const stemH=0.055;
-      const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.003,0.003,stemH,6),new THREE.MeshBasicMaterial({color:pin.color,transparent:true,opacity:0.7}));
-      const head=new THREE.Mesh(new THREE.SphereGeometry(0.022,16,16),new THREE.MeshStandardMaterial({color:pin.color,emissive:pin.color,emissiveIntensity:0.6,metalness:0.1,roughness:0.3}));
-      const gc=document.createElement('canvas');gc.width=gc.height=64;
-      const gctx=gc.getContext('2d'),gr=gctx.createRadialGradient(32,32,0,32,32,32);
-      gr.addColorStop(0,pin.glowColor+'0.8)');gr.addColorStop(0.4,pin.glowColor+'0.3)');gr.addColorStop(1,pin.glowColor+'0)');
-      gctx.fillStyle=gr;gctx.fillRect(0,0,64,64);
-      const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-      glow.scale.set(0.18,0.18,1);
-      const pg=new THREE.Group();
-      stem.position.set(0,stemH/2,0);head.position.set(0,stemH+0.022,0);glow.position.set(0,stemH+0.022,0);
-      pg.add(stem,head,glow);pg.position.copy(pos);
-      pg.setRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),pos.clone().normalize()));
-      pinGroup.add(pg);
-      pinObjects.push({id,head,pinGrp:pg,pin});
-    });
-    scene.add(pinGroup);
-
-    let isDragging=false,prevMouse={x:0,y:0},rotX=0.3,rotY=-0.5,velX=0,velY=0;
-    const ROT=0.008;
-    canvas.addEventListener('mousedown',e=>{isDragging=true;prevMouse={x:e.clientX,y:e.clientY};velX=velY=0;});
-    window.addEventListener('mousemove',e=>{if(!isDragging)return;velX=(e.clientY-prevMouse.y)*ROT;velY=(e.clientX-prevMouse.x)*ROT;rotX+=velX;rotY+=velY;prevMouse={x:e.clientX,y:e.clientY};});
-    window.addEventListener('mouseup',()=>{isDragging=false;});
-    let prevTouch=null;
-    canvas.addEventListener('touchstart',e=>{prevTouch=e.touches[0];velX=velY=0;},{passive:true});
-    canvas.addEventListener('touchmove',e=>{if(!prevTouch)return;const t=e.touches[0];rotX+=(t.clientY-prevTouch.clientY)*ROT;rotY+=(t.clientX-prevTouch.clientX)*ROT;prevTouch=t;},{passive:true});
-    canvas.addEventListener('touchend',()=>{prevTouch=null;});
-
-    const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
-    const tooltip=document.getElementById('pinTooltip');
-    let hoveredPin=null;
-    canvas.addEventListener('mousemove',e=>{
-      const rect=canvas.getBoundingClientRect();
-      mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
-      mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
-      raycaster.setFromCamera(mouse,camera);
-      const hits=raycaster.intersectObjects(pinObjects.map(p=>p.head));
-      if(hits.length>0){
-        const found=pinObjects.find(p=>p.head===hits[0].object);
-        hoveredPin=found;canvas.style.cursor='pointer';
-        document.getElementById('ttLabel').textContent=found.pin.label;
-        document.getElementById('ttName').textContent=found.pin.name;
-        document.getElementById('ttSub').textContent=found.pin.sub;
-        tooltip.style.left=(e.clientX+16)+'px';tooltip.style.top=(e.clientY-10)+'px';tooltip.style.opacity='1';
-        document.querySelectorAll('.entry').forEach(el=>el.classList.toggle('active',el.dataset.pin===found.id));
-      } else {
-        hoveredPin=null;canvas.style.cursor=isDragging?'grabbing':'grab';tooltip.style.opacity='0';
-      }
-    });
-
-    let targetRotX=rotX,targetRotY=rotY,animating=false;
-    window.focusPin=function(id,el){
-      document.querySelectorAll('.entry').forEach(e=>e.classList.remove('active'));
-      el.classList.add('active');
-      const pin=PINS[id];if(!pin)return;
-      targetRotX=-(pin.lat*Math.PI/180)*0.7;
-      targetRotY=-(pin.lng+90)*Math.PI/180;
-      animating=true;
-    };
-
-    let lastInteract=performance.now();
-    ['mousedown','touchstart'].forEach(ev=>canvas.addEventListener(ev,()=>{lastInteract=performance.now();}));
-    let lastT=performance.now();
-    let onScreen=true;
-    new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;},{rootMargin:'100px'}).observe(renderer.domElement);
-    function animate(t){
-      requestAnimationFrame(animate);
-      if(!onScreen||document.hidden){lastT=t;return;}
-      const dt=(t-lastT)/16;lastT=t;
-      if(!isDragging){
-        if(animating){rotX+=(targetRotX-rotX)*0.06;rotY+=(targetRotY-rotY)*0.06;if(Math.abs(targetRotX-rotX)<0.001&&Math.abs(targetRotY-rotY)<0.001)animating=false;}
-        else{rotX+=velX*0.92*dt;velX*=0.92;rotY+=velY*0.92*dt;velY*=0.92;if(performance.now()-lastInteract>3000)rotY+=0.0004*dt;}
-      }
-      rotX=Math.max(-Math.PI/2.2,Math.min(Math.PI/2.2,rotX));
-      earthMesh.rotation.x=rotX;earthMesh.rotation.y=rotY;
-      pinGroup.rotation.x=rotX;pinGroup.rotation.y=rotY;
-      const pulse=0.85+0.15*Math.sin(t*0.003);
-      pinObjects.forEach(p=>{
-        const h=hoveredPin&&hoveredPin.id===p.id;
-        p.head.material.emissiveIntensity=h?1.2:0.6*pulse;
-        p.head.scale.setScalar(h?1.5:1.0);
-      });
-      renderer.render(scene,camera);
-    }
-    requestAnimationFrame(animate);
-  </script>
-<script src="night.js"></script>
-<script>
-// the research entries are clickable cards; this makes them reachable and usable from the keyboard too
-document.querySelectorAll('.entry[data-pin]').forEach(function (e) {
-  e.tabIndex = 0; e.setAttribute('role', 'button');
-  e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); e.click(); } });
-});
-</script>
-<script src="nav.js" defer></script>
+<p class="pencil aside">want the spinning globe version? it lives in <a href="research-globe.html">the lab</a>.</p>
+</main>
+<footer class="site-foot">
+  <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>
+  <a href="https://github.com/sofiagrimm">GitHub</a>
+  <span class="coords">41.3083° N, 72.9279° W</span>
+</footer>
+<script src="gh.js"></script>
 </body>
 </html>

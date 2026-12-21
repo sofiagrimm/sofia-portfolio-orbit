@@ -115,27 +115,16 @@ const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return
 
 function notFoundPage() {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lost in space | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Inter:wght@400;500&family=Reenie+Beanie&display=swap">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
-  main{position:relative;z-index:10}
-  body{display:grid;place-items:center;padding:24px;color:#dfe7ff;font-family:Inter,system-ui,sans-serif;text-align:center;
-    background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
-      radial-gradient(1.5px 1.5px at 33% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff8 50%,transparent 51%),
-      radial-gradient(1px 1px at 60% 40%,#fff6 50%,transparent 51%),#0b1633}
-  .code{font-family:'Reenie Beanie',cursive;font-size:40px;color:#f3b6c8}
-  h1{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:6px 0 14px}
-  p{color:#b9c6ea;font-size:16px;line-height:1.6;max-width:30em;margin:0 auto}
-  nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
-  nav a{font-family:'Reenie Beanie',cursive;font-size:28px;color:#dfe7ff;text-decoration:none}
-  nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
-</style></head><body><main>
-  <div class="code">404</div>
-  <h1>this page drifted out of orbit</h1>
-  <p>Nothing lives at this address. Try one of these instead:</p>
-  <nav aria-label="Site"><a href="/about">./about</a><a href="/research">./research</a><a href="/projects">./projects</a><a href="/lab/">./lab</a><a href="/contact">./contact</a></nav>
-</main><script src="/night.js"></script></body></html>`;
+<title>Not on the shelf | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>.lost{max-width:620px;margin-top:64px;transform:rotate(-.8deg)}.lost h1{font:400 clamp(30px,5vw,44px)/1.15 var(--display);margin:22px 0 4px}</style>
+</head><body>
+<header class="site-head"><a class="site-name" href="/">Sofia Grimm</a>
+<nav class="site-nav" aria-label="Site"><ul><li><a href="/about">about</a></li><li><a href="/research">research</a></li><li><a href="/projects">projects</a></li><li><a href="/lab/">lab</a></li><li><a href="/contact">contact</a></li></ul></nav></header>
+<main id="main"><article class="card lost"><p class="callno">404</p><h1>Not on the shelf.</h1>
+<p class="where">Nothing is filed at this address.</p><p>Try the <a href="/">front page</a>, or one of the drawers above.</p></article></main>
+</body></html>`;
 }
 const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });
 
