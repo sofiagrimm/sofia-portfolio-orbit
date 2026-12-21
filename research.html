@@ -28,10 +28,11 @@ h1{font:400 58px/64px var(--hand2);color:var(--navy);transform:rotate(-1.5deg);t
 h2{font:400 34px/64px var(--hand);color:#b23a48;margin-top:10px}
 h2 u{text-decoration-thickness:2px;text-underline-offset:6px}
 .entry{position:relative;margin-bottom:32px}
-.entry h3{font:400 26px/32px var(--hand2);color:var(--navy);padding-right:96px}
-.entry .meta{font:400 14px/32px var(--typed);color:var(--pencil);padding-right:96px}
+.entry h3{font:400 26px/32px var(--hand2);color:var(--navy)}
+.entry .meta{font:400 14px/32px var(--typed);color:var(--pencil)}
+.entry::after{content:"";display:block;clear:both}
 .entry p{font-size:16px;line-height:32px}
-.taped{position:absolute;right:-8px;top:-4px;width:78px;border-radius:5px;transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.taped{float:right;width:74px;margin:2px -4px 10px 18px;border-radius:5px;transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.25)}
 .taped::before{content:""}
 .on-wood.aside{margin-top:44px;transform:rotate(-1deg)}
 @media (max-width:900px){.spread{grid-template-columns:1fr}.pg.l,.pg.r{box-shadow:none}.pg{padding:36px 22px 48px 58px}.pg.l{border-bottom:2px dashed #d8d2c4}h1{font-size:46px}}
