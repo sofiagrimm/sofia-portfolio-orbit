@@ -492,8 +492,10 @@ function startLap() {
 function finish() {
   C.on = false; const t = C.t, isBest = !C.best || t < C.best.t;
   if (isBest) { C.best = { t, path: C.lap }; try { localStorage.setItem('sg_world_best2', JSON.stringify(C.best)); } catch (e) {} }
-  toast(isBest ? 'new best: ' + fmt(t) + '!' : 'lap ' + fmt(t) + '. best is ' + fmt(C.best.t)); play(isBest ? 'done' : 'place');
+  toast(isBest ? 'all the way round my life in ' + fmt(t) + '. new best!' : 'lap ' + fmt(t) + '. best is ' + fmt(C.best.t)); play(isBest ? 'done' : 'place');
+  if (!still) { const cols = [PINK, HOT, BLUE, COB, YEL, GREEN]; for (let k = 0; k < 80; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.5), new THREE.MeshBasicMaterial({ color: cols[k % 6], side: THREE.DoubleSide })); m.position.set(cue.x + (Math.random() - .5) * 3, 6 + Math.random() * 3, cue.z + (Math.random() - .5) * 3); scene.add(m); confetti.push({ m, vx: (Math.random() - .5) * 8, vy: Math.random() * 4, vz: (Math.random() - .5) * 8, r: Math.random() * 6 }); } }
 }
+const confetti = [];
 
 // ---------- input ----------
 const keys = {};
@@ -634,6 +636,7 @@ function frame(now) {
     c.m.rotation.y = t0 * 2; c.m.position.y = 1.2 + Math.sin(t0 * 2 + c.x) * 0.15 + (c.high ? 0.6 : 0);
     if (Math.hypot(cue.x - c.x, cue.z - c.z) < 1.1 && (!c.high || cue.y > 0.35)) { c.got = true; coinsGot++; play('done'); toast('Sofia ' + c.text); $('facts').textContent = 'coins ' + coinsGot + ' of ' + coins.length; $('facts').hidden = false; }
   }
+  for (let k = confetti.length - 1; k >= 0; k--) { const c = confetti[k]; c.vy -= 9 * dt; c.m.position.x += c.vx * dt; c.m.position.y += c.vy * dt; c.m.position.z += c.vz * dt; c.m.rotation.x += c.r * dt; c.m.rotation.y += c.r * dt * .7; if (c.m.position.y < 0) { scene.remove(c.m); confetti.splice(k, 1); } }
   fadeStep();
   // camera
   look.set(cue.x + cue.vx * 0.35, 0, cue.z + cue.vz * 0.35); camPos.copy(look).add(CAM);
