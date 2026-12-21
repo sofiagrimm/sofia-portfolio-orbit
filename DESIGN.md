@@ -99,3 +99,32 @@ previewed when hovering a menu link. See sfx/CREDITS.txt and music/CREDITS.txt.
 
 Tracks on the title page: 01 researcher, 02 archivist, 03 traveller, 04 builder, 05 puzzler,
 06 all of the above. Site menu: research, projects, travel, crossword, about, the lab, contact, the world.
+
+## Direction: the card room (projects), Dec 21 2026
+
+The rule (antislop-ui): direction is not optional. This page's direction, written before building.
+
+**Purpose.** Eight projects dealt as Sofia's own cat playing cards. The room exists to make you pick one up.
+The cards are the subject and are never restyled; everything else is the table they lie on.
+
+**References** (her Pinterest, measured with design-dna / extract-taste k-means on the pin pixels):
+- suit-woven casino fabric pin: felt #873327, deep #6f2e2b, lattice tone #a0443d
+- top-down "hands on red felt" painting: chips green #5f8a68 with cream #f1e4c9 edge spots
+- Lucky Las Vegas poster: gold #ebab15; poker-room pendant: brass #ce8648; wood #8d5a35 / #672e18
+- Queen-of-hearts line-art card: card red #9d1f21, cream #f6ead2
+- pool table top-down painting: green felt #4f7d5a, rails wood
+
+**Palette, capped.** Felt red (base) + cream (text, ivory) + one accent, gold, used only for the printed layout
+(rules, betting rings, the house rule) and the pressed toggle. Chips and drinks keep their own object colours.
+
+**Hand, not vector.** Nothing on this page is a clean vector shape any more:
+- the felt is one drawn image (work/felt.py): every lattice line pushed by an Ornstein-Uhlenbeck wobble
+  (claudedraw), pen lifts, a suit per diamond each with its own size and tilt, fibre grain, no tiling, no glow;
+- the drinks and matchbook are drawn stroke by stroke (drawing-skill method: fills stage checked, then ink,
+  then a correction pass) with the illustration-trial ink engine, colour laid with kalakar (hand-drawn-svg);
+- the printed gold rules wobble through an SVG displacement, like ink on cloth.
+
+**Light.** From the material, not a lamp glow (taste-skill): no vignette, no spotlight pool, no dust motes.
+
+**Motion.** Only when touched: a drink sloshes, the ice clinks, the matchbook flips open on a lit match.
+Nothing loops on its own.

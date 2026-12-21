@@ -148,9 +148,9 @@
     return c.toDataURL(); })();
   function defs() {
     var d = el('defs', {});
-    d.innerHTML = '<pattern id="pGrid" width="1200" height="750" patternUnits="userSpaceOnUse"><image href="/img/felt-red.webp" width="1200" height="750"/></pattern><pattern id="pFleck" width="160" height="160" patternUnits="userSpaceOnUse"><image href="' + FLECK + '" width="160" height="160"/></pattern>' +
+    d.innerHTML = '<pattern id="pFeltG" width="800" height="500" patternUnits="userSpaceOnUse"><image href="/img/felt-green.webp" width="800" height="500"/></pattern><pattern id="pWoodT" width="800" height="200" patternUnits="userSpaceOnUse"><image href="/img/wood.webp" width="800" height="200"/></pattern><filter id="poolWob" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="pGrid" width="1200" height="750" patternUnits="userSpaceOnUse"><image href="/img/felt-red.webp" width="1200" height="750"/></pattern><pattern id="pFleck" width="160" height="160" patternUnits="userSpaceOnUse"><image href="' + FLECK + '" width="160" height="160"/></pattern>' +
       '<radialGradient id="redFelt" cx="30%" cy="45%" r="80%"><stop offset="0" stop-color="#8a2a2c" stop-opacity=".9"/><stop offset=".6" stop-color="#6e1f22" stop-opacity="0"/><stop offset="1" stop-color="#3a0c0f" stop-opacity=".6"/></radialGradient>' +
-      '<linearGradient id="rackWood"><stop offset="0" stop-color="#e2b07a"/></linearGradient>' +
+      '<linearGradient id="rackWood"><stop offset="0" stop-color="#a86b3c"/></linearGradient>' +
       '<pattern id="pSpeckPat" width="96" height="96" patternUnits="userSpaceOnUse"><image href="' + SPECK + '" width="96" height="96"/></pattern>' + '<filter id="pSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="3"/>' +
       '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.6 1.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
       '<linearGradient id="pWood"><stop offset="0" stop-color="' + WOOD + '"/></linearGradient>' +
@@ -192,10 +192,10 @@
     // past the foot rail: the same notebook paper as the rest of the site
     rectUV(END - R, 0, tail - END + R, SV, { fill: '#873327' });
     rectUV(END - R, 0, tail - END + R, SV, { fill: 'url(#pGrid)' });
-    rectUV(0, 0, END, SV, { fill: FELT });
-    rectUV(0, 0, END, rail, { fill: 'url(#pWood)' }); rectUV(0, SV - rail, END, rail, { fill: 'url(#pWood)' });
-    rectUV(0, 0, rail, SV, { fill: 'url(#pWood)' }); rectUV(END - rail, 0, rail, SV, { fill: 'url(#pWood)' });
-    var inkLine = { fill: 'none', stroke: '#1d1b1a', 'stroke-width': Math.max(2.5, R * .14) };
+    rectUV(0, 0, END, SV, { fill: FELT }); rectUV(0, 0, END, SV, { fill: 'url(#pFeltG)' });
+    rectUV(0, 0, END, rail, { fill: 'url(#pWoodT)' }); rectUV(0, SV - rail, END, rail, { fill: 'url(#pWoodT)' });
+    rectUV(0, 0, rail, SV, { fill: 'url(#pWoodT)' }); rectUV(END - rail, 0, rail, SV, { fill: 'url(#pWoodT)' });
+    var inkLine = { fill: 'none', stroke: '#1d1b1a', 'stroke-width': Math.max(2.5, R * .14), filter: 'url(#poolWob)' };
     rectUV(0, 0, END, SV, Object.assign({}, inkLine)); rectUV(rail, rail, END - 2 * rail, SV - 2 * rail, Object.assign({}, inkLine));
     rectUV(rail, rail, END - 2 * rail, cush, { fill: FELT2 }); rectUV(rail, SV - rail - cush, END - 2 * rail, cush, { fill: FELT2 });
     rectUV(rail, rail, cush, SV - 2 * rail, { fill: FELT2 }); rectUV(END - rail - cush, rail, cush, SV - 2 * rail, { fill: FELT2 });
@@ -207,12 +207,12 @@
     var h0 = P(SU * .78, rail), h1 = P(SU * .78, SV - rail); el('line', { x1: h0.x, y1: h0.y, x2: h1.x, y2: h1.y, stroke: CREAM, 'stroke-width': 1.5, opacity: '.25', 'stroke-dasharray': '6 8' });
     var cap = function (u, v, txt, size, font, fill, rot, op) { var p = P(u, v), t = el('text', { x: p.x, y: p.y, 'text-anchor': 'middle', 'font-family': font, 'font-size': size, fill: fill, opacity: op, transform: 'rotate(' + rot + ' ' + p.x + ' ' + p.y + ')' }); t.textContent = txt; };
     var m = Math.min(SU, SV);
-    cap(SU * 1.3, SV * .76, 'sofia grimm\u2019s card table', m * .085, "'Pinyon Script',cursive", '#4a1631', -3, .35);
-    cap(SU * 2.35, SV * .3, 'this way to the cards', m * .045, "'Sofia Hand',cursive", '#1d1b1a', 0, .6);
+    cap(SU * 1.3, SV * .76, 'sofia grimm\u2019s card table', m * .085, "'Pinyon Script',cursive", '#f6ead2', -3, .45);
+    cap(SU * 2.35, SV * .3, 'this way to the cards', m * .045, "'Sofia Hand',cursive", '#f6ead2', 0, .8);
     var a0 = P(SU * 2.62, SV * .4), a1 = P(SU * 2.84, SV * .4), hs = m * .025;
-    el('path', { d: 'M' + a0.x + ' ' + a0.y + ' L' + a1.x + ' ' + a1.y, stroke: '#1d1b1a', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: '.6' });
+    el('path', { d: 'M' + a0.x + ' ' + a0.y + ' L' + a1.x + ' ' + a1.y, stroke: '#f6ead2', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: '.8' });
     var hp = land ? 'M' + (a1.x - hs) + ' ' + (a1.y - hs) + ' L' + a1.x + ' ' + a1.y + ' L' + (a1.x - hs) + ' ' + (a1.y + hs) : 'M' + (a1.x - hs) + ' ' + (a1.y - hs) + ' L' + a1.x + ' ' + a1.y + ' L' + (a1.x + hs) + ' ' + (a1.y - hs);
-    el('path', { d: hp, fill: 'none', stroke: '#1d1b1a', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.6' });
+    el('path', { d: hp, fill: 'none', stroke: '#f6ead2', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.8' });
   }
 
   function props() {
@@ -243,7 +243,7 @@
     var tri = 'M' + c1.x + ' ' + c1.y + ' L' + c2.x + ' ' + c2.y + ' L' + c3.x + ' ' + c3.y + 'Z';
     el('path', { d: tri, fill: 'none', stroke: '#1d1b1a', 'stroke-width': R * .8, 'stroke-linejoin': 'round', opacity: '.18', transform: 'translate(' + R * .25 + ' ' + R * .3 + ')' }, rack);
     el('path', { d: tri, fill: 'none', stroke: '#1d1b1a', 'stroke-width': R * .8 + 6, 'stroke-linejoin': 'round' }, rack);
-    el('path', { d: tri, fill: 'none', stroke: 'url(#rackWood)', 'stroke-width': R * .8, 'stroke-linejoin': 'round' }, rack);
+    el('path', { d: tri, fill: 'none', stroke: 'url(#pWoodT)', 'stroke-width': R * .8, 'stroke-linejoin': 'round' }, rack);
     
     var a0 = P(SU * .25 + R * 1.4, midV), a1 = P(apexU - R * 1.2, midV), aimLen = (apexU - R * 2.05) - SU * .25;
     aimLine = el('line', { x1: a0.x, y1: a0.y, x2: a1.x, y2: a1.y, stroke: CREAM, 'stroke-width': 2, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round', opacity: .25 }); aimLine.dataset.len = aimLen;
