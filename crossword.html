@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grimm Crossword | Sofia Grimm</title>
+<meta name="description" content="A crossword about Sofia Grimm: her labs, her hackathons, her languages and the cities she's lived in.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+<meta property="og:title" content="The Grimm Crossword"><meta property="og:description" content="A crossword about Sofia Grimm's labs, hackathons, languages and cities.">
+<meta property="og:url" content="https://www.sofiagrimm.com/crossword"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+/* The Grimm Crossword. The solving interface follows the newspaper crossword app people know:
+   yellow square, blue word, clue bar, timer, check and reveal. Around it the page is a Bodoni
+   type poster: thick and thin strokes, giant letters turned on the diagonal, a narrow justified column. */
+:root{--ink:#121212;--paper:#fff;--sel:#ffda00;--word:#a7d8ff;--bar:#dcefff;--wrong:#e63333;--revealed:#2860d8;--line:#959595;
+  --didone:'Bodoni Moda',Didot,'Times New Roman',serif;--franklin:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--franklin);overflow-x:hidden;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the poster around the puzzle */
+.deco{position:fixed;pointer-events:none;user-select:none;color:var(--ink);font-family:var(--didone);font-variation-settings:'opsz' 96;z-index:0}
+.amp{left:-6vw;top:-14vh;font:400 74vh/1 var(--didone);transform:rotate(-14deg)}
+.across{left:-1vw;bottom:-6vh;font:700 22vh/.8 var(--didone);transform:rotate(-90deg);transform-origin:left bottom;translate:15vh 0;letter-spacing:-.02em}
+.down{right:-3vw;bottom:-4vh;font:italic 400 30vh/.8 var(--didone);transform:rotate(-55deg);transform-origin:right bottom;opacity:1}
+.rule-thin{position:fixed;left:0;right:0;top:50%;height:1px;background:var(--ink);transform:rotate(-55deg);z-index:0;pointer-events:none}
+
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;padding:18px 28px 0 calc(28px + 12vh)}
+.home{font:italic 600 18px/1 var(--didone);text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{font:italic 500 16px/1 var(--didone);text-decoration:none}
+nav a:hover,.home:hover{text-decoration:underline;text-underline-offset:4px}
+
+main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:20px 28px 60px calc(28px + 12vh)}
+.mast{display:flex;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.mast h1{font:700 clamp(40px,5.4vw,74px)/.9 var(--didone);letter-spacing:-.02em}
+.mast h1 i{font-weight:400}
+.mast p{font:400 14px/1.4 var(--franklin);color:#333;padding-bottom:6px}
+.mast p b{font-weight:700;color:var(--ink)}
+
+.toolbar{display:flex;align-items:center;gap:6px;border-bottom:1px solid #dcdcdc;padding:8px 0;margin-bottom:14px;flex-wrap:wrap}
+.toolbar button{font:600 14px/1 var(--franklin);background:none;border:0;padding:9px 12px;border-radius:4px;cursor:pointer;color:var(--ink)}
+.toolbar button:hover{background:#f0f0f0}
+.timer{font:700 16px/1 var(--franklin);min-width:66px;padding:0 8px;font-variant-numeric:tabular-nums}
+.toolbar .grow{flex:1}
+
+.play{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+.cluebar{display:flex;align-items:center;gap:12px;background:var(--bar);min-height:52px;padding:10px 16px;margin-bottom:10px;font:500 17px/1.3 var(--franklin)}
+.cluebar b{font-weight:800}
+.board{position:relative;width:100%}
+.grid{display:grid;border:2px solid var(--ink);background:var(--ink);gap:1px;touch-action:manipulation}
+.cell{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center;cursor:pointer;user-select:none}
+.cell.blk{background:var(--ink);cursor:default}
+.cell .n{position:absolute;left:2px;top:1px;font:500 clamp(8px,1vw,11px)/1 var(--franklin)}
+.cell .ch{font:500 clamp(14px,2.2vw,26px)/1 var(--franklin);text-transform:uppercase;margin-top:6%}
+.cell.word{background:var(--word)}
+.cell.sel{background:var(--sel)}
+.cell.bad .ch{color:var(--wrong)}
+.cell.bad::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:1.5px;background:var(--wrong);transform:rotate(-45deg)}
+.cell.rev .ch{color:var(--revealed)}
+.cell.rev::before{content:"";position:absolute;right:0;top:0;border:5px solid transparent;border-top-color:var(--revealed);border-right-color:var(--revealed)}
+#kbd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
+
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.clues h2{font:700 12px/1 var(--franklin);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #dcdcdc;padding-bottom:8px;margin-bottom:6px}
+.clues ol{list-style:none;max-height:62vh;overflow:auto}
+.clues li{display:flex;gap:10px;padding:6px 8px;font:400 15px/1.35 var(--franklin);cursor:pointer;border-left:10px solid transparent;border-radius:0}
+.clues li b{min-width:20px;text-align:right;font-weight:700}
+.clues li.cur{background:var(--word)}
+.clues li.other{border-left-color:var(--word)}
+.clues li.done{color:#999}
+
+.colophon{margin-top:40px;max-width:260px;font:400 13px/1.45 var(--didone);text-align:justify;hyphens:auto;column-count:1}
+.colophon:first-line{font-variant:small-caps}
+
+.solved{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(255,255,255,.82)}
+.solved.on{display:grid}
+.solved div{background:#fff;border:1px solid var(--ink);padding:34px 40px 30px;text-align:center;max-width:380px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.solved h2{font:italic 400 44px/1 var(--didone);margin-bottom:10px}
+.solved p{font:400 16px/1.4 var(--franklin)}
+.solved button{margin-top:18px;font:700 15px var(--franklin);background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+
+@media (max-width:980px){.play{grid-template-columns:1fr}.clues ol{max-height:none}}
+@media (max-width:640px){header,main{padding-left:16px;padding-right:16px}.amp,.across,.down,.rule-thin{opacity:.08}.clues{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="deco amp" aria-hidden="true">&amp;</div>
+<div class="deco across" aria-hidden="true">Across</div>
+<div class="deco down" aria-hidden="true">Down</div>
+
+<header>
+  <a class="home" href="index.html">Sofia Grimm</a>
+  <nav aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+</header>
+
+<main id="main">
+  <div class="mast">
+    <h1>The Grimm <i>Crossword</i></h1>
+    <p><b>December 2026.</b> By Sofia Grimm. Every answer is somewhere on this site.</p>
+  </div>
+  <div class="toolbar">
+    <span class="timer" id="timer" aria-label="Time">0:00</span>
+    <button type="button" id="pause">Pause</button>
+    <span class="grow"></span>
+    <button type="button" id="clear">Clear</button>
+    <button type="button" id="checkw">Check word</button>
+    <button type="button" id="check">Check puzzle</button>
+    <button type="button" id="revw">Reveal word</button>
+    <button type="button" id="rev">Reveal puzzle</button>
+  </div>
+  <div class="play">
+    <div>
+      <div class="cluebar" id="cluebar" aria-live="polite"></div>
+      <div class="board">
+        <div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div>
+        <input id="kbd" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type answers here">
+      </div>
+    </div>
+    <div class="clues">
+      <section><h2>Across</h2><ol id="ca"></ol></section>
+      <section><h2>Down</h2><ol id="cd"></ol></section>
+    </div>
+  </div>
+  <p class="colophon">Set in Bodoni and Franklin. Giambattista Bodoni cut his types in Parma, with strokes that swing from hairline to heavy; this page borrows the swing. Click a square to start, click again to turn, and type. Tab moves to the next word.</p>
+</main>
+
+<div class="solved" id="solved" role="dialog" aria-modal="true" aria-labelledby="sv"><div><h2 id="sv">You solved it!</h2><p id="svp"></p><button type="button" id="svb">Admire the grid</button></div></div>
+
+<script>
+var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", "", ""], ["P", "Y", "T", "O", "R", "C", "H", "", "", "", "", "", "P", "", "", "V"], ["", "", "", "N", "", "", "", "", "", "S", "E", "V", "I", "L", "L", "A"], ["", "H", "I", "G", "L", "E", "Y", "", "", "", "", "", "P", "", "", "N"], ["", "", "", "K", "", "", "", "", "", "Y", "A", "L", "E", "", "", "T"], ["L", "E", "G", "O", "", "", "D", "", "", "", "", "", "T", "", "", "A"], ["A", "", "", "N", "E", "U", "R", "O", "P", "R", "I", "N", "T", "", "", "G"], ["T", "", "", "G", "", "", "O", "", "", "", "", "", "E", "", "", "E"], ["I", "", "J", "", "C", "U", "S", "H", "I", "N", "G", "", "", "C", "", ""], ["N", "", "U", "", "", "", "O", "", "", "", "", "B", "", "H", "", ""], ["", "", "L", "", "", "", "P", "R", "O", "T", "E", "O", "M", "I", "C", "S"], ["", "", "I", "", "", "", "H", "", "", "", "", "D", "", "C", "", ""], ["", "", "A", "R", "C", "H", "I", "V", "E", "S", "", "O", "", "A", "", ""], ["", "", "", "", "", "", "L", "", "", "", "", "N", "", "G", "", ""], ["F", "E", "R", "M", "I", "L", "A", "B", "", "", "", "I", "", "O", "", ""]], "words": [["CUSHING", 8, 4, "A", "Harvey ___, whose brain tumor registry I transcribed, all 420 case files"], ["DROSOPHILA", 5, 6, "D", "Fly behind my enhancer trap line at Stan-X"], ["PROTEOMICS", 10, 6, "A", "Top-down ___, my work in the Sun Lab"], ["NEUROPRINT", 6, 3, "A", "Parkinson's tracker that took 3rd at HackDartmouth"], ["ARCHIVES", 12, 2, "A", "Where I spend a lot of time with the Cushing registry"], ["HONGKONG", 0, 3, "D", "Where I grew up"], ["FERMILAB", 14, 0, "A", "Where I trained CNNs to sort gravitational lenses"], ["PIPETTE", 1, 12, "D", "What I'm holding in most of my lab photos"], ["SEVILLA", 2, 9, "A", "Spanish city where I shadowed doctors, all in Spanish"], ["PYTORCH", 1, 0, "A", "Framework behind my lens classifiers"], ["VANTAGE", 1, 15, "D", "My Polymarket terminal, Best Solo Hack at YHack"], ["CHICAGO", 8, 13, "D", "Where I moved at fourteen for high school"], ["HIGLEY", 3, 1, "A", "Yale School of Medicine lab where I study locus coeruleus axons"], ["BODONI", 9, 11, "D", "Typeface on this very page"], ["JULIA", 8, 2, "D", "Language of my green vehicle routing model"], ["YALE", 4, 9, "A", "Where I study, class of 2029"], ["LEGO", 5, 0, "A", "A House Like Yours is 724 pieces of this"], ["LATIN", 5, 0, "D", "One of my four languages, rated working"]]};
+(function () {
+  var G = PUZ.grid, H = G.length, W = G[0].length, gridEl = document.getElementById('grid'), kbd = document.getElementById('kbd');
+  gridEl.style.gridTemplateColumns = 'repeat(' + W + ',1fr)';
+  var fill = G.map(function (r) { return r.map(function () { return ''; }); }), cells = [], words = [], num = {};
+  // numbering, in reading order
+  var n = 0;
+  for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) {
+    if (!G[r][c]) continue;
+    var a = (c === 0 || !G[r][c - 1]) && c + 1 < W && G[r][c + 1], d = (r === 0 || !G[r - 1][c]) && r + 1 < H && G[r + 1][c];
+    if (a || d) num[r + ',' + c] = ++n;
+  }
+  PUZ.words.forEach(function (w) { words.push({ ans: w[0], r: w[1], c: w[2], d: w[3], clue: w[4], n: num[w[1] + ',' + w[2]] }); });
+  words.sort(function (x, y) { return x.n - y.n; });
+  function cellsOf(w) { var out = []; for (var i = 0; i < w.ans.length; i++) out.push([w.r + (w.d === 'D' ? i : 0), w.c + (w.d === 'A' ? i : 0)]); return out; }
+  function wordAt(r, c, d) { return words.filter(function (w) { return w.d === d && cellsOf(w).some(function (p) { return p[0] === r && p[1] === c; }); })[0]; }
+  // build the grid
+  for (var r2 = 0; r2 < H; r2++) { cells.push([]); for (var c2 = 0; c2 < W; c2++) {
+    var el = document.createElement('div'); el.className = 'cell' + (G[r2][c2] ? '' : ' blk'); el.setAttribute('role', 'gridcell');
+    if (G[r2][c2]) { if (num[r2 + ',' + c2]) { var s = document.createElement('span'); s.className = 'n'; s.textContent = num[r2 + ',' + c2]; el.appendChild(s); }
+      var ch = document.createElement('span'); ch.className = 'ch'; el.appendChild(ch);
+      (function (rr, cc) { el.addEventListener('click', function () { if (cur.r === rr && cur.c === cc) toggle(); else select(rr, cc, cur.d); kbd.focus(); }); })(r2, c2); }
+    gridEl.appendChild(el); cells[r2].push(el); } }
+  // clue lists
+  var lists = { A: document.getElementById('ca'), D: document.getElementById('cd') };
+  words.forEach(function (w) { var li = document.createElement('li'); li.innerHTML = '<b>' + w.n + '</b><span></span>'; li.lastChild.textContent = w.clue; w.li = li;
+    li.addEventListener('click', function () { select(w.r, w.c, w.d); kbd.focus(); }); lists[w.d].appendChild(li); });
+  var cur = { r: words[0].r, c: words[0].c, d: words[0].d };
+  function toggle() { var o = cur.d === 'A' ? 'D' : 'A'; if (wordAt(cur.r, cur.c, o)) select(cur.r, cur.c, o); }
+  function select(r, c, d) { if (!wordAt(r, c, d)) d = d === 'A' ? 'D' : 'A'; cur = { r: r, c: c, d: d }; paint(); }
+  function paint() {
+    var w = wordAt(cur.r, cur.c, cur.d), other = wordAt(cur.r, cur.c, cur.d === 'A' ? 'D' : 'A');
+    for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) { if (!G[r][c]) continue; var e = cells[r][c]; e.classList.remove('sel', 'word'); e.querySelector('.ch').textContent = fill[r][c]; }
+    cellsOf(w).forEach(function (p) { cells[p[0]][p[1]].classList.add('word'); });
+    cells[cur.r][cur.c].classList.add('sel');
+    words.forEach(function (x) { x.li.classList.toggle('cur', x === w); x.li.classList.toggle('other', x === other);
+      x.li.classList.toggle('done', cellsOf(x).every(function (p) { return fill[p[0]][p[1]]; })); });
+    document.getElementById('cluebar').innerHTML = '<b>' + w.n + (w.d === 'A' ? 'A' : 'D') + '</b><span></span>';
+    document.getElementById('cluebar').lastChild.textContent = w.clue;
+    w.li.scrollIntoView({ block: 'nearest' });
+  }
+  function step(dir) { var w = wordAt(cur.r, cur.c, cur.d), ps = cellsOf(w), i = ps.findIndex(function (p) { return p[0] === cur.r && p[1] === cur.c; }), j = i + dir;
+    if (j >= 0 && j < ps.length) { cur.r = ps[j][0]; cur.c = ps[j][1]; } }
+  function nextWord(back) { var i = words.indexOf(wordAt(cur.r, cur.c, cur.d)); var w = words[(i + (back ? -1 : 1) + words.length) % words.length]; select(w.r, w.c, w.d); }
+  function move(dr, dc) { var r = cur.r + dr, c = cur.c + dc; while (r >= 0 && r < H && c >= 0 && c < W) { if (G[r][c]) { cur.r = r; cur.c = c; break; } r += dr; c += dc; } }
+  function type(ch) { start(); fill[cur.r][cur.c] = ch; cells[cur.r][cur.c].classList.remove('bad'); step(1); paint(); won(); }
+  kbd.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (/^[a-z]$/i.test(k)) { e.preventDefault(); type(k.toUpperCase()); return; }
+    if (k === 'Backspace') { e.preventDefault(); if (!fill[cur.r][cur.c]) step(-1); fill[cur.r][cur.c] = ''; paint(); return; }
+    if (k === 'Tab') { e.preventDefault(); nextWord(e.shiftKey); return; }
+    if (k === ' ' ) { e.preventDefault(); toggle(); return; }
+    var arrows = { ArrowRight: [0, 1, 'A'], ArrowLeft: [0, -1, 'A'], ArrowDown: [1, 0, 'D'], ArrowUp: [-1, 0, 'D'] };
+    if (arrows[k]) { e.preventDefault(); var a = arrows[k]; if (cur.d !== a[2] && wordAt(cur.r, cur.c, a[2])) { cur.d = a[2]; } else move(a[0], a[1]); select(cur.r, cur.c, cur.d); }
+  });
+  kbd.addEventListener('input', function () { var v = kbd.value.replace(/[^a-z]/ig, ''); if (v) type(v.slice(-1).toUpperCase()); kbd.value = ''; });
+  gridEl.addEventListener('click', function () { kbd.focus(); });
+  // timer
+  var t0 = 0, acc = 0, running = false, tick, timerEl = document.getElementById('timer');
+  function fmt(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function now() { return Math.floor((acc + (running ? Date.now() - t0 : 0)) / 1000); }
+  function start() { if (running || isWon) return; running = true; t0 = Date.now(); tick = setInterval(function () { timerEl.textContent = fmt(now()); }, 500); document.getElementById('pause').textContent = 'Pause'; }
+  function stop() { if (!running) return; acc += Date.now() - t0; running = false; clearInterval(tick); timerEl.textContent = fmt(now()); }
+  document.getElementById('pause').addEventListener('click', function () { if (running) { stop(); this.textContent = 'Resume'; } else { start(); kbd.focus(); } });
+  // check and reveal
+  function mark(ps) { ps.forEach(function (p) { var e = cells[p[0]][p[1]]; if (fill[p[0]][p[1]] && fill[p[0]][p[1]] !== G[p[0]][p[1]]) e.classList.add('bad'); }); }
+  function reveal(ps) { ps.forEach(function (p) { if (fill[p[0]][p[1]] !== G[p[0]][p[1]]) { fill[p[0]][p[1]] = G[p[0]][p[1]]; cells[p[0]][p[1]].classList.add('rev'); cells[p[0]][p[1]].classList.remove('bad'); } }); paint(); won(); }
+  function all() { var o = []; for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) if (G[r][c]) o.push([r, c]); return o; }
+  document.getElementById('checkw').addEventListener('click', function () { mark(cellsOf(wordAt(cur.r, cur.c, cur.d))); });
+  document.getElementById('check').addEventListener('click', function () { mark(all()); });
+  document.getElementById('revw').addEventListener('click', function () { reveal(cellsOf(wordAt(cur.r, cur.c, cur.d))); });
+  document.getElementById('rev').addEventListener('click', function () { reveal(all()); });
+  document.getElementById('clear').addEventListener('click', function () { all().forEach(function (p) { fill[p[0]][p[1]] = ''; cells[p[0]][p[1]].classList.remove('bad', 'rev'); }); paint(); });
+  var isWon = false;
+  function won() { if (isWon || !all().every(function (p) { return fill[p[0]][p[1]] === G[p[0]][p[1]]; })) return;
+    isWon = true; stop(); document.getElementById('svp').textContent = 'Finished in ' + fmt(now()) + '. Every answer is somewhere on this site.'; document.getElementById('solved').classList.add('on'); document.getElementById('svb').focus(); }
+  document.getElementById('svb').addEventListener('click', function () { document.getElementById('solved').classList.remove('on'); });
+  paint();
+})();
+</script>
+<script src="gh.js"></script>
+</body>
+</html>
