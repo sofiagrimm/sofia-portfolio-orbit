@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .cover h1,.cover h2{font-weight:800;font-size:calc(var(--w)*.155);line-height:.95;letter-spacing:-.019em}
 .cover p{margin-top:calc(var(--w)*.04);max-width:24ch;font-weight:400;font-size:calc(var(--w)*.04);line-height:1.15;letter-spacing:-.01em}
 .cover p b{font-weight:700;border-bottom:1px solid currentColor}
-.obj{position:absolute;z-index:1;transition:transform .7s var(--ease)}
+.obj{position:absolute;z-index:1;height:auto;transition:transform .7s var(--ease)}
 .cover:hover .obj,.cover:focus-visible .obj{transform:translateY(-1.2%)}
 
 /* 1. Sofia is a */
@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .c-sofia .who{position:absolute;z-index:2;left:calc(var(--w)*.09);bottom:calc(var(--h)*.03);color:var(--paper);font-weight:700;font-size:calc(var(--w)*.04);letter-spacing:-.01em}
 /* 2. researcher */
 .c-research{background:#003399}
-.c-research .obj{left:6%;bottom:0;height:60%}
+.c-research .obj{left:6%;bottom:0;height:60%;width:auto}
 /* 3. archivist */
 .c-archive{background:#6b0000}
 .c-archive .obj{left:12%;bottom:9%;width:82%}
