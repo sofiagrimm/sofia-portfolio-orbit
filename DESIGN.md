@@ -1,3 +1,11 @@
+# Title page, take 2 (Dec 20, 2026): from Sofia's own Pinterest
+
+/taste study of her boards "grokathon" and "hackprinceton" (notes kept outside the repo: pinterest-fashionabledreamer.md). Her pins share one recipe: one real photographed container (lunch tray, wire basket, vinyl record, box on gingham) holding cut-out photos, rotated and numbered; a calligraphic script mixed with typewriter type; a numbered list on crumpled paper; a few thin pen doodles; nothing drawn that could be photographed.
+
+The title page is her "My Recent Favs" pin: "SOFIA" in Courier Prime, "is a" in Pinyon Script, the rotating word in mauve outlined script; a real vinyl record (Brett Jordan, Unsplash License) with five sleeves fanned on it, numbered 1-5; a crumpled-paper sleeve holding the tracklist 01-05, each track a link; "the lab + contact" in a dashed box; kalakar pen doodles. Paper is generated.
+
+This replaces the cover strip below.
+
 # Title page (Dec 20, 2026): built from /taste
 
 Two /taste studies, full notes kept outside the repo (system-magazine.com.md, susanalexandra.com.md).
