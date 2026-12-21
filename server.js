@@ -119,14 +119,14 @@ function notFoundPage() {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/paper.css">
 <style>.lost{display:grid;grid-template-columns:auto 1fr;gap:20px 50px;align-items:center;max-width:980px;margin:50px auto 0}
-.lost img{width:min(340px,70vw);transform:rotate(-8deg);filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+.lost .rec{width:min(320px,70vw);transform:rotate(-8deg);filter:drop-shadow(8px 9px 0 #f6c3d6)}
 .lost p{font:400 24px/1.3 var(--hand);letter-spacing:-.02em;margin-top:18px}
 .lost a{text-underline-offset:4px}
 @media (max-width:720px){.lost{grid-template-columns:1fr}}</style>
 </head><body>
 <header class="top"><a class="name" href="/">SOFIA<i>Grimm</i></a>
 <nav aria-label="Site"><ul class="trk"><li><a href="/research"><b>01</b>research</a></li><li><a href="/projects"><b>02</b>projects</a></li><li><a href="/travel"><b>03</b>travel</a></li><li><a href="/crossword"><b>04</b>crossword</a></li><li><a href="/about"><b>05</b>about</a></li><li><a href="/lab/"><b>06</b>the lab</a></li><li><a href="/contact"><b>07</b>contact</a></li><li><a href="/world"><b>08</b>the world</a></li></ul></nav></header>
-<main id="main"><div class="lost"><img src="/img/favs/record.webp" alt="">
+<main id="main"><div class="lost"><svg class="rec" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1d1b1a"/><g fill="none" stroke="#6b6567" stroke-width="1"><path d="M100 18 A82 82 0 0 1 182 100"/><path d="M30 140 A72 72 0 0 1 60 40"/><path d="M160 150 A64 64 0 0 1 110 164"/><path d="M48 88 A54 54 0 0 1 90 47"/></g><path d="M40 66 C48 48 60 36 78 28" stroke="#fdf6ee" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="100" cy="100" r="36" fill="#f4b3c9" stroke="#1d1b1a" stroke-width="2"/><path d="M84 92 l6 6 M90 92 l-6 6 M110 92 l6 6 M116 92 l-6 6 M88 114 Q100 106 112 114" stroke="#1d1b1a" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="100" cy="100" r="2.6" fill="#fdf6ee"/></svg>
 <div><h1 class="ttl">404<i>this track skipped</i></h1><p>nothing plays at this address. put the needle back on <a href="/">the title page</a>.</p></div></div></main>
 </body></html>`;
 }
