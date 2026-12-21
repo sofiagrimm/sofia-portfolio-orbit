@@ -23,6 +23,8 @@ a{color:inherit}
 .trk{list-style:none;display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:8px}
 .trk a{display:inline-flex;align-items:baseline;gap:.4em;font:400 24px/1.3 var(--hand);letter-spacing:-.02em;text-decoration:none;padding:0 .2em}
 .trk b{font:500 12px/1 var(--label);letter-spacing:.06em;color:var(--soft)}
+.trk a[aria-current="page"] b,.trk a:hover b{color:var(--ink)}
+p,li,dd{text-wrap:pretty}
 .trk a:hover,.trk a[aria-current="page"]{background:linear-gradient(transparent 52%,var(--hi) 52%,var(--hi) 88%,transparent 88%)}
 
 main{max-width:1320px;margin:0 auto;padding:30px 32px 0}
