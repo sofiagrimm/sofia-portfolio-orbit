@@ -4,136 +4,163 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofia Grimm</title>
-<meta name="description" content="Sofia Grimm is a researcher, archivist, builder and puzzler at Yale, class of 2029.">
+<meta name="description" content="Sofia Grimm is a researcher, an archivist, a builder and a puzzler. Yale, class of 2029.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
 <meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Sofia is a researcher, an archivist, a builder and a puzzler. Yale, class of 2029.">
 <meta property="og:url" content="https://www.sofiagrimm.com/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fb017b">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6e5e3">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,700;6..72,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pinyon+Script&family=Reenie+Beanie&display=swap">
+<!-- Built from Sofia's "My Recent Favs" pin (Pinterest board hackprinceton) and the /taste notes in DESIGN.md.
+     Record photo: Brett Jordan on Unsplash (Unsplash License). Paper is generated. Doodles drawn with kalakar. -->
 <style>
-/* Built from two /taste studies (notes in DESIGN.md).
-   From System Magazine: one serif family for everything, cover lines set straight onto the picture,
-   stacked flush-left at 0.95 leading, one accent (#fee800), square hairline chrome, 9:16 covers
-   edge to edge that scroll sideways, expo-out motion on transform only.
-   From Susan Alexandra: one object, one flat color, no gutters between tiles. */
-:root{--acc:#fee800;--ink:#000;--paper:#fff;--serif:'Newsreader','Times New Roman',Times,serif;
-  --h:100vh;--w:calc(var(--h)*9/16);--ease:cubic-bezier(.19,1,.22,1)}
-@supports (height:100dvh){:root{--h:100dvh}}
+:root{--ink:#1a1a1a;--mauve:#c2708f;--mauve-d:#7c3654;--paper:#e6e5e3;
+  --type:'Courier Prime','Courier New',monospace;--script:'Pinyon Script',cursive;--hand:'Reenie Beanie',cursive}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--ink);color:var(--ink);font-family:var(--serif);font-variation-settings:'opsz' 72;overflow:hidden}
+body{background:var(--paper) url(img/favs/paper.webp) center/cover fixed;color:var(--ink);font-family:var(--type);overflow:hidden}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--mauve-d);outline-offset:4px}
 
-.strip{display:flex;height:var(--h);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
-.strip::-webkit-scrollbar{display:none}
-.cover{position:relative;flex:0 0 var(--w);height:var(--h);overflow:hidden;display:block;color:var(--acc)}
-.cover .lines{position:absolute;z-index:2;left:calc(var(--w)*.09);top:calc(var(--h)*.075);right:calc(var(--w)*.06)}
-.cover h1,.cover h2{font-weight:800;font-size:calc(var(--w)*.155);line-height:.95;letter-spacing:-.019em}
-.cover p{margin-top:calc(var(--w)*.04);max-width:24ch;font-weight:400;font-size:calc(var(--w)*.04);line-height:1.15;letter-spacing:-.01em}
-.cover p b{font-weight:700;border-bottom:1px solid currentColor}
-.obj{position:absolute;z-index:1;height:auto;transition:transform .7s var(--ease)}
-.cover:hover .obj,.cover:focus-visible .obj{transform:translateY(-1.2%)}
+.stage{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.abs{position:absolute}
 
-/* 1. Sofia is a */
-.c-sofia{background:#fb017b}
-.c-sofia h1{font-size:calc(var(--w)*.31);line-height:.9;letter-spacing:-.025em}
-.c-sofia h1 span{display:block}
-.c-sofia .obj{left:-4%;right:-4%;bottom:0;width:108%}
-.c-sofia .who{position:absolute;z-index:2;left:calc(var(--w)*.09);bottom:calc(var(--h)*.03);color:var(--paper);font-weight:700;font-size:calc(var(--w)*.04);letter-spacing:-.01em}
-/* 2. researcher */
-.c-research{background:#003399}
-.c-research .obj{left:6%;bottom:0;height:60%;width:auto}
-/* 3. archivist */
-.c-archive{background:#6b0000}
-.c-archive .obj{left:12%;bottom:9%;width:82%}
-/* 4. builder */
-.c-build{background:#7a6c00}
-.c-build .obj{bottom:12%;width:44%}
-.c-build .k{left:12%;transform:rotate(-9deg)}
-.c-build .j{left:44%;bottom:15%;transform:rotate(7deg)}
-.c-build:hover .k{transform:rotate(-12deg) translateY(-2%)}
-.c-build:hover .j{transform:rotate(10deg) translateY(-2%)}
-/* 5. puzzler */
-.c-puzzle{background:var(--paper);color:var(--ink)}
-.grid{position:absolute;left:calc(var(--w)*.09);right:calc(var(--w)*.09);bottom:calc(var(--h)*.11);display:grid;grid-template-columns:repeat(7,1fr);border:2px solid var(--ink);background:var(--ink);gap:1px}
-.grid i{aspect-ratio:1;background:var(--paper);font:700 normal calc(var(--w)*.05)/1 var(--serif);display:grid;place-items:center;text-transform:uppercase}
-.grid i.b{background:var(--ink)}
-.grid i.y{background:var(--acc)}
+.t-sofia{font:700 var(--fs)/.9 var(--type);letter-spacing:-.03em;white-space:nowrap}
+.t-isa{font:400 var(--fs)/1 var(--script);white-space:nowrap}
+.t-word{font:400 var(--fs)/1 var(--script);color:var(--mauve);-webkit-text-stroke:1.5px var(--mauve-d);white-space:nowrap;transition:opacity .25s}
+.t-word.fade{opacity:0}
+.aside{font:400 var(--fs)/.95 var(--hand);transform:rotate(-6deg);text-align:center}
+.doodle{pointer-events:none;opacity:.9}
 
-/* chrome: one hairline bar, like a magazine's buy button */
-.bar{position:fixed;z-index:5;left:50%;bottom:calc(var(--h)*.025);transform:translateX(-50%);display:flex;background:var(--paper);box-shadow:0 0 0 1px var(--ink)}
-.bar a{display:block;padding:10px 14px 11px;font:700 18px/1 var(--serif);letter-spacing:-.01em;border-left:1px solid var(--ink)}
-.bar a:first-child{border-left:0}
-.bar a:hover{background:var(--ink);color:var(--paper)}
-.hint{position:fixed;z-index:5;right:16px;bottom:calc(var(--h)*.025 + 8px);color:var(--paper);font:400 16px/1 var(--serif);mix-blend-mode:difference;transition:opacity .4s}
-.hint.gone{opacity:0}
+.record{border-radius:50%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* phones: covers stack top to bottom instead */
-@media (max-aspect-ratio:3/4){
-  :root{--w:100vw;--h:min(177.78vw,100vh)}
-  @supports (height:100svh){:root{--h:min(177.78vw,100svh)}}
-  body{overflow:auto}
-  .strip{display:block;height:auto;overflow:visible;scroll-snap-type:y mandatory}
-  .cover{scroll-snap-align:start}
-  .bar{bottom:12px}.bar a{padding:9px 10px 10px;font-size:15px}
-  .hint{display:none}
-  .c-sofia .obj{left:8%;right:auto;width:88%}
-  html{scroll-snap-type:y mandatory}
-}
-@media (prefers-reduced-motion:reduce){.obj{transition:none}.cover:hover .obj{transform:none}}
+.cover{display:block;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 22px -6px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cover img{position:absolute;max-width:none}
+.cover .cr{position:absolute;left:7%;top:6%;font:700 calc(var(--cs)*.075)/1.1 var(--type);letter-spacing:.04em;text-transform:uppercase;z-index:2}
+.cover.on{transform:var(--rot) translateY(-14px) scale(1.04)!important}
+.num{font:400 30px/1 var(--type);color:var(--ink)}
+
+.c1{background:#b9d3ee}.c1 .cr{color:#1f3a6e}
+.c1 img{height:96%;right:-6%;bottom:0}
+.c2{background:#7a1f2b}.c2 .cr{color:#f3dfc6}
+.c2 img{width:84%;left:8%;bottom:10%}
+.c3{background:#e9a7b9}.c3 .cr{color:#5a1f33}
+.c3 img{width:44%;bottom:12%}
+.c3 .k{left:14%;transform:rotate(-10deg)}.c3 .j{left:44%;transform:rotate(8deg);bottom:16%}
+.c4{background:#fff}.c4 .cr{color:#000}
+.mini{position:absolute;left:12%;right:12%;bottom:11%;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#000;border:2px solid #000}
+.mini i{aspect-ratio:1;background:#fff;display:grid;place-items:center;font:700 calc(var(--cs)*.075)/1 var(--type)}
+.mini i.b{background:#000}
+.c5{background:#f27bb6}.c5 .cr{color:#fff}
+.c5 img{width:100%;left:0;bottom:0}
+
+.sleeve{background:#f3f2ef url(img/favs/sleeve.webp) center/cover;box-shadow:0 -8px 16px -6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.04)}
+.tracks{list-style:none}
+.tracks a{display:flex;align-items:baseline;gap:.6em;padding:.18em .3em;font:400 var(--fs)/1.3 var(--type);color:var(--ink);border-radius:2px}
+.tracks a b{font-weight:400;min-width:2.2ch}
+.tracks a span{flex:1;border-bottom:2px dotted rgba(0,0,0,.35);transform:translateY(-.3em)}
+.tracks a:hover,.tracks a.on{background:rgba(194,112,143,.16)}
+.tag{border:1.5px dashed var(--ink);padding:.35em .7em .4em;font:400 var(--fs)/1.25 var(--type);text-align:center;transform:rotate(3deg)}
+.tag a{text-decoration:underline;text-underline-offset:3px}
+.tag a:hover{color:var(--mauve-d)}
+@media (prefers-reduced-motion:reduce){.record{animation:none}.cover{transition:none}}
 </style>
 </head>
 <body>
-<main class="strip" id="strip">
-  <a class="cover c-sofia" href="about.html" aria-label="Sofia is a. About Sofia.">
-    <div class="lines"><h1><span>Sofia</span><span>is a</span></h1></div>
-    <img class="obj" src="img/stickers/headshot-cut.webp" alt="Sofia Grimm" width="690" height="682">
-    <span class="who">Sofia Grimm, Yale &rsquo;29</span>
-  </a>
-  <a class="cover c-research" href="research.html">
-    <div class="lines"><h2>researcher.</h2><p>Locus coeruleus axons in the Higley Lab, and carbon screening at Yale SEAS. <b>Research</b></p></div>
-    <img class="obj" src="img/stickers/me-cover.webp" alt="Sofia at the bench with a pipette" width="708" height="1054" loading="lazy">
-  </a>
-  <a class="cover c-archive" href="research.html">
-    <div class="lines"><h2>archivist.</h2><p>All 420 case files of Harvey Cushing&rsquo;s brain tumor registry, transcribed. <b>Research</b></p></div>
-    <img class="obj" src="img/desk/case-files.webp" alt="A bundle of old case files tied with string" width="541" height="418" loading="lazy">
-  </a>
-  <a class="cover c-build" href="projects.html">
-    <div class="lines"><h2>builder.</h2><p>Vantage, NeuroPrint and the rest, laid out on a pool table. <b>Projects</b></p></div>
-    <img class="obj k" src="img/stickers/cKspade.webp" alt="" width="287" height="390" loading="lazy">
-    <img class="obj j" src="img/stickers/card-joker.webp" alt="" width="303" height="412" loading="lazy">
-  </a>
-  <a class="cover c-puzzle" href="crossword.html">
-    <div class="lines"><h2>puzzler.</h2><p>Eighteen answers about her, in a crossword. <b>Play it</b></p></div>
-    <div class="grid" aria-hidden="true">
-      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>s</i><i></i>
-      <i></i><i></i><i></i><i></i><i></i><i>p</i><i class="b"></i>
-      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>a</i><i></i>
-      <i class="y">c</i><i class="y">u</i><i class="y">s</i><i class="y">h</i><i class="y">i</i><i class="y">n</i><i class="y">g</i>
-      <i></i><i class="b"></i><i></i><i></i><i class="b"></i><i>i</i><i class="b"></i>
-      <i></i><i></i><i></i><i></i><i></i><i>s</i><i></i>
-      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>h</i><i class="b"></i>
-    </div>
-  </a>
+<main class="stage" id="stage" aria-label="Sofia is a">
+  <div class="abs t-sofia" id="sofia">SOFIA</div>
+  <div class="abs t-isa" id="isa">is a</div>
+  <div class="abs t-word" id="word" aria-live="polite">researcher</div>
+  <div class="abs aside" id="aside">pick a record</div>
+  <img class="abs doodle" id="arrow" src="img/favs/arrow.svg" alt="">
+  <img class="abs doodle" id="st1" src="img/favs/star.svg" alt="">
+  <img class="abs doodle" id="st2" src="img/favs/sparkle.svg" alt="">
+  <img class="abs doodle" id="st3" src="img/favs/star.svg" alt="">
+  <img class="abs doodle" id="hrt" src="img/favs/heart.svg" alt="">
+
+  <img class="abs record" id="record" src="img/favs/record.webp" alt="" width="992" height="992">
+
+  <a class="abs cover c1" data-i="0" href="research.html" aria-label="Researcher: research"><span class="cr">Higley Lab</span><img src="img/stickers/me-cover.webp" alt="" width="708" height="1054"></a>
+  <a class="abs cover c2" data-i="1" href="research.html" aria-label="Archivist: the Cushing registry"><span class="cr">420 case files</span><img src="img/desk/case-files.webp" alt="" width="541" height="418"></a>
+  <a class="abs cover c3" data-i="2" href="projects.html" aria-label="Builder: projects"><span class="cr">Pool hall</span><img class="k" src="img/stickers/cKspade.webp" alt="" width="287" height="390"><img class="j" src="img/stickers/card-joker.webp" alt="" width="303" height="412"></a>
+  <a class="abs cover c4" data-i="3" href="crossword.html" aria-label="Puzzler: the crossword"><span class="cr">The Grimm Crossword</span>
+    <span class="mini" aria-hidden="true"><i>j</i><i class="b"></i><i></i><i class="b"></i><i></i><i>u</i><i></i><i></i><i></i><i></i><i>l</i><i>a</i><i>t</i><i>i</i><i>n</i><i>i</i><i></i><i class="b"></i><i></i><i class="b"></i><i>a</i><i class="b"></i><i></i><i></i><i></i></span></a>
+  <a class="abs cover c5" data-i="4" href="about.html" aria-label="All of the above: about Sofia"><span class="cr">Sofia Grimm</span><img src="img/stickers/headshot-cut.webp" alt="" width="690" height="682"></a>
+  <span class="abs num" id="n0">1</span><span class="abs num" id="n1">2</span><span class="abs num" id="n2">3</span><span class="abs num" id="n3">4</span><span class="abs num" id="n4">5</span>
+
+  <div class="abs sleeve" id="sleeve">
+    <ol class="abs tracks" id="tracks">
+      <li><a href="research.html" data-i="0"><b>01</b>researcher<span></span>research</a></li>
+      <li><a href="research.html" data-i="1"><b>02</b>archivist<span></span>the cushing files</a></li>
+      <li><a href="projects.html" data-i="2"><b>03</b>builder<span></span>projects</a></li>
+      <li><a href="crossword.html" data-i="3"><b>04</b>puzzler<span></span>crossword</a></li>
+      <li><a href="about.html" data-i="4"><b>05</b>all of the above<span></span>about</a></li>
+    </ol>
+  </div>
+  <nav class="abs tag" id="tag" aria-label="More">the <a href="lab/index.html">lab</a> + <a href="contact.html">contact</a></nav>
 </main>
-<nav class="bar" aria-label="Site"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="lab/index.html">Lab</a><a href="contact.html">Contact</a></nav>
-<span class="hint" id="hint" aria-hidden="true">Scroll &rarr;</span>
 <script>
 (function () {
-  var s = document.getElementById('strip'), hint = document.getElementById('hint');
-  var sideways = function () { return !matchMedia('(max-aspect-ratio:3/4)').matches; };
-  s.addEventListener('wheel', function (e) {
-    if (!sideways() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    e.preventDefault(); s.scrollLeft += e.deltaY;
-  }, { passive: false });
-  s.addEventListener('scroll', function () { if (s.scrollLeft > 20) hint.classList.add('gone'); });
-  function fit() { if (sideways() && s.scrollWidth <= s.clientWidth + 2) hint.classList.add('gone'); }
-  fit(); addEventListener('resize', fit);
+  var words = ['researcher', 'archivist', 'builder', 'puzzler', 'all of the above'];
+  var stage = document.getElementById('stage'), $ = function (id) { return document.getElementById(id); };
+  var covers = [].slice.call(document.querySelectorAll('.cover')), tracks = [].slice.call(document.querySelectorAll('.tracks a'));
+  // two arrangements in stage units: landscape for laptops, portrait for phones
+  var L = { W: 1600, H: 1000,
+    sofia: [90, 90, 210], isa: [250, 255, 200], word: [120, 440, 150], aside: [150, 640, 64], arrow: [300, 700, 170],
+    st1: [740, 70, 52], st2: [700, 300, 46], st3: [60, 400, 34], hrt: [560, 560, 40],
+    rec: [1060, 790, 840], arc: 500, a0: 198, a1: 342, cs: 186,
+    sleeve: [560, 760, 1000, 420], tracks: [70, 34, 30], tag: [1290, 70, 26] };
+  var P = { W: 1000, H: 1500,
+    sofia: [130, 50, 235], isa: [330, 230, 200], word: [0, 410, 140, 'c'], aside: [0, 0, 0], arrow: [0, 0, 0],
+    st1: [80, 270, 50], st2: [850, 250, 46], st3: [880, 60, 34], hrt: [140, 580, 40],
+    rec: [500, 1110, 860], arc: 480, a0: 200, a1: 340, cs: 172,
+    sleeve: [30, 1080, 940, 440], tracks: [44, 34, 31], tag: [610, 600, 26] };
+  function put(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; }
+  function layout() {
+    var vw = innerWidth, vh = innerHeight, C = vw / vh > 1 ? L : P;
+    var s = Math.min(vw / C.W, vh / C.H);
+    stage.style.width = C.W + 'px'; stage.style.height = C.H + 'px';
+    stage.style.transform = 'scale(' + s + ') translate(-50%,-50%)';
+    ['sofia', 'isa', 'word'].forEach(function (k) { var e = $(k), v = C[k]; e.style.setProperty('--fs', v[2] + 'px');
+      if (v[3] === 'c') { e.style.left = '0'; e.style.width = C.W + 'px'; e.style.textAlign = 'center'; e.style.top = v[1] + 'px'; }
+      else { e.style.width = ''; e.style.textAlign = ''; put(e, v[0], v[1]); } });
+    var a = $('aside'); a.style.display = C.aside[2] ? '' : 'none'; a.style.setProperty('--fs', C.aside[2] + 'px'); put(a, C.aside[0], C.aside[1]);
+    var ar = $('arrow'); ar.style.display = C.arrow[2] ? '' : 'none'; put(ar, C.arrow[0], C.arrow[1], C.arrow[2]);
+    ['st1', 'st2', 'st3', 'hrt'].forEach(function (k) { put($(k), C[k][0], C[k][1], C[k][2]); });
+    var r = C.rec; put($('record'), r[0] - r[2] / 2, r[1] - r[2] / 2, r[2], r[2]);
+    covers.forEach(function (c, i) {
+      var ang = (C.a0 + (C.a1 - C.a0) * i / (covers.length - 1)) * Math.PI / 180;
+      var cx = r[0] + C.arc * Math.cos(ang), cy = r[1] + C.arc * Math.sin(ang);
+      var rot = 'rotate(' + ((ang * 180 / Math.PI) - 270) * 0.35 + 'deg)';
+      c.style.setProperty('--cs', C.cs + 'px'); c.style.setProperty('--rot', rot); c.style.transform = rot;
+      put(c, cx - C.cs / 2, cy - C.cs / 2, C.cs, C.cs);
+      var nr = C.arc - C.cs * .78; put($('n' + i), r[0] + nr * Math.cos(ang) - 9, r[1] + nr * Math.sin(ang) - 15);
+    });
+    var sl = C.sleeve; put($('sleeve'), sl[0], sl[1], sl[2], sl[3]);
+    var t = $('tracks'); t.style.setProperty('--fs', C.tracks[2] + 'px'); put(t, C.tracks[0], C.tracks[1], sl[2] - 2 * C.tracks[0]);
+    var g = $('tag'); g.style.setProperty('--fs', C.tag[2] + 'px'); put(g, C.tag[0], C.tag[1]);
+  }
+  layout(); addEventListener('resize', layout);
+
+  var wordEl = $('word'), cur = 0, held = false, timer;
+  function show(i) {
+    cur = i; covers.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+    tracks.forEach(function (t, k) { t.classList.toggle('on', k === i); });
+    wordEl.classList.add('fade');
+    setTimeout(function () { wordEl.textContent = words[i]; wordEl.classList.remove('fade'); }, 180);
+  }
+  function hold(i) { held = true; clearInterval(timer); show(i); }
+  function release() { held = false; clearInterval(timer); timer = setInterval(function () { show((cur + 1) % words.length); }, 2400); }
+  covers.concat(tracks).forEach(function (el) {
+    var i = +el.getAttribute('data-i');
+    el.addEventListener('mouseenter', function () { hold(i); }); el.addEventListener('focus', function () { hold(i); });
+    el.addEventListener('mouseleave', release); el.addEventListener('blur', release);
+  });
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) release();
 })();
 </script>
 <script src="gh.js"></script>
