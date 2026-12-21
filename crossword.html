@@ -64,6 +64,7 @@
 .sheet{grid-template-columns:minmax(0,560px) minmax(0,400px);justify-content:center;max-width:1040px;margin-inline:auto}
 .head{justify-content:center}
 .head .ttl{font-size:clamp(30px,3.4vw,44px);letter-spacing:.18em;text-align:center}
+@media (max-width:1000px){.sheet{grid-template-columns:1fr;justify-content:stretch}}
 /* tongue twister */
 .twist{max-width:720px;margin:90px auto 0;text-align:center;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop2);padding:26px 28px 24px;transform:rotate(.6deg)}
 .twist h2{font:400 34px/1 var(--script);color:var(--plum)}
@@ -232,7 +233,7 @@ var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", ""
       x.li.classList.toggle('done', cellsOf(x).every(function (p) { return fill[p[0]][p[1]]; })); });
     document.getElementById('cluebar').innerHTML = '<b>' + w.n + (w.d === 'A' ? 'A' : 'D') + '</b><span></span>';
     document.getElementById('cluebar').lastChild.textContent = w.clue;
-    w.li.scrollIntoView({ block: 'nearest' });
+    if (matchMedia('(min-width: 1001px)').matches && document.activeElement === kbd) w.li.scrollIntoView({ block: 'nearest' });
   }
   function step(dir) { var w = wordAt(cur.r, cur.c, cur.d), ps = cellsOf(w), i = ps.findIndex(function (p) { return p[0] === cur.r && p[1] === cur.c; }), j = i + dir;
     if (j >= 0 && j < ps.length) { cur.r = ps[j][0]; cur.c = ps[j][1]; } }
