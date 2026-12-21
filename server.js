@@ -125,7 +125,7 @@ function notFoundPage() {
 @media (max-width:720px){.lost{grid-template-columns:1fr}}</style>
 </head><body>
 <header class="top"><a class="name" href="/">SOFIA<i>Grimm</i></a>
-<nav aria-label="Site"><ul class="trk"><li><a href="/research"><b>01</b>research</a></li><li><a href="/projects"><b>02</b>projects</a></li><li><a href="/crossword"><b>03</b>crossword</a></li><li><a href="/about"><b>04</b>about</a></li><li><a href="/lab/"><b>05</b>the lab</a></li><li><a href="/contact"><b>06</b>contact</a></li><li><a href="/world"><b>07</b>the world</a></li></ul></nav></header>
+<nav aria-label="Site"><ul class="trk"><li><a href="/research"><b>01</b>research</a></li><li><a href="/projects"><b>02</b>projects</a></li><li><a href="/travel"><b>03</b>travel</a></li><li><a href="/crossword"><b>04</b>crossword</a></li><li><a href="/about"><b>05</b>about</a></li><li><a href="/lab/"><b>06</b>the lab</a></li><li><a href="/contact"><b>07</b>contact</a></li><li><a href="/world"><b>08</b>the world</a></li></ul></nav></header>
 <main id="main"><div class="lost"><img src="/img/favs/record.webp" alt="">
 <div><h1 class="ttl">404<i>this track skipped</i></h1><p>nothing plays at this address. put the needle back on <a href="/">the title page</a>.</p></div></div></main>
 </body></html>`;

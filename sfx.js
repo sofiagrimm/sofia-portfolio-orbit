@@ -18,14 +18,14 @@
   /* ---- one quiet song per section; hovering a menu link previews that section's song ---- */
   var SONG = {
     research: 'Prelude in C, J. S. Bach', projects: 'Maple Leaf Rag, Scott Joplin', crossword: 'Sonata in C, K. 545, Mozart',
-    about: 'Prayer of a Tired Child, Amy Beach', lab: 'Mazurka Op. 6 No. 2, Chopin', contact: "Aloha 'Oe, Lili'uokalani", world: "Alexander's Ragtime Band, Irving Berlin"
+    about: 'Prayer of a Tired Child, Amy Beach', lab: 'Mazurka Op. 6 No. 2, Chopin', contact: "Aloha 'Oe, Lili'uokalani", world: "Alexander's Ragtime Band, Irving Berlin", travel: 'Jeanie with the Light Brown Hair, Stephen Foster'
   };
   var MVOL = .16;
   function trackOf(href) {
     var p; try { p = new URL(href, location.href).pathname.replace(/\.html$/, '').replace(/\/index$/, '/'); } catch (e) { return null; }
     if (/^\/lab(\/|$)/.test(p)) return 'lab';
     if (/^\/(research|research-globe|orbit)$/.test(p)) return 'research';
-    var m = p.match(/^\/(projects|crossword|about|contact|world|letter)$/);
+    var m = p.match(/^\/(projects|crossword|about|contact|world|letter|travel)$/);
     if (!m) return null; return m[1] === 'letter' ? 'contact' : m[1];
   }
   var here = trackOf(location.href), want = here, players = {}, label;

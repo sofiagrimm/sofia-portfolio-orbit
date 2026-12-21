@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traveller | Sofia Grimm</title>
+<meta name="description" content="Every flight and drive Sofia Grimm has taken for research and school, on a hand-inked globe.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+<meta property="og:title" content="Traveller | Sofia Grimm"><meta property="og:description" content="Every flight and drive Sofia Grimm has taken for research and school, on a hand-inked globe.">
+<meta property="og:url" content="https://www.sofiagrimm.com/travel"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fdf6ee">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="/paper.css">
+<style>
+.trip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px 56px;align-items:start;margin-top:8px}
+.trip .left{position:sticky;top:20px}
+.globe-wrap{position:relative;width:min(560px,100%);margin:10px auto 0}
+#globe{width:100%;height:auto;display:block;touch-action:none;cursor:grab;overflow:visible}
+#globe:active{cursor:grabbing}
+.route.on{stroke-width:3.4}
+.hint{text-align:center;font:400 19px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);margin-top:10px}
+.stamps{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.stamps span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:2.5px dashed #b23a48;color:#b23a48;transform:rotate(-8deg);font:400 16px/1 var(--hand);text-align:center}
+.stamps span:nth-child(2){transform:rotate(6deg);border-color:#2a4fa8;color:#2a4fa8}.stamps span:nth-child(3){transform:rotate(-3deg)}
+.stamps b{display:block;font:500 28px/1 var(--serif)}
+.tickets{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.tk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:118px 1fr;width:100%;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:5px 6px 0 var(--pop);transform:rotate(var(--r));transition:transform .2s,box-shadow .2s}
+.tk.drive{box-shadow:5px 6px 0 var(--pop2)}
+.tk:hover,.tk.on{transform:rotate(0) translate(-3px,-3px);box-shadow:8px 9px 0 #ef7fb4}
+.tk:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.tk .stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 8px;border-right:2.5px dashed #1d1b1a;background:#fbe3ec}
+.tk.drive .stub{background:#e3eef9}
+.tk .stub b{font:500 22px/1 var(--label);letter-spacing:.08em}
+.tk .stub i{font:400 15px/1 var(--hand);font-style:normal;color:var(--soft)}
+.tk .body{padding:12px 16px 12px;display:flex;flex-direction:column;gap:3px}
+.tk .what{font:400 30px/1 var(--script);color:var(--plum)}
+.tk .note{font:400 18px/1.3 var(--serif)}
+.tk .meta{font:400 16px/1 var(--hand);color:var(--soft)}
+@media (max-width:900px){.trip{grid-template-columns:1fr}.trip .left{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="/" aria-label="Sofia Grimm, back to the title page">SOFIA<i>Grimm</i></a>
+  <nav aria-label="Site"><ul class="trk">
+    <li><a href="/research" data-sfx-hover="paper"><b>01</b>research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper"><b>02</b>projects</a></li>
+    <li><a href="/travel" aria-current="page" data-sfx-hover="paper"><b>03</b>travel</a></li>
+    <li><a href="/crossword" data-sfx-hover="paper"><b>04</b>crossword</a></li>
+    <li><a href="/about" data-sfx-hover="paper"><b>05</b>about</a></li>
+    <li><a href="/lab/" data-sfx-hover="paper"><b>06</b>the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper"><b>07</b>contact</a></li>
+    <li><a href="/world" data-sfx-hover="paper"><b>08</b>the world</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<div class="trip">
+  <section class="left" aria-labelledby="t">
+    <h1 class="ttl" id="t">TRAVELLER<i>where I've been</i></h1>
+    <div class="globe-wrap">
+      <svg id="globe" viewBox="0 0 500 500" role="img" aria-label="A hand-inked globe with my flights in red dashes and drives in blue dots. Drag to spin it.">
+        <defs><filter id="wobG" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="wobGT" type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      </svg>
+    </div>
+    <p class="hint">drag the globe. pick a ticket to fly it.</p>
+    <div class="stamps" id="stamps" aria-label="Totals"></div>
+  </section>
+  <section aria-label="Tickets"><ul class="tickets" id="tickets"></ul></section>
+</div>
+</main>
+<footer class="foot">
+  <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>
+  <a href="https://github.com/sofiagrimm">github</a>
+  <span>41.3083° N, 72.9279° W</span>
+</footer>
+<script src="/vendor/d3-array.min.js"></script>
+<script src="/vendor/d3-geo.min.js"></script>
+<script src="/vendor/topojson-client.min.js"></script>
+<script src="/travel.js"></script>
+<script src="/sfx.js"></script>
+</body>
+</html>
