@@ -99,12 +99,13 @@ const steam = Array.from({ length: 3 }, () => el('path', { d: '', opacity: 0 }, 
 
 // ---------- the chemistry (ethyl acetate, bp 77.1 °C) ----------
 const BP = 77.1;
-const S = { heat: 5, T: 22, head: 22, pot: 50, got: 0, pureSum: 0, chip: false, stir: true, bumpT: 0, done: false };
+const S = { heat: 5, T: 22, head: 22, pot: 50, got: 0, pureSum: 0, chip: false, stir: true, bumpT: 0, done: false, time: 0 };
+const GOAL = { mL: 40, pure: 0.95, sec: 120 };
 const ui = { heat: $('heat'), heatV: $('heat-v'), pot: $('t-pot'), head: $('t-head'), got: $('got'), pure: $('pure'), note: $('bench-note'), chip: $('chip'), stir: $('stir'), again: $('again') };
 ui.heat.addEventListener('input', () => { S.heat = +ui.heat.value; ui.heatV.textContent = S.heat; });
 ui.chip.addEventListener('click', () => { if (S.chip) return; S.chip = true; ui.chip.disabled = true; ui.chip.textContent = 'boiling chip in'; if (window.sfx) sfx.play('drop'); sparkle(390, 330); });
 ui.stir.addEventListener('click', () => { S.stir = !S.stir; ui.stir.textContent = S.stir ? 'stirring' : 'stir'; ui.stir.setAttribute('aria-pressed', S.stir); });
-ui.again.addEventListener('click', () => { Object.assign(S, { T: 22, head: 22, pot: 50, got: 0, pureSum: 0, chip: false, bumpT: 0, done: false }); ui.chip.disabled = false; ui.chip.textContent = 'add a boiling chip'; ui.again.hidden = true; say('turn the heat up and watch the thermometer.'); });
+ui.again.addEventListener('click', () => { Object.assign(S, { T: 22, head: 22, pot: 50, got: 0, pureSum: 0, chip: false, bumpT: 0, done: false, time: 0 }); ui.chip.disabled = false; ui.chip.textContent = 'add a boiling chip'; $('d-stars').textContent = ''; noteT = ''; say('turn the heat up and watch the thermometer.'); if (window.sfx) sfx.play('shuffle'); });
 let noteT = '';
 function say(t) { if (t !== noteT) { noteT = t; ui.note.textContent = t; } }
 
@@ -124,6 +125,7 @@ function step(dt) {
     S.pot -= mL; S.got += mL; S.pureSum += mL * dropPure;
     dropAcc += rate * dt * 1.4;
   }
+  if (!S.done) S.time += dt;
   S.bumpT -= dt;
   if (boiling && !S.chip && S.T > 92 && S.bumpT <= 0 && Math.random() < dt * (S.stir ? 0.25 : 0.9)) {
     S.bumpT = 3; S.pot = Math.max(1, S.pot - 2.5); S.pureSum *= 0.94;
@@ -131,8 +133,11 @@ function step(dt) {
   }
   const pure = S.got > 0 ? S.pureSum / S.got : 1;
   if (!S.done && S.pot <= 1.2) {
-    S.done = true; ui.again.hidden = false;
-    say(pure > 0.95 ? 'beautiful. clean ethyl acetate, nearly all of it.' : pure > 0.85 ? 'not bad, but it ran hot. try less heat next time.' : 'it came over dirty: too much heat. run it again, gentler.');
+    S.done = true;
+    const stars = (S.got >= GOAL.mL ? 1 : 0) + (pure >= GOAL.pure ? 1 : 0) + (S.time <= GOAL.sec ? 1 : 0);
+    $('d-stars').textContent = '\u2605'.repeat(stars) + '\u2606'.repeat(3 - stars);
+    say(stars === 3 ? 'three stars. clean, quick and nearly all of it.' : pure < GOAL.pure ? 'it came over dirty: too much heat. reset and go gentler.' : S.got < GOAL.mL ? 'it bumped and you lost some. use a boiling chip.' : 'clean, but slow. a little more heat next time.');
+    if (window.sfx) sfx.play(stars === 3 ? 'done' : 'place');
     if (pure > 0.95) for (let i = 0; i < 5; i++) setTimeout(() => heart(760 + Math.random() * 40, 440), i * 200);
   } else if (!S.done && S.bumpT <= 0) {
     if (S.heat === 0) say('the hot plate is off. turn the heat up.');
@@ -140,6 +145,7 @@ function step(dt) {
     else if (S.T > 98) say('too hot: the impurity is coming over with it.');
     else say('distilling. every drop is your product.');
   }
+  $('d-time').textContent = Math.floor(S.time / 60) + ':' + String(Math.floor(S.time % 60)).padStart(2, '0');
   return { boiling, rate, pure, dropPure };
 }
 

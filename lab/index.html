@@ -67,6 +67,23 @@
 .pol a{border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2)}
 .pol img{border:2px solid #1d1b1a}
 .bench .panel{border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop)}
+
+/* three experiments, one tab each */
+.games{margin:0 0 50px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{all:unset;cursor:pointer;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2);padding:8px 14px 9px;font:400 22px/1 var(--hand);letter-spacing:-.02em}
+.tabs button i{display:block;font:400 14px/1.2 var(--serif);font-style:italic;color:var(--soft);margin-top:2px}
+.tabs button[aria-selected="true"]{background:#f4b3c9;box-shadow:4px 5px 0 #1d1b1a}
+.tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.games .bench{margin:0}
+.games .bench[hidden]{display:none}
+.bench .goal{font:400 16px/1.35 var(--serif);background:#fbf2c9;border:2px dashed #1d1b1a;padding:6px 9px;margin:4px 0 8px}
+.bench .goal b{font:500 11px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;margin-right:.4em}
+.bench .stars{color:#d9a400;letter-spacing:.1em;font-size:18px}
+#lens-c{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop2);background:#14173a;cursor:grab;touch-action:none;image-rendering:auto}
+#gel-s{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;overflow:visible}
+#gel-s .lane{cursor:pointer}
+.meter{height:14px;border:2px solid #1d1b1a;background:#fff;margin-top:8px}.meter i{display:block;height:100%;width:0;background:#f6d36b;transition:width .2s}
 </style>
 </head>
 <body>
@@ -89,25 +106,58 @@
   <h1 class="ttl">THE LAB<i>side quests</i></h1>
   <p>Toys and experiments, including the first versions of this site. The serious work lives in <a href="/research">research</a> and <a href="/projects">projects</a>.</p>
 </div>
-<section class="bench" id="bench" aria-labelledby="bench-h">
+<div class="games" id="games">
+  <div class="tabs" role="tablist" aria-label="Experiments">
+    <button type="button" role="tab" aria-selected="true" data-tab="chem">chemistry<i>distil it</i></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="astro">astrophysics<i>make an Einstein ring</i></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="bio">biology<i>run a gel</i></button>
+  </div>
+<section class="bench game" id="bench" data-game="chem" aria-labelledby="bench-h">
   <div class="art"></div>
   <div class="panel">
     <span class="tape" aria-hidden="true"></span>
     <h2 id="bench-h">run a distillation</h2>
+    <p class="goal"><b>goal</b> collect 40 mL of ethyl acetate, 95% pure, in under 2 minutes.</p>
     <p class="note" id="bench-note" aria-live="polite">turn the heat up and watch the thermometer.</p>
     <label>heat <input type="range" id="heat" min="0" max="10" step="1" value="5"><span id="heat-v">5</span></label>
     <dl class="reads">
       <b>POT</b><span id="t-pot">22 °C</span>
       <b>HEAD</b><span id="t-head">22.0 °C</span>
       <b>COLLECTED</b><span><span id="got">0.0 mL</span> <span id="pure"></span></span>
+      <b>TIME</b><span><span id="d-time">0:00</span> <span class="stars" id="d-stars"></span></span>
     </dl>
     <div class="btns">
       <button type="button" id="chip">add a boiling chip</button>
       <button type="button" id="stir" aria-pressed="true">stirring</button>
-      <button type="button" id="again" hidden>run it again</button>
+      <button type="button" id="again">reset</button>
     </div>
   </div>
 </section>
+<section class="bench game" id="lens" data-game="astro" aria-labelledby="lens-h" hidden>
+  <div class="art"><canvas id="lens-c" width="520" height="420" aria-label="A lensing galaxy in the middle and a blue galaxy behind it that you drag. Line them up to bend its light into a ring."></canvas></div>
+  <div class="panel">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="lens-h">make an Einstein ring</h2>
+    <p class="goal"><b>goal</b> drag the little blue galaxy until the yellow one bends its light into a ring, at least 95% closed.</p>
+    <p class="note" id="lens-note" aria-live="polite">drag the blue galaxy, or use the arrow keys.</p>
+    <label>lens mass <input type="range" id="lens-m" min="30" max="80" value="55"></label>
+    <dl class="reads"><b>RING</b><span><span id="lens-p">0%</span></span><b>TRIES</b><span id="lens-n">0</span></dl>
+    <div class="meter" aria-hidden="true"><i id="lens-bar"></i></div>
+    <div class="btns"><button type="button" id="lens-new">new galaxy</button></div>
+  </div>
+</section>
+<section class="bench game" id="gel" data-game="bio" aria-labelledby="gel-h" hidden>
+  <div class="art"><svg id="gel-s" viewBox="0 0 520 420" role="img" aria-label="An agarose gel with a ladder lane and three sample lanes. Run it, then pick the sample with the 300 base pair band."></svg></div>
+  <div class="panel">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="gel-h">run a gel</h2>
+    <p class="goal"><b>goal</b> run the gel until the bands separate, then tap the sample lane that has a <b id="gel-t">300</b> bp band. don't run them off the end.</p>
+    <p class="note" id="gel-note" aria-live="polite">hold run to switch the current on.</p>
+    <dl class="reads"><b>VOLTAGE</b><span id="gel-v">off</span><b>RUN TIME</b><span id="gel-time">0 min</span><b>SCORE</b><span id="gel-score">0</span></dl>
+    <div class="btns"><button type="button" id="gel-run">hold to run</button><button type="button" id="gel-new">new gel</button></div>
+  </div>
+</section>
+</div>
 <div class="table">
   <div class="cloth" aria-hidden="true"></div>
   <section class="box" aria-label="Lab experiments">
@@ -152,5 +202,6 @@
 </footer>
 <script src="/sfx.js"></script>
 <script src="/lab/bench.js" defer></script>
+<script src="/lab/games.js" defer></script>
 </body>
 </html>
