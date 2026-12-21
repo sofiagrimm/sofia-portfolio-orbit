@@ -62,3 +62,6 @@ desk, it doesn't go on the page.
 - Every object is also a plain link, and the home page keeps a typed "plain way" menu card.
 - Phones: the desk becomes a column of the same objects, no dragging.
 - The Lab (lab/index.html) is a separate world: night sky, polaroids, anything goes.
+
+## Sofia's own marks
+img/hand/flower1-5.webp are cut from a photo of her own annotated page (the "Alice and Jean" draft, Sept 2026): pen flowers she drew in the margins. Use these instead of generated doodles.
