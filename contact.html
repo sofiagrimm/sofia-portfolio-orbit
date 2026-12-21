@@ -101,6 +101,16 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 <script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
+<style>
+/* handwritten notes with drawn arrows instead of a boxed instruction (the Yagozasha pin: objects tied together by her hand) */
+.anno{position:absolute;z-index:3;font:400 20px/1.05 var(--hand);letter-spacing:-.02em;color:#c23a35;pointer-events:none;white-space:nowrap}
+.anno svg{position:absolute;width:96px;overflow:visible;fill:none;stroke:#c23a35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sgFrameWob)}
+.anno.a1{left:-4%;bottom:2%;transform:rotate(-3deg)}
+.anno.a1 svg{left:100%;bottom:4px;margin-left:-4px;width:118px}
+.anno.a2{right:-6%;top:14%;transform:rotate(4deg)}
+.anno.a2 svg{right:100%;top:4px;margin-right:2px;width:84px}
+@media (max-width:820px){.anno{font-size:16px}.anno.a2{display:none}.anno.a1{left:0;bottom:-6%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -164,7 +174,8 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
   <g class="bubble" id="bubble" aria-hidden="true"><path d="M332 40 Q332 10 362 10 L560 10 Q590 10 590 40 L590 92 Q590 122 560 122 L420 122 L392 150 L398 122 L362 122 Q332 122 332 92Z" fill="#fffdf8" stroke="#1d1b1a" stroke-width="3"/>
     <text x="461" y="52" text-anchor="middle">hi, it's Sofia!</text><text x="461" y="80" text-anchor="middle">dial 1 for email,</text><text x="461" y="104" text-anchor="middle">2 linkedin, 3 github</text></g>
 </svg>
-    <span class="slip" style="left:2%;bottom:6%;--r:-4deg" aria-hidden="true">drag a hole round to the stop</span>
+    <span class="anno a1" aria-hidden="true">drag a hole round<br>to the stop<svg viewBox="0 0 130 120"><path d="M6 108 C 56 112, 104 90, 116 16 M102 30 L116 13 L126 32"/></svg></span>
+    <span class="anno a2" aria-hidden="true"><svg viewBox="0 0 120 70"><path d="M114 10 C 84 4, 40 14, 18 56 M10 42 L17 58 L33 50"/></svg>or lift me</span>
     <p class="dialed" id="dialed" aria-live="polite"><span>dialling</span><b id="dialed-n"></b><i id="dialed-to"></i></p>
   </div>
 </div>

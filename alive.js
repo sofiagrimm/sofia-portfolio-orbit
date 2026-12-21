@@ -51,7 +51,9 @@
   // the mat around every page (grounds.css .sg-frame), with its own wobble filter for the inked edge
   if (!document.querySelector('.sg-frame')) {
     var fr = document.createElement('div'); fr.className = 'sg-frame'; fr.setAttribute('aria-hidden', 'true');
-    fr.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="sgFrameWob"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>';
+    fr.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="sgFrameWob"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
+      // crayon / riso grain: knocks small specks out of flat fills so paper shows through, like the crayon phone pin
+      '<filter id="sgGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16 10.8" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="k"/><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -4 -4 -4 0 2.4" result="i0"/><feComposite in="i0" in2="SourceAlpha" operator="in" result="ink"/><feMerge><feMergeNode in="k"/><feMergeNode in="ink"/></feMerge></filter></svg>';
     document.body.appendChild(fr);
   }
 

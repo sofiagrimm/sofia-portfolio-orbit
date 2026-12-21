@@ -166,3 +166,7 @@ Measured before: 4-5 typefaces and 10-14 font sizes per page, many 1px apart; 9-
 - Paper casts a soft tinted shadow (0 1px 1px plus a long blur in oxblood), not a hard offset block.
 - Hand-font sizes snap to 16 / 20 / 26.
 - No exclamation marks in page copy.
+
+## Print grain and her hand (Dec 21 2026)
+- Every drawn object (home covers, cabinet, folder covers, globe, phone, lab glassware, stickers) runs through one riso grain filter (#sgGrain in alive.js): flat fills speckle so the paper shows through, dark ink lines are rebuilt on top so they stay solid. From the crayon-phone pin; flat vector fill was the giveaway.
+- Instructions are her handwriting with a drawn arrow pointing at the thing (Yagozasha pin), not boxed labels. Contact first: "drag a hole round to the stop" to the dial, "or lift me" to the handset.

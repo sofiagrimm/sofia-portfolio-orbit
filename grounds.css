@@ -28,3 +28,7 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
 ::view-transition-new(root){animation:sgOpen .62s cubic-bezier(.7,0,.25,1)}
 @keyframes sgOpen{from{clip-path:circle(0% at var(--vtx,50%) var(--vty,40%))}to{clip-path:circle(150% at var(--vtx,50%) var(--vty,40%))}}
 @media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
+/* risograph grain on every drawn object (filter #sgGrain lives in alive.js): fills speckle so the paper shows
+   through, ink lines stay solid. Taken from the crayon-phone and riso pins; flat vector fills were the giveaway. */
+.cover .la,.cab,.riso,#globe,.tel,.bench svg:not([width="0"]),.rz svg,.stk-slot img{filter:url(#sgGrain)}
+@media print{.cover .la,.cab,.riso,#globe,.tel,.bench svg{filter:none}}
