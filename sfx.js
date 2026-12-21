@@ -53,7 +53,7 @@
   }
   function tune(t) {
     want = t;
-    if (t && on && unlocked) { var a = player(t); if (a.paused) a.play().catch(function () {}); }
+    if (t && on && unlocked) { var a = player(t); if (a.paused) a.play().catch(function () { if (!gest) unlocked = false; }); }
     if (label) { label.textContent = (t && on) ? '\u266A ' + SONG[t] : ''; }
     mix();
   }
@@ -69,7 +69,10 @@
     clearTimeout(back); back = setTimeout(function () { if (want !== here) tune(here); }, 350);
   });
   addEventListener('pagehide', function () { Object.keys(players).forEach(function (t) { try { sessionStorage.setItem('sg_mpos_' + t, players[t].currentTime); } catch (e) {} }); });
-  function unlock() { unlocked = true; removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); tune(want); }
+  var gest = false;
+  function unlock() { unlocked = true; gest = true; try { sessionStorage.setItem('sg_live', '1'); } catch (e) {} removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); tune(want); }
+  // if music was already playing on the last page, try to carry on straight away (some browsers allow it)
+  try { if (sessionStorage.getItem('sg_live') && here) setTimeout(function () { if (!gest) { unlocked = true; tune(want); } }, 300); } catch (e) {}
   addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
   document.addEventListener('mouseover', function (e) {
     var t = e.target.closest && e.target.closest('[data-sfx-hover]');
