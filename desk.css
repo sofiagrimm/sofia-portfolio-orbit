@@ -3,8 +3,8 @@
 html{font-optical-sizing:auto}
 :root{
   --wood:#6e4a31; --ink:#2a2420; --pencil:#4f4a44; --navy:#24306b; --pink:#f3b6c8; --tape:rgba(240,228,196,.95);
-  --hand:'Reenie Beanie','Bradley Hand',cursive; --hand2:'Reenie Beanie','Bradley Hand',cursive;
-  --serif:'Bodoni Moda',Georgia,serif; --display:'Bodoni Moda',Georgia,serif; --typed:'Special Elite','Courier New',monospace; --script:'Pinyon Script',cursive;
+  --hand:'EB Garamond',Georgia,serif; --hand2:'EB Garamond',Georgia,serif;
+  --serif:'EB Garamond',Georgia,serif; --display:'EB Garamond',Georgia,serif; --typed:'Jost',system-ui,sans-serif; --script:'Pinyon Script',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
