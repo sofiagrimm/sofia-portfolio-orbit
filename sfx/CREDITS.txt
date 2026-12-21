@@ -3,3 +3,4 @@ Sound effects: Kenney (www.kenney.nl), all CC0 1.0 (public domain).
 - RPG Audio: book_flip_1/2, book_place_1
 - Interface Sounds: tick_001/002, click_002, confirmation_002, error_004, toggle_002
 Converted to mono 64 kbps MP3.
+- ring: built from Interface Sounds glass_002 and glass_004, struck quickly like a phone bell

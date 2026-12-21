@@ -63,8 +63,14 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 .tel a.hole:focus-visible circle{stroke:#4a1631;stroke-width:3}
 #handset{cursor:pointer;transform-box:view-box;transform-origin:300px 200px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .tel.up #handset{transform:translate(-30px,-84px) rotate(-14deg)}
-.tel.ring #handset{animation:jiggle .09s linear 10 alternate}
-@keyframes jiggle{from{transform:rotate(-2.5deg) translateY(-3px)}to{transform:rotate(2.5deg) translateY(-6px)}}
+.tel.ring #handset{animation:hop .16s cubic-bezier(.3,0,.6,1) 7 alternate}
+@keyframes hop{from{transform:translateY(0) rotate(0)}to{transform:translateY(-22px) rotate(var(--tilt,2.5deg))}}
+.tel.ring .shake{opacity:1;animation:buzz .08s linear infinite alternate}
+.shake{opacity:0;transition:opacity .2s;transform-box:fill-box;transform-origin:center}
+@keyframes buzz{to{transform:translateX(2px) scale(1.06)}}
+.ringring text{transform-box:fill-box;transform-origin:center}
+.tel.ring .ringring text{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}.tel.ring .ringring text+text{animation-delay:.35s}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .ringring{font:400 34px var(--hand);fill:#4a1631;stroke:#4a1631;stroke-width:2.4;stroke-linecap:round;opacity:0;transition:opacity .25s}
 .ringring text{stroke:none}
 .tel.ring .ringring{opacity:1}
@@ -118,6 +124,7 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
       <path d="M396 403 q16 10 30 4" fill="none" stroke-width="6"/>
       <path id="cord" d="" fill="none" stroke-width="3"/>
     </g>
+    <g class="shake" aria-hidden="true" fill="none" stroke="#1d1b1a" stroke-width="3" stroke-linecap="round"><path d="M70 150 q-14 22 0 46 M52 140 q-20 32 0 66 M530 150 q14 22 0 46 M548 140 q20 32 0 66"/></g>
     <g id="handset">
       <path d="M96 196 Q92 146 150 146 L450 146 Q508 146 504 196 Q503 228 470 230 L438 230 Q430 206 400 203 L200 203 Q170 206 162 230 L130 230 Q97 228 96 196 Z" fill="#f4b3c9" transform="translate(10 9)" stroke="none"/>
       <path d="M96 196 Q92 146 150 146 L450 146 Q508 146 504 196 Q503 228 470 230 L438 230 Q430 206 400 203 L200 203 Q170 206 162 230 L130 230 Q97 228 96 196 Z" fill="none"/>
@@ -167,8 +174,8 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
   // it rings now and then, until you pick up or dial
   if (!still) { var rings = 0, iv = setInterval(function () {
     if (touched || rings++ > 4) return clearInterval(iv);
-    tel.classList.add('ring'); play('rattle'); moved(); setTimeout(function () { tel.classList.remove('ring'); }, 1100);
-  }, 6500); setTimeout(function(){ if (!touched) { tel.classList.add('ring'); setTimeout(function () { tel.classList.remove('ring'); }, 1100); } }, 1600); }
+    tel.classList.add('ring'); play('ring'); moved(); setTimeout(function () { tel.classList.remove('ring'); }, 1150);
+  }, 6500); setTimeout(function(){ if (!touched) { tel.classList.add('ring'); play('ring'); setTimeout(function () { tel.classList.remove('ring'); }, 1150); } }, 1600); }
   // the dial turns to the finger stop and springs back, clicking once per digit
   function spin(to, ms, done) {
     var from = +(wheel.getAttribute('data-r') || 0), s = performance.now();

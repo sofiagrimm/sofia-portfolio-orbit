@@ -4,7 +4,7 @@
 (function () {
   var base = (document.currentScript && document.currentScript.src.replace(/sfx\.js.*$/, '')) || '/';
   var groups = { slide: ['slide1', 'slide2', 'slide3'], paper: ['paper1', 'paper2'], key: ['key1', 'key2'], chip: ['chip1', 'chip2'] };
-  var vol = { slide: .45, paper: .5, key: .35, chip: .6, shove: .55, place: .55, shuffle: .5, fan: .5, click: .4, done: .5, wrong: .4, toggle: .4, paperdown: .5, drop: .6, rattle: .5 };
+  var vol = { slide: .45, paper: .5, key: .35, chip: .6, shove: .55, place: .55, shuffle: .5, fan: .5, click: .4, done: .5, wrong: .4, toggle: .4, paperdown: .5, drop: .6, rattle: .5, ring: .3 };
   var cache = {}, unlocked = false, on = true, sync = function () {};
   try { on = localStorage.getItem('sg_sound') !== 'off'; } catch (e) {}
   function file(name) { var g = groups[name]; return g ? g[Math.floor(Math.random() * g.length)] : name; }
