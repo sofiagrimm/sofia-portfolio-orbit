@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The world | Sofia Grimm</title>
-<meta name="description" content="Roll a cue ball around Sofia Grimm's paper world: research, projects, the crossword, about, the lab and contact, one object each.">
+<meta name="description" content="Roll a cue ball round a walled track past little models of the places in Sofia Grimm's life: Hong Kong, Chicago, Fermilab, Old Campus, Saybrook and more.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
 <meta property="og:title" content="The world | Sofia Grimm"><meta property="og:description" content="Roll a cue ball around a paper world, one object per page.">
 <meta property="og:url" content="https://www.sofiagrimm.com/world"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f3e7e1">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fdf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/paper.css">
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:#f3e7e1}
+body{background:#fdf6ee}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .8s}
 .ready #world{opacity:1}
 .top{position:fixed;left:0;right:0;top:0;z-index:5;max-width:none;pointer-events:none}
@@ -23,19 +23,20 @@ body{background:#f3e7e1}
 .isa{position:fixed;left:32px;top:84px;z-index:5;font:400 30px/1 var(--script);color:var(--ink);pointer-events:none}
 .isa b{font:400 26px/1 var(--hand);letter-spacing:-.02em;font-weight:400;margin-left:.3em;background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 90%,transparent 90%);padding:0 .2em}
 .here{position:fixed;left:50%;bottom:34px;z-index:6;transform:translate(-50%,calc(100% + 60px)) rotate(-1.5deg);transition:transform .45s cubic-bezier(.2,.9,.2,1);
-  background:#fffdf8;padding:16px 22px 14px;min-width:260px;text-align:center;box-shadow:0 2px 3px rgba(0,0,0,.18),0 24px 34px -18px rgba(0,0,0,.55)}
+  background:#fffdf8;padding:16px 22px 14px;min-width:260px;text-align:center;border:2.5px solid #1d1b1a;box-shadow:6px 7px 0 var(--pop)}
 .here.on{transform:translate(-50%,0) rotate(-1.5deg)}
 .here .tape{left:42%;top:-13px}
 .here h2{font:400 40px/1 var(--script);color:var(--plum)}
 .here p{font:400 19px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);margin-top:4px}
+.here a[hidden]{display:none}
 .here a{display:inline-block;margin-top:10px;font:400 22px/1 var(--hand);letter-spacing:-.02em;color:var(--ink);text-underline-offset:4px}
 .here kbd{font:500 11px/1 var(--label);border:1px solid #bbb;border-radius:3px;padding:2px 4px;margin-left:6px;color:var(--soft)}
 .hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;font:400 20px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);transition:opacity .6s;pointer-events:none;text-align:center}
 .hint.gone{opacity:0}
 .hud{position:fixed;right:32px;top:84px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.hud p{font:400 21px/1 var(--hand);letter-spacing:-.02em;background:#fbfaf3;padding:6px 12px 8px;transform:rotate(2deg);box-shadow:0 4px 8px rgba(0,0,0,.2);white-space:pre}
+.hud p{font:400 21px/1 var(--hand);letter-spacing:-.02em;background:#fffdf8;padding:6px 12px 8px;transform:rotate(2deg);border:2px solid #1d1b1a;box-shadow:3px 4px 0 var(--pop);white-space:pre}
 .hud p:nth-child(2){transform:rotate(-1.5deg)}
-.toast{position:fixed;left:50%;top:40%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:.3s;background:#f4c3d6;padding:10px 18px 12px;font:400 26px/1 var(--hand);letter-spacing:-.02em;pointer-events:none}
+.toast{position:fixed;left:50%;top:40%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:.3s;background:#f4c3d6;border:2.5px solid #1d1b1a;padding:10px 18px 12px;font:400 26px/1 var(--hand);letter-spacing:-.02em;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
 #stick{position:fixed;z-index:4;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px dashed rgba(29,27,26,.35);opacity:0;pointer-events:none;transition:opacity .2s}
 #stick::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(239,160,192,.85);transform:translate(var(--kx,0),var(--ky,0))}
@@ -68,19 +69,20 @@ body{background:#f3e7e1}
   </ul></nav>
 </header>
 <p class="isa" aria-live="polite">is a<b id="word">___</b></p>
-<div class="hud"><p id="timer">roll through the black gate to start</p><p id="facts" hidden>facts 0 of 8</p><p id="score" hidden>potted 0 of 15</p></div>
+<div class="hud"><p id="timer">lap</p><p id="facts" hidden>coins 0 of 10</p><p id="next">roll through departures to start</p></div>
 <div class="here" id="here" aria-live="polite"><span class="tape" aria-hidden="true"></span><h2 id="here-t"></h2><p id="here-n"></p><a id="here-a" href="/">open it<kbd>enter</kbd></a></div>
-<p class="hint" id="hint">roll to anything to open it</p>
+<p class="hint" id="hint">a lap past the places in my life. roll through departures to start.</p>
 <p class="toast" id="toast" role="status"></p>
 <div id="stick" aria-hidden="true"></div>
 <button class="hop" id="hop" type="button">hop</button>
 <details class="places" id="places"><summary>all the places</summary><ul>
-  <li><a href="/research">research: covers on a string</a></li>
-  <li><a href="/projects">projects: the pool table</a></li>
+  <li><a href="/research">the archive: research</a></li>
+  <li><a href="/lab/">Science Hill: the lab</a></li>
   <li><a href="/crossword">the crossword</a></li>
-  <li><a href="/about">about: the typical combo</a></li>
-  <li><a href="/lab/">the lab: a box of side quests</a></li>
-  <li><a href="/contact">contact: the pink phone</a></li>
+  <li><a href="/projects">the pool hall: projects</a></li>
+  <li><a href="/contact">the phone booth: contact</a></li>
+  <li><a href="/about">Saybrook: about</a></li>
+  <li><a href="/travel">every flight, on a globe</a></li>
 </ul></details>
 <div class="nogl"><p class="note">This one needs WebGL, which your browser has turned off.<br>Every page is in the menu above.</p></div>
 <script src="/sfx.js"></script>
