@@ -1,3 +1,12 @@
+# Title page (Dec 20, 2026): built from /taste
+
+Two /taste studies, full notes kept outside the repo (system-magazine.com.md, susanalexandra.com.md).
+
+- From System Magazine: one serif family for everything (Newsreader standing in for Times Eighteen), cover lines set straight on the picture, stacked flush-left at 0.95 leading and -1.9% tracking, one accent (#fee800), square 1px hairline chrome, 9:16 covers edge to edge that scroll sideways, expo-out cubic-bezier(.19,1,.22,1) on transform only.
+- From Susan Alexandra: one object on one flat color, no gutters (hot pink #fb017b, cobalt #003399, oxblood #6b0000, olive #7a6c00, white).
+- The strip finishes one sentence: "Sofia is a" / researcher. / archivist. / builder. / puzzler. Each cover links to its room.
+- Rules kept: no second typeface, no drop shadows, no rounded corners, no decorative doodles on this page.
+
 # sofiagrimm.com design thesis
 
 Read this before changing how any page looks. Every visual choice should trace back to a line here.
