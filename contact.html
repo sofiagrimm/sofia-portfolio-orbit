@@ -45,6 +45,10 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
   box-shadow:inset 0 0 0 3px #f2c4d4,0 4px 10px rgba(120,30,60,.3)}
 .face p{font:500 clamp(10px,1.3vw,15px)/1.25 var(--label);letter-spacing:.14em;color:#6a2943}
 .face p em{display:block;font:400 clamp(24px,3vw,38px)/1 var(--script);letter-spacing:0;font-style:normal;margin-top:.15em;color:#3c2a33}
+.dialed{position:absolute;right:0;bottom:-2%;min-width:220px;background:#fffdf8;border:2px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2);padding:6px 12px 8px;transform:rotate(2deg);font:400 18px/1.1 var(--hand);opacity:0;transition:opacity .25s}
+.dialed.on{opacity:1}.dialed span{color:var(--soft);margin-right:.4em}.dialed b{font:500 24px/1 var(--label);letter-spacing:.12em;color:#4a1631}.dialed i{display:block;font-style:normal;color:var(--ink)}
+.tel a.hole.held circle{fill:rgba(239,127,180,.55)}
+.tel #wheel{cursor:grab}.tel.dragging #wheel{cursor:grabbing}
 .slip{position:absolute;font:400 clamp(16px,1.7vw,22px)/1 var(--hand);letter-spacing:-.02em;background:#fbfaf3;padding:.25em .55em .35em;
   transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.2);white-space:nowrap}
 .garden{margin-top:60px;font:400 22px/1.3 var(--hand);letter-spacing:-.02em;text-align:center}
@@ -121,7 +125,7 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
       <circle cx="300" cy="345" r="38" fill="#fffaf3"/>
       <text x="300" y="339" text-anchor="middle" font-family="Jost" font-weight="500" font-size="7.5" letter-spacing="1.5" fill="#6a2943" stroke="none">NEW HAVEN</text>
       <text x="300" y="364" text-anchor="middle" font-family="Pinyon Script" font-size="19" fill="#1d1b1a" stroke="none">call Sofia</text>
-      <g id="wheel"><path d="M404.0 345.0 A104 104 0 1 0 196.0 345.0 A104 104 0 1 0 404.0 345.0ZM346.0 345.0 A46 46 0 1 0 254.0 345.0 A46 46 0 1 0 346.0 345.0ZM386.0 316.5 A15.5 15.5 0 1 0 355.0 316.5 A15.5 15.5 0 1 0 386.0 316.5ZM364.4 286.8 A15.5 15.5 0 1 0 333.4 286.8 A15.5 15.5 0 1 0 364.4 286.8ZM331.3 270.7 A15.5 15.5 0 1 0 300.3 270.7 A15.5 15.5 0 1 0 331.3 270.7ZM294.6 271.9 A15.5 15.5 0 1 0 263.6 271.9 A15.5 15.5 0 1 0 294.6 271.9ZM262.7 290.3 A15.5 15.5 0 1 0 231.7 290.3 A15.5 15.5 0 1 0 262.7 290.3ZM243.2 321.5 A15.5 15.5 0 1 0 212.2 321.5 A15.5 15.5 0 1 0 243.2 321.5ZM240.7 358.2 A15.5 15.5 0 1 0 209.7 358.2 A15.5 15.5 0 1 0 240.7 358.2ZM255.6 391.8 A15.5 15.5 0 1 0 224.6 391.8 A15.5 15.5 0 1 0 255.6 391.8ZM284.6 414.4 A15.5 15.5 0 1 0 253.6 414.4 A15.5 15.5 0 1 0 284.6 414.4ZM320.8 420.8 A15.5 15.5 0 1 0 289.8 420.8 A15.5 15.5 0 1 0 320.8 420.8Z" fill="#fbd6e3" fill-opacity=".92" fill-rule="evenodd"/><a class="hole" href="mailto:sofia.grimm@yale.edu" data-a="-22" aria-label="Dial 1: email sofia.grimm@yale.edu"><circle cx="370.5" cy="316.5" r="15.5"/></a><a class="hole" href="https://www.linkedin.com/in/sofia-grimm/" data-a="-50" aria-label="Dial 2: LinkedIn"><circle cx="348.9" cy="286.8" r="15.5"/></a><a class="hole" href="https://github.com/sofiagrimm" data-a="-78" aria-label="Dial 3: GitHub"><circle cx="315.8" cy="270.7" r="15.5"/></a><circle class="hole dead" cx="279.1" cy="271.9" r="15.5"/><circle class="hole dead" cx="247.2" cy="290.3" r="15.5"/><circle class="hole dead" cx="227.7" cy="321.5" r="15.5"/><circle class="hole dead" cx="225.2" cy="358.2" r="15.5"/><circle class="hole dead" cx="240.1" cy="391.8" r="15.5"/><circle class="hole dead" cx="269.1" cy="414.4" r="15.5"/><circle class="hole dead" cx="305.3" cy="420.8" r="15.5"/></g>
+      <g id="wheel"><path d="M404.0 345.0 A104 104 0 1 0 196.0 345.0 A104 104 0 1 0 404.0 345.0ZM346.0 345.0 A46 46 0 1 0 254.0 345.0 A46 46 0 1 0 346.0 345.0ZM386.0 316.5 A15.5 15.5 0 1 0 355.0 316.5 A15.5 15.5 0 1 0 386.0 316.5ZM364.4 286.8 A15.5 15.5 0 1 0 333.4 286.8 A15.5 15.5 0 1 0 364.4 286.8ZM331.3 270.7 A15.5 15.5 0 1 0 300.3 270.7 A15.5 15.5 0 1 0 331.3 270.7ZM294.6 271.9 A15.5 15.5 0 1 0 263.6 271.9 A15.5 15.5 0 1 0 294.6 271.9ZM262.7 290.3 A15.5 15.5 0 1 0 231.7 290.3 A15.5 15.5 0 1 0 262.7 290.3ZM243.2 321.5 A15.5 15.5 0 1 0 212.2 321.5 A15.5 15.5 0 1 0 243.2 321.5ZM240.7 358.2 A15.5 15.5 0 1 0 209.7 358.2 A15.5 15.5 0 1 0 240.7 358.2ZM255.6 391.8 A15.5 15.5 0 1 0 224.6 391.8 A15.5 15.5 0 1 0 255.6 391.8ZM284.6 414.4 A15.5 15.5 0 1 0 253.6 414.4 A15.5 15.5 0 1 0 284.6 414.4ZM320.8 420.8 A15.5 15.5 0 1 0 289.8 420.8 A15.5 15.5 0 1 0 320.8 420.8Z" fill="#fbd6e3" fill-opacity=".92" fill-rule="evenodd"/><a class="hole" href="mailto:sofia.grimm@yale.edu" data-a="-22" data-d="1" aria-label="Dial 1: email"><circle cx="370.5" cy="316.5" r="15.5"/></a><a class="hole" href="https://www.linkedin.com/in/sofia-grimm/" data-a="-50" data-d="2" aria-label="Dial 2: LinkedIn"><circle cx="348.9" cy="286.8" r="15.5"/></a><a class="hole" href="https://github.com/sofiagrimm" data-a="-78" data-d="3" aria-label="Dial 3: GitHub"><circle cx="315.8" cy="270.7" r="15.5"/></a><a class="hole" href="/research" data-a="-106" data-d="4" aria-label="Dial 4: research"><circle cx="279.1" cy="271.9" r="15.5"/></a><a class="hole" href="/projects" data-a="-134" data-d="5" aria-label="Dial 5: projects"><circle cx="247.2" cy="290.3" r="15.5"/></a><a class="hole" href="/travel" data-a="-162" data-d="6" aria-label="Dial 6: travel"><circle cx="227.7" cy="321.5" r="15.5"/></a><a class="hole" href="/crossword" data-a="-190" data-d="7" aria-label="Dial 7: the crossword"><circle cx="225.2" cy="358.2" r="15.5"/></a><a class="hole" href="/about" data-a="-218" data-d="8" aria-label="Dial 8: about"><circle cx="240.1" cy="391.8" r="15.5"/></a><a class="hole" href="/lab/" data-a="-246" data-d="9" aria-label="Dial 9: the lab"><circle cx="269.1" cy="414.4" r="15.5"/></a><a class="hole" href="#operator" data-a="-274" data-d="0" aria-label="Dial 0: the operator"><circle cx="305.3" cy="420.8" r="15.5"/></a></g>
       <path d="M396 403 q16 10 30 4" fill="none" stroke-width="6"/>
       <path id="cord" d="" fill="none" stroke-width="3"/>
     </g>
@@ -135,7 +139,8 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
   <g class="bubble" id="bubble" aria-hidden="true"><path d="M332 40 Q332 10 362 10 L560 10 Q590 10 590 40 L590 92 Q590 122 560 122 L420 122 L392 150 L398 122 L362 122 Q332 122 332 92Z" fill="#fffdf8" stroke="#1d1b1a" stroke-width="3"/>
     <text x="461" y="52" text-anchor="middle">hi, it's Sofia!</text><text x="461" y="80" text-anchor="middle">dial 1 for email,</text><text x="461" y="104" text-anchor="middle">2 linkedin, 3 github</text></g>
 </svg>
-    <span class="slip" style="left:2%;bottom:6%;--r:-4deg" aria-hidden="true">lift the handset</span>
+    <span class="slip" style="left:2%;bottom:6%;--r:-4deg" aria-hidden="true">drag a hole round to the stop</span>
+    <p class="dialed" id="dialed" aria-live="polite"><span>dialling</span><b id="dialed-n"></b><i id="dialed-to"></i></p>
   </div>
 </div>
 <p class="garden">there's another letter waiting in <a href="/letter">the garden</a>. break the seal.</p>
@@ -177,26 +182,64 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
     if (touched || rings++ > 4) return clearInterval(iv);
     tel.classList.add('ring'); play('ring'); moved(); setTimeout(function () { tel.classList.remove('ring'); }, 1150);
   }, 6500); setTimeout(function(){ if (!touched) { tel.classList.add('ring'); play('ring'); setTimeout(function () { tel.classList.remove('ring'); }, 1150); } }, 1600); }
-  // the dial turns to the finger stop and springs back, clicking once per digit
-  function spin(to, ms, done) {
-    var from = +(wheel.getAttribute('data-r') || 0), s = performance.now();
-    (function step(n) { var k = Math.min(1, (n - s) / ms), e = to > from ? 1 - Math.pow(1 - k, 2) : k * k * (3 - 2 * k);
-      var r = from + (to - from) * e; wheel.setAttribute('transform', 'rotate(' + r.toFixed(2) + ' ' + CX + ' ' + CY + ')'); wheel.setAttribute('data-r', r);
-      if (k < 1) requestAnimationFrame(step); else done && done(); })(s);
+  // the dial: put a finger in a hole and drag it round to the stop. let go there and it dials,
+  // springing back on its governor with one click per number. let go early and nothing is dialled.
+  var svg = tel, rot = 0, drag = null, ret = null, dialed = '';
+  var strip = document.getElementById('dialed'), stripN = document.getElementById('dialed-n'), stripTo = document.getElementById('dialed-to');
+  var NAMES = { 1: 'email', 2: 'linkedin', 3: 'github', 4: 'research', 5: 'projects', 6: 'travel', 7: 'the crossword', 8: 'about', 9: 'the lab', 0: 'the operator' };
+  function setRot(r) { rot = r; wheel.setAttribute('transform', 'rotate(' + r.toFixed(2) + ' ' + CX + ' ' + CY + ')'); }
+  function svgAngle(e) { var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(svg.getScreenCTM().inverse()); return Math.atan2(q.y - CY, q.x - CX) * 180 / Math.PI; }
+  function buzz(ms) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+  function maxTurn(h) { return ((STOP - (+h.getAttribute('data-a'))) % 360 + 360) % 360; }
+  var lastTick = 0;
+  function tickCheck(r) { var n = Math.floor(r / 28); if (n !== lastTick) { lastTick = n; play('key'); buzz(4); } }
+  function springBack(h, did) {
+    var from = rot, t0 = performance.now(), speed = 260; // degrees a second, like a real governor
+    lastTick = Math.floor(from / 28);
+    cancelAnimationFrame(ret);
+    (function step(now) {
+      var r = Math.max(0, from - (now - t0) / 1000 * speed); setRot(r); tickCheck(r);
+      if (r > 0) ret = requestAnimationFrame(step); else { busy = false; h && h.classList.remove('held'); if (did) connect(h); }
+    })(t0);
+  }
+  function connect(h) {
+    var d = h.getAttribute('data-d'), href = h.getAttribute('href');
+    dialed = (dialed + d).slice(-7); stripN.textContent = dialed; stripTo.textContent = 'connecting you to ' + NAMES[d] + '...'; strip.classList.add('on');
+    play('done');
+    if (href === '#operator') { tel.classList.add('up'); moved(); stripTo.textContent = 'operator: hi, it\'s Sofia!'; return; }
+    setTimeout(function () { location.href = href; }, 1100);
   }
   tel.querySelectorAll('a.hole').forEach(function (h) {
-    h.addEventListener('click', function (e) {
-      touched = true; tel.classList.remove('ring');
-      if (still || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); if (busy) return; busy = true;
-      var a = +h.getAttribute('data-a'), turn = ((STOP - a) % 360 + 360) % 360, href = h.getAttribute('href');
-      play('rattle');
-      spin(turn, 260 + turn * 2.2, function () {
-        var ticks = Math.round(turn / 28), i = 0, tk = setInterval(function () { play('key'); if (++i >= ticks) clearInterval(tk); }, (turn * 4) / Math.max(1, ticks));
-        spin(0, turn * 4, function () { busy = false; location.href = href; });
-      });
+    h.addEventListener('click', function (e) { e.preventDefault(); });
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); autoDial(h); } });
+    h.addEventListener('pointerdown', function (e) {
+      if (busy) return; e.preventDefault(); touched = true; tel.classList.remove('ring');
+      cancelAnimationFrame(ret); busy = true; h.classList.add('held'); tel.classList.add('dragging');
+      drag = { h: h, a0: svgAngle(e), r0: rot, max: maxTurn(h), x: e.clientX, y: e.clientY, moved: false, hitStop: false };
+      lastTick = Math.floor(rot / 28); h.setPointerCapture(e.pointerId); play('click');
     });
+    h.addEventListener('pointermove', function (e) {
+      if (!drag || drag.h !== h) return;
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+      var d = svgAngle(e) - drag.a0; d = ((d + 540) % 360) - 180;          // smallest step since last move
+      drag.a0 += d; var r = Math.max(0, Math.min(drag.max, rot + d)); setRot(r); tickCheck(r);
+      var at = r >= drag.max - 0.5; if (at && !drag.hitStop) { play('place'); buzz(18); } drag.hitStop = at;
+    });
+    var end = function () {
+      if (!drag || drag.h !== h) return;
+      var d = drag; drag = null; tel.classList.remove('dragging');
+      if (!d.moved && rot < 3) { busy = false; h.classList.remove('held'); autoDial(h); return; }   // a plain tap dials it for you
+      springBack(h, d.hitStop || rot >= d.max - 4);
+    };
+    h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
   });
+  function autoDial(h) {
+    if (busy) return; busy = true; touched = true; tel.classList.remove('ring'); h.classList.add('held');
+    var max = maxTurn(h), t0 = performance.now(), dur = still ? 1 : 180 + max * 2.4; lastTick = 0;
+    (function step(now) { var k = Math.min(1, (now - t0) / dur), r = max * (1 - Math.pow(1 - k, 2)); setRot(r); tickCheck(r);
+      if (k < 1) requestAnimationFrame(step); else { play('place'); buzz(18); setTimeout(function () { springBack(h, true); }, 160); } })(t0);
+  }
+  addEventListener('keydown', function (e) { if (/^[0-9]$/.test(e.key) && !e.target.closest('input,textarea')) { var h = tel.querySelector('a.hole[data-d="' + e.key + '"]'); if (h) autoDial(h); } });
 })();
 </script>
 <script src="/sfx.js"></script>
