@@ -106,6 +106,12 @@
 #gel-s{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;overflow:visible}
 #gel-s .lane{cursor:pointer}
 .meter{height:14px;border:2px solid #1d1b1a;background:#fff;margin-top:8px}.meter i{display:block;height:100%;width:0;background:#f6d36b;transition:width .2s}
+/* old versions print as two-colour riso, in the research covers' inks */
+.pol img{filter:brightness(1.75) contrast(.95) url(#riso-b)}
+.pol:nth-child(3n+2) img{filter:brightness(1.75) contrast(.95) url(#riso-r)}
+.pol:nth-child(3n) img{filter:brightness(1.75) contrast(.95) url(#riso-g)}
+.pol a{position:relative}
+.pol a::after{content:"";position:absolute;left:9px;right:9px;top:9px;aspect-ratio:5/3;pointer-events:none;box-shadow:inset 0 0 0 2px #1d1b1a}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 <script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
@@ -179,6 +185,11 @@
   </div>
 </section>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="riso-b" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.137 0.933"/><feFuncG type="table" tableValues="0.275 0.949"/><feFuncB type="table" tableValues="0.659 0.984"/></feComponentTransfer></filter>
+<filter id="riso-r" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.612 0.984"/><feFuncG type="table" tableValues="0.122 0.918"/><feFuncB type="table" tableValues="0.2 0.918"/></feComponentTransfer></filter>
+<filter id="riso-g" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.157 0.914"/><feFuncG type="table" tableValues="0.376 0.949"/><feFuncB type="table" tableValues="0.227 0.902"/></feComponentTransfer></filter>
+</svg>
 <div class="table">
   <div class="cloth" aria-hidden="true"></div>
   <section class="box" aria-label="Lab experiments">

@@ -140,3 +140,9 @@ the mint line-art filing cabinet pin, and her own saved red-marker quote cards f
 **Covers.** No photos. Each project's cover is redrawn in the title page's riso recipe: one ink colour of line
 art, a flat tint shape, a pastel ground, a faint second pass off register, the same wobble filter.
 **Motion.** Only on touch: a drawer slides, a folder lifts out and drops to the front.
+
+## Direction: the lab's box of old versions, Dec 21 2026
+
+The screenshots of earlier site versions are real records, so they stay, but print as two-colour riso
+(after her risograph pins): dark tones in one ink (cobalt #2346a8, berry #9c1f33 or green #28603a, rotating),
+light tones in the pastel paper, the same inks as the research covers. No dark photographic patches on the page.
