@@ -16,10 +16,10 @@
   #pool .lamp-old{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(255,236,190,.16),transparent 70%),radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%);transition:opacity 1.2s}
   #pool .lamp{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s;
     background:radial-gradient(ellipse 48% 44% at 50% 46%,rgba(255,250,232,.13),transparent 72%),
-      radial-gradient(ellipse 105% 92% at 50% 46%,transparent 40%,rgba(8,5,2,.84) 100%),
+      radial-gradient(ellipse 105% 92% at 50% 46%,transparent 45%,rgba(70,22,36,.6) 100%),
       linear-gradient(rgba(255,170,90,.07),rgba(255,170,90,.07)),
-      linear-gradient(180deg,rgba(6,16,48,.45),transparent 38%,transparent 70%,rgba(1,8,16,.35))}
-  #pool .dof{position:absolute;inset:0;pointer-events:none;transition:opacity 1s;background:radial-gradient(ellipse 58% 54% at 50% 48%,transparent 62%,rgba(0,10,14,.35) 100%)}
+      linear-gradient(180deg,rgba(31,45,107,.22),transparent 38%,transparent 70%,rgba(70,22,36,.2))}
+  #pool .dof{position:absolute;inset:0;pointer-events:none;transition:opacity 1s;background:radial-gradient(ellipse 58% 54% at 50% 48%,transparent 62%,rgba(70,22,36,.28) 100%)}
   #pool .film{position:absolute;inset:-20%;pointer-events:none;opacity:.07;will-change:transform;animation:film .6s steps(4) infinite;transition:opacity 1s;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
   @keyframes film{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
@@ -32,13 +32,13 @@
   #pool .motes{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s}
   #pool .motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6dc;opacity:.0;animation:mote var(--d) linear var(--dl) infinite}
   @keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.5}85%{opacity:.35}100%{transform:translate(var(--mx),var(--my));opacity:0}}
-  #pool .meter{position:absolute;width:12px;height:clamp(90px,16vh,140px);border:2px solid #f1e6cf;border-radius:8px;overflow:hidden;opacity:0;transition:opacity .2s;background:rgba(18,48,32,.5)}
+  #pool .meter{position:absolute;width:12px;height:clamp(90px,16vh,140px);border:2px solid #f1e6cf;border-radius:8px;overflow:hidden;opacity:0;transition:opacity .2s;background:rgba(120,40,60,.4)}
   #pool .meter b{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#f3d38a,#cf4a3c)}
   #pool .meter small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:12px 'Reenie Beanie',cursive;color:#f1e6cf;white-space:nowrap}
   #pool .tag{position:absolute;font:400 clamp(24px,2.2vw,32px) 'Reenie Beanie',cursive;color:#f3eee4;pointer-events:none;text-shadow:0 0 18px rgba(159,216,214,.5)}
-  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,36px);font:400 22px/1 'Reenie Beanie',cursive;color:#f6ecd6;background:rgba(20,40,25,.45);border:1px solid rgba(246,236,214,.5);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
-  #pool .skip:hover,#pool .skip:focus-visible{background:rgba(20,40,25,.7);outline:none}
-  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(clamp(18px,3vw,36px) + 38px);font:400 22px/1 'Reenie Beanie',cursive;color:#f6ecd6;background:rgba(20,40,25,.45);border:1px solid rgba(246,236,214,.5);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,36px);font:400 22px/1 'Reenie Beanie',cursive;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .skip:hover,#pool .skip:focus-visible{background:#f4c3d1;outline:none}
+  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(clamp(18px,3vw,36px) + 38px);font:400 22px/1 'Reenie Beanie',cursive;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
   #pool .shade{position:absolute;left:50%;top:0;width:min(46vw,560px);transform:translate(-50%,-42%);pointer-events:none;z-index:1;transform-origin:50% -200px;animation:sway 6s ease-in-out infinite alternate;transition:top 1.4s cubic-bezier(.6,0,.3,1),opacity 1s}
   #pool .shade.gone{top:-40vh;opacity:0}
   @keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
@@ -77,8 +77,8 @@
   var meter = pool.querySelector('.meter'), banner = pool.querySelector('.banner'), world = pool.querySelector('.world'), svg = world.querySelector('svg'), prompt = pool.querySelector('.prompt'), flash = pool.querySelector('.flash');
 
   var aimLine, ghost, W, H, land, SU, SV, R, END, balls = [], eight, shooter, cue, rack, trail = [], trailEls = [], dir, pull = 0, state = 'aim';
-  var RED = '#c8241d', BLUE = '#1f4fb5', CREAM = '#f3eee4', INK = '#141414', FELT = '#1b5a3c', FELT2 = '#134430', WOOD = '#3b2216', WOOD2 = '#1d100a', GOLD = '#d9c28e';
-  var BALLS = ['#f2c12e', '#1f4fb5', '#c8241d', '#5b2a8c', '#f0761c', '#1d7a43', '#7a1d2a'];
+  var RED = '#c0243b', BLUE = '#1f2d6b', CREAM = '#fffaf2', INK = '#1d1b24', FELT = '#e9a7b9', FELT2 = '#dc8fa5', WOOD = '#efe5d4', WOOD2 = '#d6c6ad', GOLD = '#d9b56e';
+  var BALLS = ['#f2d36b', '#1f2d6b', '#c0243b', '#a78bd6', '#f39a6b', '#7fae8c', '#7a1d2a'];
   var LETTERS = ['s', 'o', 'f', 'i', 'a', 'g', 'r', 'i', 'm', 'm'];
   // travel runs along u: left-to-right on a wide screen, top-to-bottom on a tall one
   var P = function (u, v) { return land ? { x: u, y: v } : { x: v, y: u }; };
@@ -144,7 +144,7 @@
       '<linearGradient id="rackWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5434"/><stop offset=".5" stop-color="#4e331d"/><stop offset="1" stop-color="#6b4528"/></linearGradient>' +
       '<pattern id="pSpeckPat" width="96" height="96" patternUnits="userSpaceOnUse"><image href="' + SPECK + '" width="96" height="96"/></pattern>' + '<filter id="pSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="3"/>' +
       '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.6 1.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
-      '<linearGradient id="pWood" x1="0" y1="0" x2="' + (land ? 0 : 1) + '" y2="' + (land ? 1 : 0) + '"><stop offset="0" stop-color="#7d4a28"/><stop offset=".5" stop-color="' + WOOD + '"/><stop offset="1" stop-color="' + WOOD2 + '"/></linearGradient>' +
+      '<linearGradient id="pWood" x1="0" y1="0" x2="' + (land ? 0 : 1) + '" y2="' + (land ? 1 : 0) + '"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="' + WOOD + '"/><stop offset="1" stop-color="' + WOOD2 + '"/></linearGradient>' +
       BALLS.concat(['#151515', '#efe9dc']).map(function (c, k) { return '<radialGradient id="bc' + k + '" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="' + shade(c, .45) + '"/><stop offset=".5" stop-color="' + c + '"/><stop offset="1" stop-color="' + shade(c, -.6) + '"/></radialGradient>'; }).join('') +
       '<linearGradient id="poolDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset=".45" stop-color="#c3161f"/><stop offset="1" stop-color="#6e070c"/></linearGradient>' +
       '<linearGradient id="dieShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a5248" stop-opacity=".35"/></linearGradient>' +
@@ -192,7 +192,7 @@
     rectUV(rail, rail, END - 2 * rail, cush, { fill: FELT2 }); rectUV(rail, SV - rail - cush, END - 2 * rail, cush, { fill: FELT2 });
     rectUV(rail, rail, cush, SV - 2 * rail, { fill: FELT2 }); rectUV(END - rail - cush, rail, cush, SV - 2 * rail, { fill: FELT2 });
     // a dark lip where the cloth meets the foot rail, so the hop reads
-    rectUV(END - rail - cush - R * .2, rail, R * .2, SV - 2 * rail, { fill: '#05363a', opacity: '.7' });
+    rectUV(END - rail - cush - R * .2, rail, R * .2, SV - 2 * rail, { fill: '#b86a80', opacity: '.55' });
     for (var k = 1; k < 12; k++) { if (k % 4 === 0) continue; [rail * .5, SV - rail * .5].forEach(function (v) { var p = P(k * END / 12, v), s = R * .2;
       el('path', { d: 'M' + (p.x - s) + ' ' + p.y + ' L' + p.x + ' ' + (p.y - s) + ' L' + (p.x + s) + ' ' + p.y + ' L' + p.x + ' ' + (p.y + s) + 'Z', fill: CREAM, opacity: '.85' }); }); }
     [[rail * .55, rail * .55], [END / 2, rail * .4], [END - rail * .55, rail * .55], [rail * .55, SV - rail * .55], [END / 2, SV - rail * .4], [END - rail * .55, SV - rail * .55]].forEach(function (q) { var p = P(q[0], q[1]); el('circle', { cx: p.x, cy: p.y, r: R * 1.15, fill: '#0f0f10' }); });
