@@ -4,55 +4,49 @@ Read this before changing how any page looks. Every visual choice should trace b
 
 ## Thesis
 
-Science as an explorable universe. The site is one night sky, and Sofia's work orbits in it.
-Each page is a place you visit from that sky (the pool hall, the garden letter, Wonderland),
-but you always arrive the same way: her name in italic serif on the left, her handwritten
-`./menu` on the right, the New Haven coordinates underneath.
+A library card catalog of Sofia's work. She does archival research, and she already filed her
+projects with real Library of Congress call numbers (QP 360 for the Higley Lab, R 489 for the
+Cushing registry). So the main pages are a catalog drawer: typed index cards with call numbers,
+her own hand-drawn cat playing cards as illustrations, real photos taped down, and her pencil
+notes in the margins. Nothing on these pages should look like it came from a template.
 
-The visitor should learn who Sofia is within one screen (home card, about), and only then be
-invited to play (planets, pool table, Lab).
+The playful, animated pieces (the 3D orbit, the research globe, the pool hall, the letter, the
+notes and the rest) live in the Lab, where they can be as wild as they like.
 
-## One hand, three voices
+## Type
 
-| Voice | Font | Used for | Never for |
-|---|---|---|---|
-| Her name and headlines | Bodoni Moda, italic | the brand, page titles, the home card title | body text |
-| Her handwriting | Reenie Beanie | the `./menu`, captions, notes, small labels like "at Yale" | anything over two lines |
-| Reading text | Inter | paragraphs, descriptions, buttons, metadata | display titles |
+| Role | Font | Notes |
+|---|---|---|
+| Her name, page titles, card titles | Libre Caslon Display | sentence case, never all caps |
+| Reading text | Libre Caslon Text | 16-20px, line length under ~36em |
+| Call numbers and typed card lines | Courier Prime | only on cards: it is the typewriter |
+| Pencil notes | Reenie Beanie | one line, in the margins, never for paragraphs |
 
-Sticker titles (DM Serif Display italic with a pink die-cut outline, `night.css .sticker`) are
-for the playful Lab pages only.
-
-Never use Cormorant Garamond anywhere. No em dashes or en dashes in visible text.
+Never use Cormorant Garamond. No em dashes or en dashes in visible text. No all-caps labels,
+no middle-dot strings, no arrows after link text.
 
 ## Color
 
-- Sky: `#0b1633` (ground), `#06101f` (deep)
-- Ink on sky: `#dfe7ff` (text), `#c9d6ff` (menu), `#8e9cc4` (quiet metadata, still AA on the sky)
-- Paper: `#fbf6ee` and `#f4efe1` (cards, polaroids, letters)
-- Ink on paper: `#2b2620`, `#24306b` (navy pen)
-- Sticker pink: `#f3b6c8`; links on the sky use it, hover goes to white
-- Planet accents (cyan, violet, mint, gold, rose, blue, orange, purple) belong to specific
-  research entries and stay with them across pages
+- Drawer (page): `#e6eaee`, cool grey steel, not cream
+- Card stock: `#fffefb`, with blue rules `#b8cbe6` and one red heading rule `#c9473d`
+- Ink: `#1c2232`
+- Stamp violet `#4a3f9a`: links, the current page, the "current" stamp
+- Pencil `#555b69`: notes and metadata
+- Pink `#f4c3d3`: highlighter only, once per page at most
 
-Text on the sky never drops below about 0.7 opacity of its color. Faint text is a tell, not a mood.
+## Components
 
-## Shape and motion
+- `.card`: an index card. Ruled lines, a red rule under the heading, a punched hole at the
+  bottom. Call number top left, cat drawing top right when one exists.
+- `.photo`: a real photograph, taped, slightly tilted, with a pencil caption that only
+  describes what is in the picture.
+- `.drawer`: a grid of cards.
+- `.stamp`: a violet library stamp. Use it for real status only ("current").
 
-- Paper is square-cornered (2px) and taped; panels on the sky are rounded (14px).
-- Motion is orbit and drift: slow, continuous, and it stops for `prefers-reduced-motion`.
-- Hover lifts paper by a few pixels and straightens its tilt. Every hover has a transition.
+## Rules
 
-## Allowed patterns
-
-These are deliberate and are not to be "cleaned up" by an audit:
-the starfield and nebula backgrounds; perpetual planet orbits and the slow card ring on home;
-the handwritten `./` menu; pink sticker titles on Lab pages; tape and slight rotation on paper;
-the coordinates line `41.3083° N 72.9279° W`.
-
-## Structure
-
-Menu, on every page, in this order: about, research, projects, lab, contact. Five items, no more
-(Impeccable's working-memory rule). Her name, top left, is the way home.
-Experiments live under `/lab/` and are listed on `lab/index.html`. A new experiment gets a
-thumbnail in `img/lab/` and a polaroid on that page, never its own top-level menu item.
+- Copy comes from Sofia. Don't invent facts, numbers or anecdotes, not even in a pencil note.
+- Motion: none on the main pages beyond hover underlines. The Lab is where things move.
+- Menu, on every page, in this order: about, research, projects, lab, contact. Her name, top
+  left, is the way home.
+- A new experiment gets a thumbnail in `img/lab/` and a polaroid on `lab/index.html`.
