@@ -9,98 +9,111 @@
 <meta property="og:title" content="Projects | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
 <meta property="og:url" content="https://www.sofiagrimm.com/projects"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6eaee">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="site.css">
-<style>.aside{margin-top:56px;font-size:26px}.aside a{font-family:var(--hand)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gochi+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="desk.css">
+<style>
+
+h1{font:400 64px/1 var(--hand2);color:#fff3d6;transform:rotate(-2deg);transform-origin:left;margin-top:8px}
+.lede{font:400 30px/1.15 var(--hand);color:rgba(255,236,200,.9);margin-top:10px}
+.lede a{color:#fff3a8}
+h2{font:400 40px/1 var(--hand);color:#fff3d6;margin:70px 0 26px;transform:rotate(-1deg);transform-origin:left}
+h2 span{display:inline-block;background:var(--tape);color:var(--ink);padding:8px 16px 4px;clip-path:polygon(2% 8%,12% 0,28% 6%,46% 1%,62% 7%,80% 0,92% 6%,100% 9%,98% 92%,86% 100%,70% 94%,52% 100%,34% 93%,18% 100%,3% 100%,0 90%)}
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:56px 46px;align-items:start}
+.slip{padding:30px 34px 30px 150px;transform:rotate(var(--r));min-height:250px}
+.slip .card{position:absolute;left:-14px;top:-18px;width:146px;border-radius:9px;transform:rotate(var(--cr));box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.slip .clip{left:96px;top:-24px;transform:rotate(8deg)}
+.slip h3{font:400 28px/1.15 var(--hand2);color:var(--navy)}
+.slip .meta{font:400 14px/1.6 var(--typed);color:var(--pencil);margin:6px 0 10px}
+.slip p{font-size:16px;line-height:1.65}
+.slip .go{margin-top:12px;font:400 28px/1 var(--hand)}
+.on-wood.aside{margin-top:60px;transform:rotate(-1deg)}
+@media (max-width:560px){.table{grid-template-columns:1fr}.slip{padding:150px 22px 26px 24px}.slip .card{left:16px;top:-22px;width:118px}.slip .clip{left:120px}h1{font-size:50px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="site-head">
-  <a class="site-name" href="index.html">Sofia Grimm</a>
-  <nav class="site-nav" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html" aria-current="page">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+<header class="top">
+  <a class="dymo" href="index.html" aria-label="Sofia Grimm, back to the desk">SOFIA GRIMM</a>
+  <nav class="tapes" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html" aria-current="page">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
 </header>
 <main id="main">
-<h1 class="page-title">Projects.</h1>
-<p class="lede">Things I've built, at hackathons and on consulting teams. The research lives on <a href="research.html">its own page</a>.</p>
-
-<section aria-labelledby="p-hack"><h2 id="p-hack">Built at hackathons</h2><p class="section-note">Best Solo Hack at YHack, 3rd overall at HackDartmouth</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-5-spades.webp" alt="A cat typing on a laptop" width="148" height="208" loading="lazy">
-  <p class="callno">HG 6024
-.G75 2026</p>
+<h1>Projects.</h1>
+<p class="lede">things I've built, at hackathons and on consulting teams. the research has <a href="research.html">its own notebook</a>.</p>
+<h2><span>built at hackathons</span></h2><div class="table">
+<article class="slip paper" style="--r:-1.2deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-5-spades.webp" alt="A cat typing on a laptop" width="370" height="520" loading="lazy" style="--cr:-7deg">
   <h3>Vantage: Professional Analytics Terminal</h3>
-  <p class="where">Hackathon, React. March 2026.</p>
-  <p>A trading terminal built on live Polymarket data in React and TypeScript, with order-book charts, payoff curves, Kelly sizing, portfolio analytics, and a perp-hedge overlay that accounts for funding drag. I built and shipped it alone over one hackathon weekend and won Best Solo Hack (and a Framework laptop).</p><p class="more"><a href="https://devpost.com/software/vantage-gnt2kb?ref_content=user-portfolio&amp;ref_feature=in_progress" target="_blank" rel="noopener">View project</a><span class="sr-only"> (opens in a new tab)</span></p>
+  <p class="meta">Hackathon, React. March 2026.</p>
+  <p>A trading terminal built on live Polymarket data in React and TypeScript, with order-book charts, payoff curves, Kelly sizing, portfolio analytics, and a perp-hedge overlay that accounts for funding drag. I built and shipped it alone over one hackathon weekend and won Best Solo Hack (and a Framework laptop).</p><p class="go"><a href="https://devpost.com/software/vantage-gnt2kb?ref_content=user-portfolio&amp;ref_feature=in_progress" target="_blank" rel="noopener">View project</a><span class="sr-only"> (opens in a new tab)</span></p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-9-hearts.webp" alt="A cat filming with a camera on a tripod" width="148" height="208" loading="lazy">
-  <p class="callno">T 385
-.G75 2026</p>
+<article class="slip paper" style="--r:0.9deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-9-hearts.webp" alt="A cat filming with a camera on a tripod" width="370" height="520" loading="lazy" style="--cr:6deg">
   <h3>NeuroPrint</h3>
-  <p class="where">Hackathon, MedTech. April 2026.</p>
-  <p>A browser-based tool for tracking Parkinson&#x27;s at home, built at HackDartmouth. Patients do movement tasks like sit-to-stand, standing balance, gait turns, and shoulder range of motion while MediaPipe tracks their joints in the browser, so raw video never leaves the device. A FastAPI and SQLite backend saves each session, and a React dashboard shows clinicians how a patient&#x27;s movement changes over time against age-matched references. We placed 3rd overall, won AirPods, and got a fast-track interview with Adaptional, a YC-backed startup.</p><p class="more"><a href="https://devpost.com/software/neuroprint-cky41g?ref_content=my-projects-tab&amp;ref_feature=my_projects" target="_blank" rel="noopener">View on Devpost</a><span class="sr-only"> (opens in a new tab)</span></p>
+  <p class="meta">Hackathon, MedTech. April 2026.</p>
+  <p>A browser-based tool for tracking Parkinson&#x27;s at home, built at HackDartmouth. Patients do movement tasks like sit-to-stand, standing balance, gait turns, and shoulder range of motion while MediaPipe tracks their joints in the browser, so raw video never leaves the device. A FastAPI and SQLite backend saves each session, and a React dashboard shows clinicians how a patient&#x27;s movement changes over time against age-matched references. We placed 3rd overall, won AirPods, and got a fast-track interview with Adaptional, a YC-backed startup.</p><p class="go"><a href="https://devpost.com/software/neuroprint-cky41g?ref_content=my-projects-tab&amp;ref_feature=my_projects" target="_blank" rel="noopener">View on Devpost</a><span class="sr-only"> (opens in a new tab)</span></p>
 </article>
-</div></section>
-
-<section aria-labelledby="p-cons"><h2 id="p-cons">Consulting</h2><p class="section-note">with YHCC and Yale's Global Strategy Consulting Group</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-4-hearts.webp" alt="A cat driving a car with a flag" width="148" height="208" loading="lazy">
-  <p class="callno">HV 687
-.G75 2026</p>
+</div>
+<h2><span>consulting</span></h2><div class="table">
+<article class="slip paper" style="--r:-0.6deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-4-hearts.webp" alt="A cat driving a car with a flag" width="370" height="520" loading="lazy" style="--cr:-4deg">
   <h3>Decision Support Tool for the American Red Cross</h3>
-  <p class="where">Healthcare, Consulting. Jan 2026 - Present.</p>
+  <p class="meta">Healthcare, Consulting. Jan 2026 - Present.</p>
   <p>Built for YHCC&#x27;s Red Cross fleet engagement. It&#x27;s a Python model that turns regional donation targets into the minimum number of bloodmobiles and support vehicles each region needs, given how often vehicles are actually in use. It then compares that to current inventory to show which regions are over or under, with a mileage-band overlay on top. Sensitivity testing on collection rates is planned.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-6-clubs.webp" alt="A cat with a telescope and a bucket" width="148" height="208" loading="lazy">
-  <p class="callno">HD 2901
-.G75 2026</p>
+<article class="slip paper" style="--r:1.4deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-6-clubs.webp" alt="A cat traveling with a suitcase" width="370" height="520" loading="lazy" style="--cr:8deg">
   <h3>ASEAN Market Expansion Strategy for Nicol David Organization</h3>
-  <p class="where">Strategy, Consulting. Feb 2026 - Present.</p>
+  <p class="meta">Strategy, Consulting. Feb 2026 - Present.</p>
   <p>With Yale&#x27;s Global Strategy Consulting Group, I worked on how the Nicol David Organization could expand across Southeast Asia. We compared ASEAN countries on youth wellbeing needs, schools, funding, and policy, then scored each on impact, ease of entry, funding access, and partners. Singapore came out on top. We recommended registering there as a company limited by guarantee, which donors tend to trust, running the region from Singapore, and starting small pilots in Indonesia next.</p>
 </article>
-</div></section>
-
-<section aria-labelledby="p-eng"><h2 id="p-eng">Engineering and modeling</h2><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="148" height="208" loading="lazy">
-  <p class="callno">RS 199
-.G75</p>
+</div>
+<h2><span>engineering and modeling</span></h2><div class="table">
+<article class="slip paper" style="--r:-1.2deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="370" height="520" loading="lazy" style="--cr:-7deg">
   <h3>PCDD (Patient-Controlled Drug Deactivation Device)</h3>
-  <p class="where">Startup, MedTech. Mar 2026 - Present.</p>
+  <p class="meta">Startup, MedTech. Mar 2026 - Present.</p>
   <p>Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device at Yale School of Engineering under Dr. Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="148" height="208" loading="lazy">
-  <p class="callno">QB 857
-.G75 2023</p>
+<article class="slip paper" style="--r:0.9deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="370" height="520" loading="lazy" style="--cr:6deg">
   <h3>Gravitational Lens CNN Classifier, Fermilab</h3>
-  <p class="where">ML, Astrophysics. 2023.</p>
-  <p>Generated two 40,000-image benchmark datasets of double-source plane lenses and Einstein rings at Fermi National Accelerator Laboratory. Trained CNNs (PyTorch) for automated morphological classification. Published at AGU Annual Meeting.</p><p class="more"><a href="https://agu.confex.com/agu/fm23/meetingapp.cgi/Paper/1438256" target="_blank" rel="noopener">View publication</a><span class="sr-only"> (opens in a new tab)</span></p>
+  <p class="meta">ML, Astrophysics. 2023.</p>
+  <p>Generated two 40,000-image benchmark datasets of double-source plane lenses and Einstein rings at Fermi National Accelerator Laboratory. Trained CNNs (PyTorch) for automated morphological classification. Published at AGU Annual Meeting.</p><p class="go"><a href="https://agu.confex.com/agu/fm23/meetingapp.cgi/Paper/1438256" target="_blank" rel="noopener">View publication</a><span class="sr-only"> (opens in a new tab)</span></p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="148" height="208" loading="lazy">
-  <p class="callno">TA 1001
-.G75 2023</p>
+<article class="slip paper" style="--r:-0.6deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="370" height="520" loading="lazy" style="--cr:-4deg">
   <h3>Green Vehicle Routing, CCIR</h3>
-  <p class="where">Operations Research, Policy. 2022 - 2023.</p>
+  <p class="meta">Operations Research, Policy. 2022 - 2023.</p>
   <p>Built a mixed-integer linear programming model in Julia for the green vehicle routing problem: planning public transit routes that keep costs down while staying within emissions and capacity limits. Done through CCIR&#x27;s Future Scholar Program, where I was named a Spotlight Scholar.</p>
 </article>
-</div></section>
-
-<section aria-labelledby="p-site"><h2 id="p-site">This website</h2><p class="section-note">the first version is still up, in the lab</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-joker.webp" alt="A cat juggling planets" width="148" height="208" loading="lazy">
-  <p class="callno">Z 253
-.G75 2026</p>
+</div>
+<h2><span>this website</span></h2><div class="table">
+<article class="slip paper" style="--r:1.4deg">
+  <span class="clip" aria-hidden="true"></span>
+  <img class="card" src="img/cards/card-joker.webp" alt="A cat juggling planets" width="370" height="520" loading="lazy" style="--cr:8deg">
   <h3>The first version of this site</h3>
-  <p class="where">Web, 3D Design. April 2026.</p>
-  <p>A 3D homepage built with Three.js. The constellations twinkle, the ringed planets spin on their own, and the cards are frosted glass. I designed it from scratch.</p><p class="more"><a href="orbit.html">Open the 3D version</a></p>
+  <p class="meta">Web, 3D Design. April 2026.</p>
+  <p>A 3D homepage built with Three.js. The constellations twinkle, the ringed planets spin on their own, and the cards are frosted glass. I designed it from scratch.</p><p class="go"><a href="orbit.html">open the 3D version</a></p>
 </article>
-</div></section>
-
-<p class="pencil aside">rather play pool? the old projects page is a <a href="pool-hall.html">card table</a>.</p>
+</div>
+<p class="on-wood aside">rather play pool? the old projects page is a <a href="pool-hall.html">card table</a>.</p>
 </main>
-<footer class="site-foot">
+<footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
-  <a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>
-  <a href="https://github.com/sofiagrimm">GitHub</a>
-  <span class="coords">41.3083° N, 72.9279° W</span>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>
+  <a href="https://github.com/sofiagrimm">github</a>
+  <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script src="gh.js"></script>
 </body>

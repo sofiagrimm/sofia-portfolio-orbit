@@ -9,95 +9,108 @@
 <meta property="og:title" content="Research | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
 <meta property="og:url" content="https://www.sofiagrimm.com/research"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6eaee">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="site.css">
-<style>.aside{margin-top:56px;font-size:26px}.aside a{font-family:var(--hand)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gochi+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="desk.css">
+<style>
+
+.spread{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;background:#fdfcf7;
+  box-shadow:0 0 0 7px #1a1a1a,0 0 0 9px #2a2a2a,0 34px 50px -18px rgba(20,10,4,.7)}
+.pg{position:relative;padding:44px 40px 60px 70px;
+  background-image:linear-gradient(90deg,transparent 52px,#e7a0a8 52px 53.5px,transparent 53.5px),
+    repeating-linear-gradient(transparent 0 31px,#c4d6ee 31px 32px);background-position:0 0,0 14px}
+.pg.l{box-shadow:inset -26px 0 30px -24px rgba(0,0,0,.35)}
+.pg.r{box-shadow:inset 26px 0 30px -24px rgba(0,0,0,.35)}
+h1{font:400 58px/64px var(--hand2);color:var(--navy);transform:rotate(-1.5deg);transform-origin:left}
+.lede{font:400 30px/32px var(--hand);color:var(--pencil);margin:0 0 32px}
+h2{font:400 34px/64px var(--hand);color:#b23a48;margin-top:10px}
+h2 u{text-decoration-thickness:2px;text-underline-offset:6px}
+.entry{position:relative;margin-bottom:32px}
+.entry h3{font:400 26px/32px var(--hand2);color:var(--navy);padding-right:96px}
+.entry .meta{font:400 14px/32px var(--typed);color:var(--pencil);padding-right:96px}
+.entry p{font-size:16px;line-height:32px}
+.taped{position:absolute;right:-8px;top:-4px;width:78px;border-radius:5px;transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.taped::before{content:""}
+.on-wood.aside{margin-top:44px;transform:rotate(-1deg)}
+@media (max-width:900px){.spread{grid-template-columns:1fr}.pg.l,.pg.r{box-shadow:none}.pg{padding:36px 22px 48px 58px}.pg.l{border-bottom:2px dashed #d8d2c4}h1{font-size:46px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="site-head">
-  <a class="site-name" href="index.html">Sofia Grimm</a>
-  <nav class="site-nav" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html" aria-current="page">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+<header class="top">
+  <a class="dymo" href="index.html" aria-label="Sofia Grimm, back to the desk">SOFIA GRIMM</a>
+  <nav class="tapes" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html" aria-current="page">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
 </header>
 <main id="main">
-<h1 class="page-title">Where I've explored.</h1>
-<p class="lede">I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics.</p>
-
-<section aria-labelledby="r-now"><h2 id="r-now">Now, at Yale</h2><p class="section-note">New Haven</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/table/cKspade.webp" alt="King of spades from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">QP 360
-.G75</p>
+<div class="spread">
+  <div class="pg l">
+    <h1>Where I've explored.</h1>
+    <p class="lede">computational labs, wet labs, and one archive</p>
+    <h2><u>now, at Yale</u></h2>
+<article class="entry">
+  <img class="taped" src="img/table/cKspade.webp" alt="King of spades from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:5deg">
   <h3>Higley Lab, Locus Coeruleus</h3>
-  <p class="where">Neuroscience, Yale SOM. New Haven, CT.</p>
+  <p class="meta">Neuroscience, Yale SOM. New Haven, CT.</p>
   <p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/table/cJclub.webp" alt="Jack of clubs from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">R 489
-.C9 G75</p>
+<article class="entry">
+  <img class="taped" src="img/table/cJclub.webp" alt="Jack of clubs from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:-5deg">
   <h3>Harvey Cushing Brain Tumor Registry</h3>
-  <p class="where">History of Medicine, Yale. New Haven, CT.</p>
+  <p class="meta">History of Medicine, Yale. New Haven, CT.</p>
   <p>Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="148" height="208" loading="lazy">
-  <p class="callno">RS 199
-.G75</p>
+<article class="entry">
+  <img class="taped" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="370" height="520" loading="lazy" style="--r:5deg">
   <h3>PCDD, Activated-Carbon Screening</h3>
-  <p class="where">Biomedical Engineering, Yale SEAS. New Haven, CT.</p>
+  <p class="meta">Biomedical Engineering, Yale SEAS. New Haven, CT.</p>
   <p>Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p>
 </article>
-</div></section>
-
-<section aria-labelledby="r-before"><h2 id="r-before">Earlier</h2><p class="section-note">Batavia, East Lansing, Palo Alto, Cambridge</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="148" height="208" loading="lazy">
-  <p class="callno">QB 857
-.G75 2023</p>
+  </div>
+  <div class="pg r">
+    <h2><u>earlier</u></h2>
+<article class="entry">
+  <img class="taped" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="370" height="520" loading="lazy" style="--r:-5deg">
   <h3>Gravitational Lens CNN</h3>
-  <p class="where">Astrophysics, Fermilab. Batavia, IL.</p>
+  <p class="meta">Astrophysics, Fermilab. Batavia, IL.</p>
   <p>Generated 40,000-image benchmark datasets of double-source plane gravitational lenses &amp; Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/table/cTdiamond.webp" alt="Ten of diamonds from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">QD 79
-.G75</p>
+<article class="entry">
+  <img class="taped" src="img/table/cTdiamond.webp" alt="Ten of diamonds from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:5deg">
   <h3>Sun Lab, Top-Down Proteomics</h3>
-  <p class="where">Proteomics, Michigan State. East Lansing, MI.</p>
+  <p class="meta">Proteomics, Michigan State. East Lansing, MI.</p>
   <p>Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/table/c2club.webp" alt="Two of clubs from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">QH 470
-.G75</p>
+<article class="entry">
+  <img class="taped" src="img/table/c2club.webp" alt="Two of clubs from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:-5deg">
   <h3>Stan-X, Enhancer Trap Line</h3>
-  <p class="where">Genetics, Stanford. Palo Alto, CA.</p>
+  <p class="meta">Genetics, Stanford. Palo Alto, CA.</p>
   <p>Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.</p>
 </article>
-<article class="card has-art"><img class="art" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="148" height="208" loading="lazy">
-  <p class="callno">TA 1001
-.G75 2023</p>
+<article class="entry">
+  <img class="taped" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="370" height="520" loading="lazy" style="--r:5deg">
   <h3>Cambridge Centre for International Research</h3>
-  <p class="where">STEM Research, CCIR. Cambridge, UK.</p>
+  <p class="meta">STEM Research, CCIR. Cambridge, UK.</p>
   <p>Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.</p>
 </article>
-</div></section>
-
-<section aria-labelledby="r-clin"><h2 id="r-clin">Clinical</h2><p class="section-note">all in Spanish</p><div class="drawer">
-<article class="card has-art"><img class="art" src="img/cards/card-6-clubs-alt.webp" alt="A cat in a hat with a suitcase and a plane" width="148" height="208" loading="lazy">
-  <p class="callno">R 690
-.G75</p>
+    <h2><u>clinical</u></h2>
+<article class="entry">
+  <img class="taped" src="img/cards/card-6-clubs-alt.webp" alt="A cat in a hat with a suitcase" width="370" height="520" loading="lazy" style="--r:-5deg">
   <h3>Clínica Santa Isabel, Medical Shadowing</h3>
-  <p class="where">Medical Shadowing, Clínica Santa Isabel. Sevilla, Spain.</p>
+  <p class="meta">Medical Shadowing, Clínica Santa Isabel. Sevilla, Spain.</p>
   <p>Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.</p>
 </article>
-</div></section>
-
-<p class="pencil aside">want the spinning globe version? it lives in <a href="research-globe.html">the lab</a>.</p>
+  </div>
+</div>
+<p class="on-wood aside">the spinning globe version is in <a href="research-globe.html">the lab</a>.</p>
 </main>
-<footer class="site-foot">
+<footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
-  <a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>
-  <a href="https://github.com/sofiagrimm">GitHub</a>
-  <span class="coords">41.3083° N, 72.9279° W</span>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>
+  <a href="https://github.com/sofiagrimm">github</a>
+  <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script src="gh.js"></script>
 </body>

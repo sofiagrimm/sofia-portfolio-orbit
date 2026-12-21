@@ -1,0 +1,62 @@
+/* desk.css: the inner pages sit on the same desk as the home page.
+   Wood under a lamp, paper on top, her handwriting on masking tape. See DESIGN.md. */
+:root{
+  --wood:#6e4a31; --ink:#2a2420; --pencil:#4f4a44; --navy:#24306b; --pink:#f3b6c8; --tape:rgba(240,228,196,.95);
+  --hand:'Reenie Beanie','Bradley Hand',cursive; --hand2:'Gochi Hand','Reenie Beanie',cursive;
+  --serif:'Libre Caslon Text',Georgia,serif; --display:'Libre Caslon Display',Georgia,serif; --typed:'Courier Prime','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;color:var(--ink);font:17px/1.6 var(--serif);background-color:var(--wood);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 30% 0%,rgba(255,214,150,.28),rgba(255,214,150,0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.20 0 0 0 0 0.11 0 0 0 0 0.05 0 0 0 0.9 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-attachment:fixed,scroll}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid #fff3a8;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;padding:8px 12px;z-index:50}.skip:focus{top:12px}
+
+/* header: her name on label-maker tape, the drawers as masking-tape labels */
+.top{max-width:1200px;margin:0 auto;padding:30px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap}
+.dymo{display:inline-block;background:#141414;color:#f4f4f0;font:700 26px/1 var(--typed);letter-spacing:.14em;padding:10px 18px 8px;border-radius:3px;
+  text-decoration:none;transform:rotate(-2deg);text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.8);box-shadow:0 5px 9px rgba(20,10,4,.45);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
+.tapes ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 12px}
+.tapes a{display:inline-block;font:400 27px/1 var(--hand);color:var(--ink);text-decoration:none;background:var(--tape);padding:7px 14px 4px;
+  clip-path:polygon(2% 8%,12% 0,28% 6%,46% 1%,62% 7%,80% 0,92% 6%,100% 9%,98% 92%,86% 100%,70% 94%,52% 100%,34% 93%,18% 100%,3% 100%,0 90%);
+  transform:rotate(var(--r,-1.5deg));transition:transform .2s}
+.tapes li:nth-child(2n) a{--r:1.5deg}.tapes li:nth-child(3n) a{--r:-.5deg}
+.tapes a:hover{transform:rotate(0deg) translateY(-2px)}
+.tapes a[aria-current="page"]{background:var(--pink)}
+
+main{max-width:1200px;margin:0 auto;padding:34px 28px 0}
+
+/* a sheet of paper on the desk */
+.paper{position:relative;background:#fbfaf5;box-shadow:0 2px 3px rgba(20,10,4,.25),0 24px 40px -18px rgba(20,10,4,.6)}
+.tape-strip{position:absolute;width:100px;height:26px;background:rgba(240,228,196,.82);transform:rotate(var(--r,-4deg))}
+
+/* a pencil note written straight on the wood */
+.on-wood{font:400 30px/1.1 var(--hand);color:rgba(255,236,200,.92)}
+.on-wood a{color:#fff3a8}
+
+/* a polaroid */
+.polaroid{background:#fbfbf8;padding:12px 12px 44px;position:relative;transform:rotate(var(--r,3deg));box-shadow:0 2px 3px rgba(20,10,4,.25),0 20px 30px -14px rgba(20,10,4,.6)}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:400 26px/1 var(--hand);color:var(--pencil)}
+
+/* a paperclip, drawn */
+.clip{position:absolute;width:26px;height:74px;border:3px solid #9aa0a8;border-radius:13px;z-index:3}
+.clip::after{content:"";position:absolute;left:4px;top:10px;width:12px;height:50px;border:3px solid #9aa0a8;border-radius:8px;border-top:0}
+
+.foot{max-width:1200px;margin:80px auto 0;padding:24px 28px 46px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+.foot a{font:400 26px/1 var(--hand);color:rgba(255,236,200,.92)}
+.foot span{margin-left:auto;font:400 14px var(--typed);color:rgba(255,236,200,.65)}
+
+@media (max-width:720px){
+  .top{padding:20px 16px 0}.dymo{font-size:21px}
+  .tapes a{font-size:24px}
+  main{padding:26px 16px 0}
+  .foot{padding:20px 16px 40px}.foot span{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}

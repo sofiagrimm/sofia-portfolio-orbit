@@ -9,40 +9,55 @@
 <meta property="og:title" content="Contact | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
 <meta property="og:url" content="https://www.sofiagrimm.com/contact"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6eaee">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gochi+Hand&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="desk.css">
 <style>
-  .reply{max-width:640px;margin-top:48px;transform:rotate(-.8deg)}
-  .reply h2{font:400 clamp(26px,4vw,38px)/1.25 var(--display);margin:24px 0 2px;overflow-wrap:anywhere}
-  .reply h2 a{color:var(--ink);text-decoration-color:var(--stamp)}
-  .aside{margin-top:44px;font-size:26px}.aside a{font-family:var(--hand)}
+
+.mail{position:relative;max-width:720px;margin:40px auto 0;padding-top:20px}
+.note{position:relative;z-index:1;width:88%;margin:0 auto;padding:48px 52px 150px;transform:rotate(-1.5deg)}
+.note h1{font:400 60px/1 var(--hand2);color:var(--navy);margin-bottom:18px}
+.note p{font-size:18px;line-height:1.7}
+.note .addr{font:400 clamp(30px,5vw,46px)/1.1 var(--hand);margin-top:24px;overflow-wrap:anywhere}
+.note .addr a{color:var(--navy);text-decoration-thickness:2px;text-underline-offset:6px}
+.note .also{margin-top:14px;font:400 28px/1.2 var(--hand);color:var(--pencil)}
+.pocket{position:relative;z-index:2;margin-top:-140px;height:230px;background:#d8b98a;border-radius:0 0 6px 6px;
+  clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);box-shadow:0 30px 40px -20px rgba(20,10,4,.7);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.08))}
+.seal{position:absolute;z-index:3;left:50%;bottom:120px;width:70px;height:70px;margin-left:-35px;border-radius:47% 53% 50% 50%;
+  background:radial-gradient(circle at 38% 34%,#d2565c,#9e2330 62%,#7d1824);display:grid;place-items:center;
+  font:400 26px/1 var(--display);color:#6e121c;box-shadow:0 3px 5px rgba(60,10,10,.45)}
+.on-wood.aside{text-align:center;margin-top:46px}
+@media (max-width:560px){.note{width:94%;padding:34px 24px 140px}.note h1{font-size:46px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="site-head">
-  <a class="site-name" href="index.html">Sofia Grimm</a>
-  <nav class="site-nav" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html" aria-current="page">contact</a></li></ul></nav>
+<header class="top">
+  <a class="dymo" href="index.html" aria-label="Sofia Grimm, back to the desk">SOFIA GRIMM</a>
+  <nav class="tapes" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html" aria-current="page">contact</a></li></ul></nav>
 </header>
 <main id="main">
-<h1 class="page-title">Write to me.</h1>
-<p class="lede">A question about my research, something you're building, a book I should read, or just hello. I read everything.</p>
-<div class="card reply">
-  <p class="callno">Reply to</p>
-  <h2><a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a></h2>
-  <p class="where">Sofia Grimm. New Haven, Connecticut.</p>
-  <p><a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>, if you'd rather. My code is on <a href="https://github.com/sofiagrimm">GitHub</a>.</p>
+<div class="mail">
+  <article class="note paper">
+    <h1>Write to me.</h1>
+    <p>A question about my research, something you're building, a book I should read, or just hello. I read everything.</p>
+    <p class="addr"><a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a></p>
+    <p class="also"><a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>, if you'd rather. my code is on <a href="https://github.com/sofiagrimm">github</a>.</p>
+  </article>
+  <div class="pocket" aria-hidden="true"></div>
+  <span class="seal" aria-hidden="true">SG</span>
 </div>
-<p class="pencil aside">or open <a href="letter.html">the letter I left for you</a>, it has a wax seal.</p>
+<p class="on-wood aside">there's another letter waiting in <a href="letter.html">the garden</a>. break the seal.</p>
 </main>
-<footer class="site-foot">
+<footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
-  <a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>
-  <a href="https://github.com/sofiagrimm">GitHub</a>
-  <span class="coords">41.3083° N, 72.9279° W</span>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>
+  <a href="https://github.com/sofiagrimm">github</a>
+  <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script src="gh.js"></script>
 </body>
