@@ -34,7 +34,8 @@
   }
   header{max-width:1100px;margin:0 auto;padding:36px 28px 0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
   nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-  nav a{font-family:'Reenie Beanie',cursive;font-size:26px;color:#c9d6ff;text-decoration:none}
+  nav a{font-family:'Reenie Beanie',cursive;font-size:28px;color:#c9d6ff;text-decoration:none;transition:color .2s}
+  .brand{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:300;font-size:28px;letter-spacing:.06em;color:#f1ecdc;text-decoration:none;white-space:nowrap}
   nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:4px}
   nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px}
   .coords{font-size:12px;color:#7f8fb8}
@@ -197,6 +198,7 @@
 </head>
 <body data-sky-clear=".4,560" data-sky="day">
 <header>
+  <a class="brand" href="../index.html">Sofia Grimm</a>
   <nav aria-label="Site">
     <a href="../index.html">./home</a><a href="../about.html">./about</a><a href="../research.html">./research</a><a href="../projects.html">./projects</a><a href="index.html" aria-current="page">./lab</a><a href="../contact.html">./contact</a>
   </nav>

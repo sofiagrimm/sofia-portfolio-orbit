@@ -65,7 +65,7 @@
     }
     .card-eyebrow{
       font-size:13px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
-      color:rgba(160,185,255,0.55);margin-bottom:18px;
+      color:rgba(176,198,255,0.78);margin-bottom:18px;
     }
     .card-title{
       font-family:'Bodoni Moda',Georgia,serif;font-style:italic;
@@ -78,9 +78,11 @@
       margin:22px auto;
     }
     .card-sub{
-      font-size:12px;font-weight:300;letter-spacing:0.18em;text-transform:none;
-      color:rgba(150,170,220,0.40);
+      font-size:15px;font-weight:400;line-height:1.6;letter-spacing:0;text-transform:none;
+      color:rgba(214,224,255,0.86);max-width:27em;margin:0 0 6px;
     }
+    .card-sub a{color:#f3b6c8;text-underline-offset:3px;white-space:nowrap;transition:color .2s}
+    .card-sub a:hover,.card-sub a:focus-visible{color:#fff}
     .card-ring{
       position:fixed;left:50%;top:50%;
       transform:translate(-50%,-50%);
@@ -113,7 +115,7 @@
       pointer-events:auto;
     }
     .contact-bar a{
-      font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+      font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
       color:rgba(140,165,255,0.38);text-decoration:none;
       transition:color .22s;
       display:flex;align-items:center;gap:6px;
@@ -202,7 +204,7 @@
       .card-eyebrow { font-size: 11px; margin-bottom: 14px; }
       .card-title { font-size: 36px; }
       .card-rule { margin: 16px auto; }
-      .card-sub { font-size: 11px; }
+      .card-sub { font-size: 14px; }
       .coords { left: 20px; bottom: 20px; }
       .tagline { display: none; }
       .contact-bar { display: none; }
@@ -253,10 +255,10 @@
   <div class="card-ring"></div>
   <div class="ui">
     <div class="center-card">
-      <div class="card-eyebrow">Yale &nbsp;&middot;&nbsp; MB&amp;B &nbsp;&middot;&nbsp; 2029</div>
+      <div class="card-eyebrow">Yale &nbsp;&middot;&nbsp; MB&amp;B + EP&amp;E &nbsp;&middot;&nbsp; 2029</div>
       <h1 class="card-title">welcome to<br><em>sofia's world!</em></h1>
       <div class="card-rule"></div>
-      <div class="card-sub">universe of things i care about</div>
+      <p class="card-sub">I'm Sofia Grimm. I study Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale, and I like problems that are half science and half policy. <a href="about.html">More about me</a></p>
       <!-- the planets are only clickable in the 3D scene; this row says so, and is the way in for keyboards and screen readers -->
       <div class="planet-keys" aria-label="Open a project">
         <span>tap a planet, or</span>

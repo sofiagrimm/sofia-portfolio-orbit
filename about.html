@@ -255,6 +255,18 @@
       white-space:nowrap;margin-left:14px;
     }
 
+    .awards-sub{font-family:'Reenie Beanie',cursive;font-size:26px;color:#f3b6c8;margin:2px 0 8px}
+    .earlier{margin-top:18px}
+    .earlier summary{cursor:pointer;list-style:none;font-family:'Reenie Beanie',cursive;font-size:26px;color:#f3b6c8;display:inline-flex;align-items:center;gap:8px;border-radius:6px}
+    .earlier summary::-webkit-details-marker{display:none}
+    .earlier summary::before{content:"+";font-family:Inter,sans-serif;font-size:16px;width:22px;height:22px;display:inline-grid;place-items:center;border:1px solid rgba(243,182,200,.5);border-radius:50%}
+    .earlier[open] summary::before{content:"\2212"}
+    .earlier summary span{font-family:Inter,sans-serif;font-size:13px;color:#a9b8e0}
+    .earlier summary:focus-visible{outline:2px solid #9cc0ff;outline-offset:4px}
+    .earlier .awards{margin-top:12px}
+    .award-org{font-size:11px !important}
+    .award-name{font-size:14.5px}
+
     /* Skills tags */
     .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:44px;margin-bottom:60px;}
     .tag{
@@ -525,6 +537,7 @@
 
     <!-- HONORS & AWARDS -->
     <div class="section-label">Honors &amp; Awards</div>
+    <div class="awards-sub">At Yale</div>
     <div class="awards">
 
       <div class="award">
@@ -559,71 +572,77 @@
         <div class="award-year">2026</div>
       </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">Gold, Hispanic Heritage Youth Award</div>
-          <div class="award-org">National recognition</div>
-        </div>
-        <div class="award-year">2025</div>
-      </div>
+    </div>
+    <details class="earlier">
+      <summary>Before Yale <span>(8)</span></summary>
+      <div class="awards">
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">Illinois State Scholar</div>
-          <div class="award-org">Illinois Student Assistance Commission</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">Gold, Hispanic Heritage Youth Award</div>
+            <div class="award-org">National recognition</div>
+          </div>
+          <div class="award-year">2025</div>
         </div>
-        <div class="award-year">2025</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">National Merit Finalist</div>
-          <div class="award-org">National Merit Scholarship Corporation</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">Illinois State Scholar</div>
+            <div class="award-org">Illinois Student Assistance Commission</div>
+          </div>
+          <div class="award-year">2025</div>
         </div>
-        <div class="award-year">2025</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">National Honorable Mention, NCWIT Aspirations in Computing</div>
-          <div class="award-org">National Center for Women &amp; IT</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">National Merit Finalist</div>
+            <div class="award-org">National Merit Scholarship Corporation</div>
+          </div>
+          <div class="award-year">2025</div>
         </div>
-        <div class="award-year">2024 &amp; 2025</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">Gold, Presidential Service Award</div>
-          <div class="award-org">The White House</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">National Honorable Mention, NCWIT Aspirations in Computing</div>
+            <div class="award-org">National Center for Women &amp; IT</div>
+          </div>
+          <div class="award-year">2024 &amp; 2025</div>
         </div>
-        <div class="award-year">2024</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">RISE Global Finalist</div>
-          <div class="award-org">Schmidt Futures &amp; Rhodes Trust</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">Gold, Presidential Service Award</div>
+            <div class="award-org">The White House</div>
+          </div>
+          <div class="award-year">2024</div>
         </div>
-        <div class="award-year">2023</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">Fan Favorite, Chicago Cubs STEAM Fair</div>
-          <div class="award-org">Wrigley Field, Chicago</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">RISE Global Finalist</div>
+            <div class="award-org">Schmidt Futures &amp; Rhodes Trust</div>
+          </div>
+          <div class="award-year">2023</div>
         </div>
-        <div class="award-year">2023</div>
-      </div>
 
-      <div class="award">
-        <div class="award-content">
-          <div class="award-name">CCIR STEM Scholarship &amp; Spotlight Scholar</div>
-          <div class="award-org">Cambridge Centre for International Research</div>
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">Fan Favorite, Chicago Cubs STEAM Fair</div>
+            <div class="award-org">Wrigley Field, Chicago</div>
+          </div>
+          <div class="award-year">2023</div>
         </div>
-        <div class="award-year">2023</div>
-      </div>
 
-    </div><!-- /awards -->
+        <div class="award">
+          <div class="award-content">
+            <div class="award-name">CCIR STEM Scholarship &amp; Spotlight Scholar</div>
+            <div class="award-org">Cambridge Centre for International Research</div>
+          </div>
+          <div class="award-year">2023</div>
+        </div>
+
+      </div>
+    </details><!-- /awards -->
 
     <div class="section-label">Skills</div>
     <div class="tags">

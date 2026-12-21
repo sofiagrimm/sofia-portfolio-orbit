@@ -3,8 +3,8 @@
 body.night{--ink-light:#f1ecdc;--sticker:#f3b6c8;--sticker-ink:#16101f;--sky-ink:#c9d6ff}
 body.night:not([data-own-sky]){background:#0b1633 !important;color:var(--ink-light)}
 /* the menu, written in pen */
-body.night nav[aria-label="Site"] a,body.night .nav-links a{font-family:'Reenie Beanie',cursive !important;font-size:24px !important;letter-spacing:0 !important;text-transform:none !important;
-  color:var(--sky-ink) !important;background:none !important;padding:0 7px !important;font-weight:400 !important;opacity:.9}
+body.night nav[aria-label="Site"] a,body.night .nav-links a{font-family:'Reenie Beanie',cursive !important;font-size:28px !important;letter-spacing:0 !important;text-transform:none !important;
+  color:var(--sky-ink) !important;background:none !important;padding:0 9px !important;font-weight:400 !important;opacity:.95;transition:color .2s,opacity .2s}
 body.night nav[aria-label="Site"] a[aria-current],body.night .nav-links a.active,body.night .nav-links a[aria-current]{color:#fff !important;text-decoration:underline;text-underline-offset:4px;opacity:1}
 body.night nav[aria-label="Site"] a:hover,body.night .nav-links a:hover{color:#fff !important;opacity:1}
 body.night .nav-links .divider,body.night nav .divider{display:none !important}
