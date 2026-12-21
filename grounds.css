@@ -32,3 +32,10 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
    through, ink lines stay solid. Taken from the crayon-phone and riso pins; flat vector fills were the giveaway. */
 .cover .la,.cab,.riso,#globe,.tel,.bench svg:not([width="0"]),.rz svg,.stk-slot img{filter:url(#sgGrain)}
 @media print{.cover .la,.cab,.riso,#globe,.tel,.bench svg{filter:none}}
+
+/* phones: room under the content so the cat and the mat never sit on the last lines; nothing bleeds past the side padding */
+@media (max-width:640px){
+  html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) main{padding-bottom:84px}
+  html[data-page] main{overflow-x:clip}
+  .anno.t1{display:none}
+}

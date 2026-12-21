@@ -164,7 +164,8 @@
   }
 
   // ---------- scribble under the script subtitle ----------
-  document.querySelectorAll('.ttl > i').forEach(function (i) {
+  // off (Dec 21): the same pink swash under every subtitle read as a template; kept for reference
+  [].forEach.call([], function (i) {
     if (i.querySelector('.sg-scrib')) return;
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'sg-scrib'); svg.setAttribute('viewBox', '0 0 200 20'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
