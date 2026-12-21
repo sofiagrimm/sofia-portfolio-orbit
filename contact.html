@@ -83,8 +83,24 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 .tel.up .bubble{opacity:1;transform:none}
 .slip{position:absolute;font:400 clamp(16px,1.7vw,22px)/1 var(--hand);letter-spacing:-.02em;background:#fbfaf3;padding:.25em .55em .35em;transform:rotate(var(--r));white-space:nowrap;border:2px solid #1d1b1a;box-shadow:3px 3px 0 var(--pop)}
 @media (prefers-reduced-motion:reduce){#handset,.bubble{transition:none}.tel.ring #handset{animation:none}}
+/* the old pink phone-message pad, so the details live in the scene instead of floating on the wall */
+.slip{position:relative;margin-top:28px;max-width:400px;background:#fff6f8;border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 #c23a35;padding:18px 24px 20px;transform:rotate(-2deg);
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(194,58,53,.18) 33px 34px)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-2px;height:10px;background:radial-gradient(circle at 8px 0,transparent 5px,#fff6f8 5.5px) 0 0/16px 10px repeat-x}
+.slip .wywo{font:italic 600 clamp(24px,2.2vw,30px)/1 var(--serif);color:#c23a35;margin:4px 0 12px}
+.slip .row{display:flex;gap:12px;align-items:baseline;margin:0 0 6px;font:500 12px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;color:#8a5a5a}
+.slip .row span{width:44px}
+.slip .row b{flex:1;font:400 24px/1 var(--hand);letter-spacing:-.02em;text-transform:none;color:#1d1b1a;border-bottom:1.5px solid rgba(194,58,53,.5);padding-bottom:2px}
+.slip .boxes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.slip .boxes a{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;text-decoration:none;color:#1d1b1a;font:500 13px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.slip .boxes i{flex:none;width:18px;height:18px;border:2px solid #1d1b1a;position:relative;top:3px;background:#fff}
+.slip .boxes a:hover i::after,.slip .boxes a:focus-visible i::after{content:"";position:absolute;left:3px;top:-6px;width:8px;height:16px;border:solid #c23a35;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.slip .boxes li:first-child i::after{content:"";position:absolute;left:3px;top:-6px;width:8px;height:16px;border:solid #c23a35;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.slip .boxes em{flex-basis:100%;margin-left:28px;font:400 clamp(20px,1.8vw,26px)/1.1 var(--hand);letter-spacing:-.02em;text-transform:none;font-style:normal;color:#c23a35;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.slip .msg{position:absolute;right:18px;bottom:14px;margin:0;font:400 26px/1 var(--hand);color:#c23a35;transform:rotate(-6deg)}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -105,8 +121,17 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 <div class="call">
   <section class="say" aria-labelledby="t">
     <h1 class="ttl" id="t">CONTACT<i>ready to pick up?</i></h1>
-    <a class="mail" href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
-    <p class="alt"><a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>, if you'd rather. my code is on <a href="https://github.com/sofiagrimm">github</a>.</p>
+    <div class="slip" role="group" aria-label="A while-you-were-out message slip">
+      <p class="wywo">While You Were Out</p>
+      <p class="row"><span>for</span><b>you</b></p>
+      <p class="row"><span>from</span><b>Sofia</b></p>
+      <ul class="boxes">
+        <li><a href="mailto:sofia.grimm@yale.edu"><i aria-hidden="true"></i>will email back<em>sofia.grimm@yale.edu</em></a></li>
+        <li><a href="https://www.linkedin.com/in/sofia-grimm/"><i aria-hidden="true"></i>left a card<em>linkedin</em></a></li>
+        <li><a href="https://github.com/sofiagrimm"><i aria-hidden="true"></i>left some code<em>github</em></a></li>
+      </ul>
+      <p class="msg">call anytime!</p>
+    </div>
   </section>
 
   <div class="phone"><svg class="tel" viewBox="0 0 600 560" role="group" aria-label="A cherry red rotary phone. Lift the handset, or dial 1 for email, 2 for LinkedIn, 3 for GitHub.">
@@ -243,5 +268,6 @@ a.hole:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 })();
 </script>
 <script src="/sfx.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>
