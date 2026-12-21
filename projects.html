@@ -161,7 +161,7 @@
   #table{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none;overflow:hidden}
   #cardframe{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:hidden}
   #cardframe .fc{position:absolute}
-  #cardframe .rast,#table .pc .rast,.poster-base .rast{border-radius:6.4%/4.6%;box-shadow:4px 5px 0 rgba(29,27,26,.16)}
+  #cardframe .rast,#table .pc .rast,.poster-base .rast{border-radius:6.4%/4.6%;box-shadow:5px 7px 0 rgba(40,8,6,.38)}
   #cardframe .fc svg{display:block;width:100%;height:auto}
   #table .pc{position:absolute;opacity:1}
   #table .pc svg{display:block;width:100%;height:auto}
@@ -171,15 +171,15 @@
     body{background:transparent !important}
     html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:#fdf6ee linear-gradient(rgba(224,122,162,.16) 1px,transparent 1px) 0 0/30px 30px}
     html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(224,122,162,.16) 1px,transparent 1px) 0 0/30px 30px}
-    .page-eyebrow{color:#5d5852}
-    .page-title{color:#1d1b1a}.page-title em{color:#4a1631}
-    .page-subtitle{color:#5d5852}
-    .rule{background:linear-gradient(90deg,#1d1b1a,transparent)}
-    .nav-links a{color:#5d5852}
-    .nav-links a:hover,.nav-links a.active{color:#1d1b1a;background:rgba(244,179,201,.5)}
-    .nav-links .divider{color:rgba(29,27,26,.3)}
-    .nav-name{color:#1d1b1a}
-    .coords{color:#5d5852}
+    .page-eyebrow{color:rgba(246,234,210,.7)}
+    .page-title{color:#f6ead2}.page-title em{color:#f3c969}
+    .page-subtitle{color:rgba(246,234,210,.75)}
+    .rule{background:linear-gradient(90deg,#f3c969,transparent)}
+    .nav-links a{color:rgba(246,234,210,.78)}
+    .nav-links a:hover,.nav-links a.active{color:#f6ead2;background:rgba(243,201,105,.22)}
+    .nav-links .divider{color:rgba(246,234,210,.3)}
+    .nav-name{color:#f6ead2}
+    .coords{color:rgba(246,234,210,.7)}
 
     /* keep cards solid: only one face is ever painted, so nothing shows through */
     .card-face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -244,14 +244,14 @@
     .deck-wrap,.feltprint{user-select:none;-webkit-user-select:none}
     #cardframe .fc.movable,#table .pc.movable{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
     #cardframe .fc.held,#table .pc.held{cursor:grabbing;z-index:5}
-    .movable.held .rast{box-shadow:9px 11px 0 rgba(29,27,26,.16);scale:1.05;transition:scale .15s,box-shadow .15s}
+    .movable.held .rast{box-shadow:12px 15px 0 rgba(40,8,6,.34);scale:1.05;transition:scale .15s,box-shadow .15s}
     .movable .rast{transition:scale .2s,box-shadow .2s}
     @media (max-width:760px){#cardframe .fc.movable{touch-action:auto}}
     #spot i,#spot b{position:absolute;pointer-events:none}
     /* the dark of the room: everything away from the lamp dims, smoothly */
     #spot .shade{z-index:8;background:radial-gradient(var(--rw) var(--rh) at var(--cx) var(--cy),transparent 0%,transparent 50%,rgba(14,2,3,.3) 78%,rgba(10,1,2,.58) 125%,rgba(8,0,1,.7) 200%)}
     /* light falling on the cloth: lifts and warms what's under it */
-    #spot .pool{z-index:9;border-radius:50%;mix-blend-mode:soft-light;background:radial-gradient(closest-side,rgba(255,232,190,.95),rgba(255,214,160,.65) 45%,rgba(255,200,140,.22) 75%,rgba(255,190,130,0) 100%)}
+    #spot .pool{z-index:9;border-radius:50%;mix-blend-mode:soft-light;background:radial-gradient(closest-side,rgba(255,226,200,.55),rgba(255,214,180,.3) 45%,rgba(255,200,170,.1) 75%,rgba(255,190,160,0) 100%)}
     #spot .hot{z-index:9;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,205,.10),rgba(255,236,205,0));filter:blur(8px)}
     /* the cone of light in the air: very faint, soft-edged, brightest near the lamp */
     #spot .cone{z-index:9;clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);opacity:.55;
@@ -340,43 +340,70 @@
 nav .nav-name i{font:400 30px/1 'Pinyon Script',cursive;letter-spacing:0;margin-left:.12em}
 .sgm-btn{font:400 20px/1 'Sofia Hand','EB Garamond',serif!important;letter-spacing:-.02em!important;padding:7px 14px 9px!important}
 /* list view: the same crumpled paper as the other pages, each project an index card */
-html.js.list-mode .plist{background-color:#fdf6ee;background-image:linear-gradient(rgba(224,122,162,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(224,122,162,.13) 1px,transparent 1px);background-size:30px 30px}
-.plist-head h2{font:400 clamp(54px,7vw,96px)/.9 'EB Garamond',Georgia,serif!important;font-style:normal!important;letter-spacing:.02em;text-transform:uppercase;color:#1d1b1a!important}
-.plist-head p{font:400 clamp(28px,3.4vw,44px)/1 'Pinyon Script',cursive!important;color:#1d1b1a!important;margin:4px 0 0 1.4em}
-.pl-card{border-radius:0!important;background:#fffdf8!important;transform:rotate(-.6deg);border:2.5px solid #1d1b1a;box-shadow:6px 7px 0 #f6c3d6!important}
+html.js.list-mode .plist{background:transparent}
+.plist-head h2{font:400 clamp(54px,7vw,96px)/.9 'EB Garamond',Georgia,serif!important;font-style:normal!important;letter-spacing:.02em;text-transform:uppercase;color:#f6ead2!important}
+.plist-head p{font:400 clamp(28px,3.4vw,44px)/1 'Pinyon Script',cursive!important;color:#f3c969!important;margin:4px 0 0 1.4em}
+.pl-card{border-radius:0!important;background:#fffdf8!important;transform:rotate(-.6deg);border:2.5px solid #1d1b1a;box-shadow:6px 8px 0 rgba(40,8,6,.45)!important}
 .plist-items li:nth-child(2n) .pl-card{transform:rotate(.7deg)}
 .pl-card h3{font-style:normal!important;color:#1d1b1a!important;font-weight:500!important}
 .pl-meta{font:400 21px/1.2 'Sofia Hand','EB Garamond',serif!important;letter-spacing:-.02em;color:#4a1631!important}
 .pl-meta .pl-date{color:#5d5852!important}
 .pl-foot{font:400 19px/1.3 'Sofia Hand','EB Garamond',serif!important;letter-spacing:-.02em}
 .pl-foot a{color:#1d1b1a!important}
-html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d1b1a!important}
+html.list-mode body > nav .nav-name{color:#f6ead2!important}html.list-mode body > nav .sgm-btn{color:#1d1b1a!important}
 .pv-toggle button{white-space:nowrap}
 @media (max-width:760px){nav .nav-name{font-size:26px}nav .nav-name i{font-size:23px}}
 
 
 /* shadows: flat and light like every other sticker on the site (the cards themselves are untouched) */
-.card-back{box-shadow:6px 7px 0 rgba(29,27,26,.16)!important}
-.card-scene:not(.flipped):hover .card-back,.card-scene.revealed:hover .card-back{box-shadow:10px 12px 0 rgba(239,127,180,.45)!important}
-.card-scene.drawn .card-back{box-shadow:0 0 0 3px #f3b6c8,10px 12px 0 rgba(29,27,26,.16)!important}
-#cornerSpill{filter:drop-shadow(-6px 7px 0 rgba(29,27,26,.14))!important}
-.deck .b5{box-shadow:4px 5px 0 rgba(29,27,26,.16)!important}
+.card-back{box-shadow:6px 8px 0 rgba(40,8,6,.4)!important}
+.card-scene:not(.flipped):hover .card-back,.card-scene.revealed:hover .card-back{box-shadow:10px 13px 0 rgba(243,201,105,.55)!important}
+.card-scene.drawn .card-back{box-shadow:0 0 0 3px #f3c969,10px 12px 0 rgba(40,8,6,.4)!important}
+#cornerSpill{filter:drop-shadow(-6px 8px 0 rgba(40,8,6,.4))!important}
+.deck .b5{box-shadow:5px 7px 0 rgba(40,8,6,.38)!important}
 /* the card close-up sits on a pale wash of the page instead of a dark navy blur */
 #cardPopupOverlay.visible{background:rgba(253,246,238,.82)!important;backdrop-filter:blur(3px)}
 #cardPopupClose{background:#fffdf8!important;border:2px solid #1d1b1a!important;color:#1d1b1a!important;box-shadow:2px 2px 0 #1d1b1a}
 #cardPopupInner .card-back,#cardPopupInner .card-front{box-shadow:10px 12px 0 #f6c3d6!important}
+/* no lamp glow, cone or dust: the light comes from the cloth itself */
+#spot{display:none!important}
+/* drinks and a matchbook on the felt (top-down, like the painted card-table pins) */
+#feltProps{position:absolute;left:0;top:0;width:100%;height:0;z-index:6}
+.felt-prop{position:absolute;pointer-events:auto;cursor:pointer;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.felt-prop svg{display:block;width:100%;height:auto;overflow:visible;filter:url(#propWob)}
+.felt-prop:hover{transform:rotate(calc(var(--r) - 4deg)) scale(1.04)}
+.felt-prop .ripple{transform-origin:68px 72px}
+.felt-prop.martini:hover .ripple{animation:ripple 1.4s ease-out infinite}
+@keyframes ripple{0%{r:6;opacity:.9}100%{r:29;opacity:0}}
+.felt-prop.martini.go .pick{animation:pick .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pick{to{transform:rotate(360deg)}}
+.felt-prop.whisky .cube{animation:bob 4s ease-in-out infinite}.felt-prop.whisky .cube.b{animation-duration:5.2s;animation-direction:reverse}
+@keyframes bob{50%{transform:rotate(12deg) translate(1px,-1px)}}
+.felt-prop.whisky.go .cube{animation:clink .5s ease-in-out 2}
+@keyframes clink{50%{transform:rotate(-20deg) translate(-2px,2px)}}
+.felt-prop.matches .cover{transition:transform .45s cubic-bezier(.6,0,.3,1)}
+.felt-prop.matches.open .cover{transform:scaleY(-.18) translateY(-12px)}
+.felt-prop.matches .flame{opacity:0}
+.felt-prop.matches.open .flame{opacity:1;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.felt-prop .cube,.felt-prop .ripple,.felt-prop .flame{animation:none!important}}
+/* the toggle: a cream sticker with a gold pick, like a marker button on the felt */
+.pv-toggle button[aria-pressed="true"]{background:#f3c969!important}
+.sgm-btn{box-shadow:3px 3px 0 #2d241d!important}
+.music-credit,.sound-credit,.snd-credit{color:rgba(246,234,210,.75)!important}
 /* the toggle and menu, inked like the rest of the site */
 .pv-toggle{background:#fffdf8!important;border:2px solid #1d1b1a!important;box-shadow:3px 4px 0 #1d1b1a!important}
 .pv-toggle button{font-family:'Sofia Hand',cursive!important;color:#1d1b1a!important;letter-spacing:-.02em}
-.pv-toggle button[aria-pressed="true"]{background:#f4b3c9!important;color:#1d1b1a!important}
+.pv-toggle button[aria-pressed="true"]{background:#f3c969!important;color:#1d1b1a!important}
 .sgm-btn{color:#1d1b1a!important;background:#fffdf8!important;border:2px solid #1d1b1a!important;box-shadow:3px 3px 0 #1d1b1a!important}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 </head>
-<body data-menu="compact" data-own-sky style="--logo-ink:#1d1b1a;--ink-light:#1d1b1a">
+<body data-menu="compact" data-own-sky style="--logo-ink:#f6ead2;--ink-light:#f6ead2">
 <script src="sfx.js"></script>
 <script src="pool.js"></script>
 <div id="table" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="propWob" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="cardframe" aria-hidden="true"></div>
   <nav>
     <a class="nav-name" href="/">SOFIA<i>Grimm</i></a>
@@ -917,7 +944,7 @@ html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d
   // image and every chip on the table is just that picture, positioned with plain CSS, so lifting
   // and dropping them is handled by the graphics card instead of redrawing vector art every frame.
   const CHIP_RX=22,CHIP_RY=10,CHIP_TH=6.2;
-  const CHIP_COL=[['#7fbf8a','#fffaf3'],['#fffaf3','#ef7fb4'],['#e0525a','#fffaf3'],['#f4b3c9','#fffaf3'],['#2a4fa8','#fffaf3'],['#f6d36b','#4a1631']];
+  const CHIP_COL=[['#5f8a68','#f1e4c9'],['#f1e4c9','#9d1f21'],['#c23a35','#f1e4c9'],['#2d241d','#ebab15'],['#243858','#f1e4c9'],['#ebab15','#6f2e2b']];
   const CHIP_IMG={};
   function chipSrc(c,turnIdx){
     const key=c+'-'+turnIdx;if(CHIP_IMG[key])return CHIP_IMG[key];
@@ -925,11 +952,11 @@ html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d
     let band=`<path d="M${-RX} 0 A${RX} ${RY} 0 0 0 ${RX} 0 L${RX} ${TH} A${RX} ${RY} 0 0 1 ${-RX} ${TH}Z" fill="${col}"/>`;
     for(let k=0;k<8;k++){const th=(k/8)*Math.PI*2+turn,cc=Math.cos(th),sn=Math.sin(th);if(sn<=.05)continue;
       const bx=RX*cc,by=RY*sn,w=Math.max(.8,3.6*sn);band+=`<rect x="${(bx-w).toFixed(2)}" y="${(by+.4).toFixed(2)}" width="${(2*w).toFixed(2)}" height="${(TH-.8).toFixed(2)}" fill="${edge}"/>`;}
-    band+=`<path d="M${-RX} 0 A${RX} ${RY} 0 0 0 ${RX} 0 L${RX} ${TH} A${RX} ${RY} 0 0 1 ${-RX} ${TH}Z" fill="none" stroke="#1d1b1a" stroke-width="1.3" stroke-linejoin="round"/>`;
+    band+=`<path d="M${-RX} 0 A${RX} ${RY} 0 0 0 ${RX} 0 L${RX} ${TH} A${RX} ${RY} 0 0 1 ${-RX} ${TH}Z" fill="none" stroke="#2d241d" stroke-width="1.3" stroke-linejoin="round"/>`;
     let top=`<ellipse rx="${RX}" ry="${RY}" fill="${col}"/>`;
     for(let k=0;k<8;k++){const th=(k/8)*Math.PI*2+turn;
       top+=`<g transform="translate(${(RX*.86*Math.cos(th)).toFixed(2)} ${(RY*.86*Math.sin(th)).toFixed(2)}) scale(1 ${RY/RX})"><rect x="-2.6" y="-1.8" width="5.2" height="3.6" fill="${edge}" transform="rotate(${(th*180/Math.PI+90).toFixed(1)})"/></g>`;}
-    top+=`<ellipse rx="${RX*.66}" ry="${RY*.66}" fill="none" stroke="${edge}" stroke-width=".9" opacity=".75"/><ellipse rx="${RX*.56}" ry="${RY*.56}" fill="${col}" stroke="#1d1b1a" stroke-width=".8"/><ellipse rx="${RX}" ry="${RY}" fill="none" stroke="#1d1b1a" stroke-width="1.3"/>`;
+    top+=`<ellipse rx="${RX*.66}" ry="${RY*.66}" fill="none" stroke="${edge}" stroke-width=".9" opacity=".75"/><ellipse rx="${RX*.56}" ry="${RY*.56}" fill="${col}" stroke="#2d241d" stroke-width=".8"/><ellipse rx="${RX}" ry="${RY}" fill="none" stroke="#2d241d" stroke-width="1.3"/>`;
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-RX-2} ${-RY-2} ${2*RX+4} ${2*RY+TH+4}" width="${(2*RX+4)*4}" height="${(2*RY+TH+4)*4}"><defs>
       <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
       <radialGradient id="t" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient></defs>${band}${top}</svg>`;
@@ -956,9 +983,9 @@ html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d
     const pipsAt={1:[[0,0]],2:[[-7,-7],[7,7]],3:[[-7,-7],[0,0],[7,7]],4:[[-7,-7],[7,-7],[-7,7],[7,7]],5:[[-7,-7],[7,-7],[0,0],[-7,7],[7,7]],6:[[-7,-7],[7,-7],[-7,0],[7,0],[-7,7],[7,7]]};
     // each die is its own group (shadow, body, pips) so it can be picked up and rolled
     const die=(x,y,r,v)=>`<g class="die" data-x="${x}" data-y="${y}" data-r="${r}" data-v="${v}" transform="translate(${x} ${y}) rotate(${r})">`+
-      `<rect class="dshadow" x="-11" y="-10" width="28" height="28" rx="6" fill="#1d1b1a" opacity=".18"/>`+
-      `<g class="dbody"><rect x="-15" y="-14" width="28" height="28" rx="6" fill="#e0525a" stroke="#1d1b1a" stroke-width="2"/>`+
-      `<g class="pips">${pipsAt[v].map(([a,b])=>`<circle cx="${a-1}" cy="${b}" r="2.6" fill="#fff8f4"/>`).join('')}</g>`+
+      `<rect class="dshadow" x="-11" y="-10" width="28" height="28" rx="6" fill="#28080a" opacity=".38"/>`+
+      `<g class="dbody"><rect x="-15" y="-14" width="28" height="28" rx="6" fill="#f6efe0" stroke="#2d241d" stroke-width="2"/>`+
+      `<g class="pips">${pipsAt[v].map(([a,b])=>`<circle cx="${a-1}" cy="${b}" r="2.6" fill="#9d1f21"/>`).join('')}</g>`+
       `<path d="M-11 -9 Q-5 -12.5 4 -11.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/></g></g>`;
     return `<svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"><defs><linearGradient id="dieGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4f"/><stop offset=".45" stop-color="#c3161f"/><stop offset="1" stop-color="#6e070c"/></linearGradient></defs>`+
       `<g class="dice"><rect x="4" y="6" width="82" height="50" rx="10" fill="#000" opacity="0"/>${list.map(d=>die(...d)).join('')}</g></svg>`;
@@ -1224,24 +1251,24 @@ html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d
         const k=Math.sqrt(1-dx*dx);const lim=(y-14-k*inTop)/(1-k);if(lim<base)base=Math.max(inTop+60,lim);});
     }
     const bIn=base-inTop,bOut=base-outTop;
-    A={cx,base,aIn,bIn,aOut,bOut};
+    A={cx,base,aIn,bIn,aOut,bOut,fanTop};
     arch.setAttribute('height',document.documentElement.scrollHeight);
     const tA=aIn+th*.3,tB=bIn+th*.3,fs=th*.56;
     // printed like a blackjack layout: two thin gold rules, big serif caps between them, a line
     // of italic house rules tucked inside, and betting circles along the outside
-    const GOLDP='#1d1b1a',iA=aIn-th*.42,iB=bIn-th*.42,ifs=fs*.62;
+    const GOLDP='#ebab15',iA=aIn-th*.42,iB=bIn-th*.42,ifs=fs*.62;
     const spots=[];
     [.16,.3,.7,.84].forEach((f,k)=>{const ang=Math.PI*(1-f),ex=cx+Math.cos(ang)*(aOut+th*.95),ey=base-Math.sin(ang)*(bOut+th*.95);
       spots.push({x:ex,y:ey,r:th*.42,label:k===1?'P':(k===2?'P':'')});});
     A.spots=spots;
-    arch.innerHTML=`<defs><path id="arcText" d="M${cx-tA} ${base} A${tA} ${tB} 0 0 1 ${cx+tA} ${base}"/>
+    arch.innerHTML=`<defs><filter id="inkWob" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter><path id="arcText" d="M${cx-tA} ${base} A${tA} ${tB} 0 0 1 ${cx+tA} ${base}"/>
         <path id="arcRule" d="M${cx-iA} ${base} A${iA} ${iB} 0 0 1 ${cx+iA} ${base}"/></defs>
       <path d="M${cx-aOut} ${base} A${aOut} ${bOut} 0 0 1 ${cx+aOut} ${base} L${cx+aIn} ${base} A${aIn} ${bIn} 0 0 0 ${cx-aIn} ${base}Z" fill="none"/>
-      <path d="M${cx-aOut} ${base} A${aOut} ${bOut} 0 0 1 ${cx+aOut} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.6"/>
-      <path d="M${cx-aIn} ${base} A${aIn} ${bIn} 0 0 1 ${cx+aIn} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.6"/>
-      <text font-family="'Pinyon Script',cursive" font-size="${fs*1.75}" fill="#4a1631"><textPath href="#arcText" startOffset="50%" text-anchor="middle">pick a card, any card!</textPath></text>
-      <text font-family="'Sofia Hand',cursive" font-size="${ifs*1.5}" fill="#1d1b1a"><textPath href="#arcRule" startOffset="50%" text-anchor="middle">Sofia must stand on eight projects, and draw to curiosity</textPath></text>
-      ${spots.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="#f6c3d6" stroke="${GOLDP}" stroke-width="2.5"/>${p.label?`<text x="${p.x}" y="${p.y+p.r*.32}" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="700" font-size="${p.r*.9}" fill="${GOLDP}">${p.label}</text>`:''}`).join('')}`;
+      <g filter="url(#inkWob)"><path d="M${cx-aOut} ${base} A${aOut} ${bOut} 0 0 1 ${cx+aOut} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.6"/>
+      <path d="M${cx-aIn} ${base} A${aIn} ${bIn} 0 0 1 ${cx+aIn} ${base}" fill="none" stroke="${GOLDP}" stroke-width="2.6"/><path d="M${cx-aOut+5} ${base} A${aOut-5} ${bOut-5} 0 0 1 ${cx+aOut-5} ${base}" fill="none" stroke="${GOLDP}" stroke-width="1" opacity=".75"/></g>
+      <text font-family="'Pinyon Script',cursive" font-size="${fs*1.75}" fill="#f6ead2"><textPath href="#arcText" startOffset="50%" text-anchor="middle">pick a card, any card!</textPath></text>
+      <text font-family="'Sofia Hand',cursive" font-size="${ifs*1.5}" fill="#f3c969"><textPath href="#arcRule" startOffset="50%" text-anchor="middle">Sofia must stand on eight projects, and draw to curiosity</textPath></text>
+      ${spots.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="rgba(40,8,6,.22)" stroke="${GOLDP}" stroke-width="2.5"/><circle cx="${p.x}" cy="${p.y}" r="${p.r*.78}" fill="none" stroke="${GOLDP}" stroke-width="1" opacity=".7"/>${p.label?`<text x="${p.x}" y="${p.y+p.r*.32}" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="700" font-size="${p.r*.9}" fill="#f6ead2">${p.label}</text>`:''}`).join('')}`;
   }
   function inBand(x,y){
     if(!A)return false;
@@ -1578,13 +1605,88 @@ html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d
     });
   }
   {const pc=document.querySelector('.poster-card'),dw=document.querySelector('.deck-wrap');if(pc&&dw&&innerWidth>=760)dw.appendChild(pc);}
+  // ── things on the felt, seen from above like the painted card-table pins: a pink martini on a
+  //    lipstick-kissed napkin, a whisky with ice, and a matchbook from the house. Each one does a small thing.
+  function propSVG(kind){
+    const K='#2d241d';
+    if(kind==='martini') return `<svg viewBox="0 0 150 150"><g transform="rotate(-8 75 75)">
+      <rect x="18" y="20" width="114" height="114" rx="6" fill="#f6efe0" stroke="${K}" stroke-width="2.4"/>
+      <path d="M26 28h98v98H26z" fill="none" stroke="#c23a35" stroke-width="1.2" stroke-dasharray="2 4" opacity=".7"/>
+      <g class="kiss" transform="translate(98 108) rotate(-18)"><path d="M-14 0 C-10 -8 -3 -7 0 -3 C3 -7 10 -8 14 0 C8 3 -8 3 -14 0Z" fill="#c23a35"/><path d="M-13 1 C-6 9 6 9 13 1 C6 4 -6 4 -13 1Z" fill="#a52a2a"/></g></g>
+      <ellipse cx="72" cy="78" rx="40" ry="40" fill="rgba(40,8,6,.28)"/>
+      <circle cx="68" cy="72" r="38" fill="rgba(255,255,255,.55)" stroke="${K}" stroke-width="2.4"/>
+      <circle class="drink" cx="68" cy="72" r="30" fill="#f08fb0" stroke="${K}" stroke-width="1.6"/>
+      <circle class="ripple" cx="68" cy="72" r="12" fill="none" stroke="#fff" stroke-width="1.6" opacity="0"/>
+      <path d="M48 56 q8 -8 20 -9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <g class="pick" style="transform-origin:68px 72px"><path d="M40 98 L96 44" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="80" cy="60" r="8.5" fill="#7a8f3a" stroke="${K}" stroke-width="2"/><circle cx="81" cy="59" r="3" fill="#c23a35"/>
+        <circle cx="66" cy="74" r="8.5" fill="#7a8f3a" stroke="${K}" stroke-width="2"/><circle cx="67" cy="73" r="3" fill="#c23a35"/></g></svg>`;
+    if(kind==='whisky') return `<svg viewBox="0 0 110 110">
+      <ellipse cx="59" cy="61" rx="40" ry="40" fill="rgba(40,8,6,.28)"/>
+      <circle cx="54" cy="55" r="40" fill="rgba(255,255,255,.5)" stroke="${K}" stroke-width="2.4"/>
+      <circle cx="54" cy="55" r="33" fill="#d98a35" stroke="${K}" stroke-width="1.6"/>
+      <circle cx="54" cy="55" r="33" fill="none" stroke="#f3c969" stroke-width="5" opacity=".35"/>
+      <g class="ice"><g class="cube a" style="transform-origin:44px 48px"><rect x="32" y="36" width="24" height="24" rx="5" fill="#e8f1f6" fill-opacity=".85" stroke="${K}" stroke-width="2"/><path d="M36 41h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g class="cube b" style="transform-origin:66px 64px"><rect x="55" y="53" width="22" height="22" rx="5" fill="#e8f1f6" fill-opacity=".85" stroke="${K}" stroke-width="2" transform="rotate(24 66 64)"/></g></g>
+      <path d="M26 40 q6 -12 20 -16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
+    // matchbook: shut it reads SOFIA'S, tap it and it opens on a row of matches, one of them lit
+    return `<svg viewBox="0 0 140 110"><rect x="16" y="22" width="112" height="76" rx="4" fill="rgba(40,8,6,.3)"/>
+      <g class="inside"><rect x="10" y="14" width="112" height="76" rx="4" fill="#f6efe0" stroke="${K}" stroke-width="2.4"/>
+        ${[0,1,2,3,4,5,6].map(i=>`<path d="M${24+i*13} 84 V40" stroke="#e8d6b0" stroke-width="7" stroke-linecap="round"/><path d="M${24+i*13} 84 V40" stroke="${K}" stroke-width="1" fill="none" opacity=".5"/><circle cx="${24+i*13}" cy="38" r="5.5" fill="${i===3?'#2d241d':'#c23a35'}" stroke="${K}" stroke-width="1.4"/>`).join('')}
+        <g class="flame" style="transform-origin:63px 34px"><path d="M63 34 C55 26 58 16 63 6 C68 16 71 26 63 34Z" fill="#f3c969" stroke="${K}" stroke-width="1.6"/><path d="M63 31 C60 27 61 22 63 17 C65 22 66 27 63 31Z" fill="#ef7f4a"/></g>
+        <rect x="10" y="84" width="112" height="6" fill="#8d5a35" stroke="${K}" stroke-width="1.4"/></g>
+      <g class="cover" style="transform-origin:66px 14px"><rect x="10" y="14" width="112" height="76" rx="4" fill="#b8322f" stroke="${K}" stroke-width="2.4"/>
+        <rect x="16" y="20" width="100" height="64" rx="2" fill="none" stroke="#ebab15" stroke-width="1.6"/>
+        <text x="66" y="54" text-anchor="middle" font-family="'Pinyon Script',cursive" font-size="27" fill="#f6ead2">Sofia's</text>
+        <text x="66" y="72" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="500" font-size="6.4" letter-spacing="1.3" fill="#f3c969">CARD ROOM · NEW HAVEN</text>
+        <path d="M28 30 l4 -6 4 6 -4 6z M104 30 l4 -6 4 6 -4 6z" fill="#ebab15"/></g></svg>`;
+  }
+  function placeProps(){
+    window.__pp={inBand:(x,y)=>inBand(x,y),A:()=>A};
+    let wrap=document.getElementById('feltProps');if(wrap)wrap.remove();
+    if(innerWidth<900)return;
+    wrap=document.createElement('div');wrap.id='feltProps';wrap.setAttribute('aria-hidden','true');document.body.appendChild(wrap);
+    const busy=[...document.querySelectorAll('#memoryGrid .card-scene, #table .pc, #cardframe .fc, #cornerSpill .stack, #cornerSpill .dice, #roulette, .deck-wrap > *, .poster-card, .pv-toggle, header, nav, .sgm-btn, .sfx-toggle, .sfx-song')]
+      .filter(el=>el.offsetParent!==null||el.id==='roulette').map(docBox);
+    const hit=(b)=>{if(busy.some(o=>b.l<o.r&&b.r>o.l&&b.t<o.b&&b.b>o.t))return true;for(let x=b.l;x<=b.r;x+=12)for(let y=b.t;y<=b.b;y+=12)if(inBand(x,y)||inPrint(x,y))return true;return false;};
+    // the printed words sit a little inside the band too (the house rule runs under it): keep clear of those
+    function inPrint(x,y){if(!A||y>A.base)return false;const dx=x-A.cx,dy=A.base-y,th=A.aOut-A.aIn,a=A.aIn-th*1.1,bb=A.bIn-th*1.1;
+      return (dx/A.aOut)**2+(dy/A.bOut)**2<=1.04&&(dx/a)**2+(dy/bb)**2>=1;}
+    // the roulette is drawn later by its own script: keep its corner clear either way
+    busy.push({l:innerWidth-330,t:scrollY+innerHeight-300,r:innerWidth,b:scrollY+innerHeight});
+    const W=innerWidth,H=innerHeight,y0=scrollY;
+    const ITEMS=[['martini',134,-6],['matches',118,-12],['whisky',92,10]];
+    const spots=[];for(let gy=.12;gy<.95;gy+=.045)for(let gx=.03;gx<.97;gx+=.025)spots.push([gx,gy]);
+    // prefer the edges of the table, where a drink would be set down
+    spots.sort((a,b)=>Math.min(a[0],1-a[0])-Math.min(b[0],1-b[0])||a[1]-b[1]);
+    // two of them are set down inside the printed arch, in the gap above the hand, either side of the middle
+    const inside=A?{martini:[A.cx-A.aIn*.5,A.base-A.bIn*.4],matches:[A.cx+A.aIn*.44,A.base-A.bIn*.42],whisky:[A.cx-A.aOut*.84,A.base-A.bOut*.77]}:{};
+    ITEMS.forEach(([kind,w,rot],k)=>{
+      const h=kind==='matches'?w*.8:w;
+      if(inside[kind]&&W>=1200&&kind!=='whisky'){
+        // fit it into the gap between the printed words and the tops of the cards at that spot
+        const x=inside[kind][0],th=A.aOut-A.aIn,ea=A.aIn-th*1.1,eb=A.bIn-th*1.1,dx=x-A.cx;
+        const yWords=A.base-eb*Math.sqrt(Math.max(0,1-(dx/ea)**2));
+        // the hand's middle cards stand highest; out here at the sides they sit a little lower
+        const ww=w,hh=kind==='matches'?ww*.8:ww,cx=x,cy=yWords+10+hh/2;
+        const el=document.createElement('div');el.className='felt-prop '+kind;el.style.cssText=`left:${cx-ww/2}px;top:${cy-hh/2}px;width:${ww}px;--r:${rot}deg`;el.innerHTML=propSVG(kind);wrap.appendChild(el);busy.push({l:cx-ww/2,t:cy-hh/2,r:cx+ww/2,b:cy+hh/2});return;}
+      if(inside[kind]&&W>=1200&&!hit({l:inside[kind][0]-w/2,t:inside[kind][1]-w/2,r:inside[kind][0]+w/2,b:inside[kind][1]+w/2})){const [cx,cy]=inside[kind];const el=document.createElement('div');el.className='felt-prop '+kind;el.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;--r:${rot}deg`;el.innerHTML=propSVG(kind);wrap.appendChild(el);busy.push({l:cx-w/2,t:cy-h/2,r:cx+w/2,b:cy+h/2});return;}
+      for(const [gx,gy] of spots){const l=gx*W-w/2,t=y0+gy*H-h/2,b={l:l-4,t:t-4,r:l+w+4,b:t+h+4};
+        if(l<6||l+w>W-6||t<y0+70||t+h>y0+H-8||hit(b))continue;
+        const el=document.createElement('div');el.className='felt-prop '+kind;el.style.cssText=`left:${l}px;top:${t}px;width:${w}px;--r:${rot}deg`;
+        el.innerHTML=propSVG(kind);wrap.appendChild(el);busy.push(b);return;}
+    });
+    wrap.querySelectorAll('.felt-prop').forEach(el=>{el.addEventListener('click',()=>{
+      if(el.classList.contains('matches')){el.classList.toggle('open');if(window.sfx)window.sfx.play(el.classList.contains('open')?'paper':'paperdown');return;}
+      el.classList.remove('go');void el.offsetWidth;el.classList.add('go');if(window.sfx)window.sfx.play('chip');});});
+  }
   function layoutTable(){
     if(window.__arranging&&layoutTable.done)return;layoutTable.done=true;
     // measure the table where it really sits, even while the opening is sliding it into view
     const de=document.documentElement,pm=de.classList.contains('pool-moving');
     const kids=[...document.body.children],saved=kids.map(k=>k.style.transform);
     if(pm){de.classList.remove('pool-moving');kids.forEach(k=>{if(k.id!=='pool')k.style.transform='';});}
-    cornerSpill();lay();buildFrame();fitArch();clearArch();fillEmpty();spotlight();wireChips();wireDice();wireBox();wireLooseChips();wireCardDrag();
+    cornerSpill();lay();buildFrame();fitArch();clearArch();fillEmpty();spotlight();wireChips();wireDice();wireBox();wireLooseChips();wireCardDrag();placeProps();
     if(pm){de.classList.add('pool-moving');kids.forEach((k,i)=>{if(k.id!=='pool')k.style.transform=saved[i];});}
   }
   if(/[?&]buildart\b/.test(location.search))window.__tableArt={card,back,chipSrc,artURL,CHIP_COL};

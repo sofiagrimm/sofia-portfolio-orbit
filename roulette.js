@@ -17,14 +17,14 @@
 
   var css = `
   #roulette{position:fixed;right:clamp(-120px,-7vw,-60px);bottom:clamp(-120px,-7vw,-60px);width:clamp(220px,22vw,330px);aspect-ratio:1;z-index:40;cursor:pointer;border:0;padding:0;background:none;
-    filter:drop-shadow(-8px -6px 0 rgba(29,27,26,.18));will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    filter:drop-shadow(-8px -6px 0 rgba(40,8,6,.4));will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   #roulette{transform:none !important}
-  #roulette:hover,#roulette:focus-visible{outline:none;filter:drop-shadow(-8px -6px 0 #f6c3d6)}
+  #roulette:hover,#roulette:focus-visible{outline:none;filter:drop-shadow(-8px -6px 0 #ebab15)}
   #roulette svg{width:100%;height:100%;display:block;overflow:visible;transform:perspective(900px) rotateX(28deg) rotateZ(-8deg);transform-origin:50% 60%}
   #roulette .hint{position:absolute;left:4%;top:-6%;font:400 22px/1 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;color:#1d1b1a;
     white-space:nowrap;text-shadow:none;background:#fffdf8;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;padding:4px 10px;border-radius:0;transform:rotate(-8deg);pointer-events:none;transition:opacity .3s}
   #rouletteResult{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(170px,17vw,260px);z-index:41;background:#fffdf8;color:#1d1b1a;border:2.5px solid #1d1b1a;
-    padding:12px 18px;font:400 21px/1.15 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;box-shadow:6px 7px 0 #f6c3d6;opacity:0;transform:translateY(10px);
+    padding:12px 18px;font:400 21px/1.15 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;box-shadow:6px 7px 0 #ebab15;opacity:0;transform:translateY(10px);
     transition:opacity .3s,transform .3s;pointer-events:none}
   #rouletteResult.on{opacity:1;transform:none}
   #rouletteResult b{display:block;font:400 34px/1 'Pinyon Script',cursive;color:#4a1631;letter-spacing:.02em;text-transform:none;margin-bottom:4px}
@@ -64,17 +64,17 @@
       '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="9" fill="url(#rlKnob)"/><circle cx="' + (e[0] - 2.5) + '" cy="' + (e[1] - 3) + '" r="2.6" fill="#fffbe8" opacity=".9"/>';
   });
   btn.innerHTML = '<span class="hint">spin me</span><svg viewBox="0 0 400 400" aria-hidden="true"><defs>' +
-    '<linearGradient id="rlRim"><stop offset="0" stop-color="#fffaf3"/></linearGradient>' +
-    '<linearGradient id="rlRed"><stop offset="0" stop-color="#e0525a"/></linearGradient>' +
-    '<linearGradient id="rlDark"><stop offset="0" stop-color="#1d1b1a"/></linearGradient>' +
-    '<linearGradient id="rlGreen"><stop offset="0" stop-color="#7fbf8a"/></linearGradient>' +
-    '<linearGradient id="rlPocketA"><stop offset="0" stop-color="#f3dfb6"/></linearGradient>' +
-    '<linearGradient id="rlPocketB"><stop offset="0" stop-color="#e9cf9b"/></linearGradient>' +
-    '<linearGradient id="rlGold"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
-    '<linearGradient id="rlGoldArm"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
-    '<linearGradient id="rlKnob"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
-    '<linearGradient id="rlCone"><stop offset="0" stop-color="#fff3d6"/></linearGradient>' +
-    '<linearGradient id="rlHub"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
+    '<linearGradient id="rlRim"><stop offset="0" stop-color="#8d5a35"/></linearGradient>' +
+    '<linearGradient id="rlRed"><stop offset="0" stop-color="#b8322f"/></linearGradient>' +
+    '<linearGradient id="rlDark"><stop offset="0" stop-color="#2d241d"/></linearGradient>' +
+    '<linearGradient id="rlGreen"><stop offset="0" stop-color="#4f7d5a"/></linearGradient>' +
+    '<linearGradient id="rlPocketA"><stop offset="0" stop-color="#a86b3c"/></linearGradient>' +
+    '<linearGradient id="rlPocketB"><stop offset="0" stop-color="#8d5a35"/></linearGradient>' +
+    '<linearGradient id="rlGold"><stop offset="0" stop-color="#ebab15"/></linearGradient>' +
+    '<linearGradient id="rlGoldArm"><stop offset="0" stop-color="#ebab15"/></linearGradient>' +
+    '<linearGradient id="rlKnob"><stop offset="0" stop-color="#f3c969"/></linearGradient>' +
+    '<linearGradient id="rlCone"><stop offset="0" stop-color="#9a5f33"/></linearGradient>' +
+    '<linearGradient id="rlHub"><stop offset="0" stop-color="#ebab15"/></linearGradient>' +
     '<linearGradient id="rlBall"><stop offset="0" stop-color="#fffaf3"/></linearGradient>' +
     '<linearGradient id="rlSheen"><stop offset="0" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
     '<circle cx="200" cy="200" r="197" fill="url(#rlRim)" stroke="#1d1b1a" stroke-width="5"/><circle cx="200" cy="200" r="187" fill="none" stroke="#1d1b1a" stroke-width="2.5"/>' +

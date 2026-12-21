@@ -51,12 +51,12 @@
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(1.6)}
   #pool .pdie{cursor:pointer}
   #pool .grain,#pool .lamp,#pool .lamp-old,#pool .dof,#pool .film,#pool .motes{display:none!important}
-  #pool .banner{font:400 clamp(36px,4vw,60px)/1 'Pinyon Script',cursive;color:#4a1631;text-shadow:none}
-  #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#f6d36b;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a}
-  #pool .prompt{font-family:'Sofia Hand',cursive;color:#1d1b1a;letter-spacing:-.02em}
-  #pool .prompt b{font-family:'EB Garamond',Georgia,serif;color:#4a1631}
+  #pool .banner{font:400 clamp(36px,4vw,60px)/1 'Pinyon Script',cursive;color:#f6ead2;text-shadow:3px 4px 0 #2d241d}
+  #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#ebab15;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a}
+  #pool .prompt{font-family:'Sofia Hand',cursive;color:#f6ead2;letter-spacing:-.02em}
+  #pool .prompt b{font-family:'EB Garamond',Georgia,serif;color:#f3c969}
   #pool .skip,#pool .snd{font-family:'Sofia Hand',cursive;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;background:#fffdf8}
-  #pool .stamp{font-family:'EB Garamond',Georgia,serif;font-style:normal;letter-spacing:.12em;color:#1d1b1a;text-shadow:5px 6px 0 #f6c3d6}
+  #pool .stamp{font-family:'EB Garamond',Georgia,serif;font-style:normal;letter-spacing:.12em;color:#f6ead2;text-shadow:5px 6px 0 #2d241d}
   #pool .meter{border-color:#1d1b1a;background:#fffdf8}#pool .meter small{color:#1d1b1a;font-family:'Sofia Hand',cursive}
   #pool.cine .bar{height:0}
 
@@ -78,15 +78,15 @@
     '<div class="motes">' + Array.from({ length: 8 }, function (_, i) { return '<i style="left:' + (20 + Math.random() * 60) + '%;top:' + (15 + Math.random() * 60) + '%;--d:' + (8 + Math.random() * 8) + 's;--dl:-' + (Math.random() * 10) + 's;--mx:' + ((Math.random() - .5) * 120) + 'px;--my:' + (-40 - Math.random() * 80) + 'px"></i>'; }).join('') + '</div>' +
     '<div class="meter"><b></b><small>power</small></div><button class="skip" type="button">skip</button><button class="snd" type="button" aria-pressed="true">sound: on</button>' +
     '<div class="bar t"></div><div class="bar b"></div><div class="stamp" aria-hidden="true">BREAK</div>' +
-    '<svg class="shade" viewBox="0 0 560 260" aria-hidden="true"><path d="M280 0 V70" stroke="#1d1b1a" stroke-width="5"/><path d="M40 230 Q60 90 280 70 Q500 90 520 230Z" fill="#ef7fb4" stroke="#1d1b1a" stroke-width="6" stroke-linejoin="round"/>' +
-    '<path d="M110 200 Q130 130 230 110" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><rect x="30" y="222" width="500" height="18" rx="9" fill="#f6d36b" stroke="#1d1b1a" stroke-width="5"/>' +
+    '<svg class="shade" viewBox="0 0 560 260" aria-hidden="true"><path d="M280 0 V70" stroke="#1d1b1a" stroke-width="5"/><path d="M40 230 Q60 90 280 70 Q500 90 520 230Z" fill="#3f6e4c" stroke="#1d1b1a" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M110 200 Q130 130 230 110" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><rect x="30" y="222" width="500" height="18" rx="9" fill="#ebab15" stroke="#1d1b1a" stroke-width="5"/>' +
     '<defs><linearGradient id="shadeHi" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
   document.body.appendChild(pool);
   document.documentElement.style.overflow = 'hidden';
   var meter = pool.querySelector('.meter'), banner = pool.querySelector('.banner'), world = pool.querySelector('.world'), svg = world.querySelector('svg'), prompt = pool.querySelector('.prompt'), flash = pool.querySelector('.flash');
 
   var aimLine, ghost, W, H, land, SU, SV, R, END, balls = [], eight, shooter, cue, rack, trail = [], trailEls = [], dir, pull = 0, state = 'aim';
-  var RED = '#c0243b', BLUE = '#1f2d6b', CREAM = '#fffaf2', INK = '#1d1b24', FELT = '#e9a7b9', FELT2 = '#dc8fa5', WOOD = '#efe5d4', WOOD2 = '#d6c6ad', GOLD = '#d9b56e';
+  var RED = '#c0243b', BLUE = '#1f2d6b', CREAM = '#fffaf2', INK = '#1d1b24', FELT = '#4f7d5a', FELT2 = '#41694b', WOOD = '#8d5a35', WOOD2 = '#672e18', GOLD = '#d9b56e';
   var BALLS = ['#f2d36b', '#1f2d6b', '#c0243b', '#a78bd6', '#f39a6b', '#7fae8c', '#7a1d2a'];
   var LETTERS = ['s', 'o', 'f', 'i', 'a', 'g', 'r', 'i', 'm', 'm'];
   // travel runs along u: left-to-right on a wide screen, top-to-bottom on a tall one
@@ -148,7 +148,7 @@
     return c.toDataURL(); })();
   function defs() {
     var d = el('defs', {});
-    d.innerHTML = '<pattern id="pGrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0 H0 V30" fill="none" stroke="rgba(224,122,162,.22)" stroke-width="1"/></pattern><pattern id="pFleck" width="160" height="160" patternUnits="userSpaceOnUse"><image href="' + FLECK + '" width="160" height="160"/></pattern>' +
+    d.innerHTML = '<pattern id="pGrid" width="1200" height="750" patternUnits="userSpaceOnUse"><image href="/img/felt-red.webp" width="1200" height="750"/></pattern><pattern id="pFleck" width="160" height="160" patternUnits="userSpaceOnUse"><image href="' + FLECK + '" width="160" height="160"/></pattern>' +
       '<radialGradient id="redFelt" cx="30%" cy="45%" r="80%"><stop offset="0" stop-color="#8a2a2c" stop-opacity=".9"/><stop offset=".6" stop-color="#6e1f22" stop-opacity="0"/><stop offset="1" stop-color="#3a0c0f" stop-opacity=".6"/></radialGradient>' +
       '<linearGradient id="rackWood"><stop offset="0" stop-color="#e2b07a"/></linearGradient>' +
       '<pattern id="pSpeckPat" width="96" height="96" patternUnits="userSpaceOnUse"><image href="' + SPECK + '" width="96" height="96"/></pattern>' + '<filter id="pSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="3"/>' +
@@ -190,7 +190,7 @@
     var rail = R * 2.1, cush = R * .45;
     var tail = (land ? 4.6 : 4.6) * SU;
     // past the foot rail: the same notebook paper as the rest of the site
-    rectUV(END - R, 0, tail - END + R, SV, { fill: '#fdf6ee' });
+    rectUV(END - R, 0, tail - END + R, SV, { fill: '#873327' });
     rectUV(END - R, 0, tail - END + R, SV, { fill: 'url(#pGrid)' });
     rectUV(0, 0, END, SV, { fill: FELT });
     rectUV(0, 0, END, rail, { fill: 'url(#pWood)' }); rectUV(0, SV - rail, END, rail, { fill: 'url(#pWood)' });
@@ -219,7 +219,7 @@
     var s = Math.min(SU, SV) / 900, g = el('g', {});
     var put = function (u, v, rot, html) { var p = P(u, v), e = el('g', { transform: 'translate(' + p.x + ' ' + p.y + ') rotate(' + rot + ') scale(' + s + ')' }, g); e.innerHTML = html; };
     var spk = function (w, h, r) { return '<rect width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="url(#pSpeckPat)" opacity=".38"/>'; };
-    var die = function (u, v, rot, pips) { var h = '<g class="pdie"><rect x="7" y="8" width="56" height="56" rx="10" fill="#1d1b1a" opacity=".18"/><rect width="56" height="56" rx="10" fill="#e0525a" stroke="#1d1b1a" stroke-width="3.5"/><path d="M10 14 Q22 6 40 8" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>'; pips.forEach(function (q) { h += '<circle class="pp" cx="' + q[0] + '" cy="' + q[1] + '" r="5.5" fill="#fff8f4"/>'; }); put(u, v, rot, h + '</g>'); };
+    var die = function (u, v, rot, pips) { var h = '<g class="pdie"><rect x="7" y="8" width="56" height="56" rx="10" fill="#1d1b1a" opacity=".18"/><rect width="56" height="56" rx="10" fill="#f6efe0" stroke="#1d1b1a" stroke-width="3.5"/><path d="M10 14 Q22 6 40 8" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>'; pips.forEach(function (q) { h += '<circle class="pp" cx="' + q[0] + '" cy="' + q[1] + '" r="5.5" fill="#9d1f21"/>'; }); put(u, v, rot, h + '</g>'); };
     die(SU * .64, SV * .84, 14, [[28, 28]]); die(SU * .71, SV * .77, -10, [[16, 14], [40, 14], [16, 28], [40, 28], [16, 42], [40, 42]]);
     put(SU * .2, SV * .78, 18, '<rect x="8" y="10" width="54" height="54" rx="4" fill="#1d1b1a" opacity=".18"/><rect width="54" height="54" rx="4" fill="#bcd9ef" stroke="#1d1b1a" stroke-width="3.5"/><rect x="13" y="13" width="28" height="28" rx="3" fill="#2a4fa8" stroke="#1d1b1a" stroke-width="2.5"/>');
     var c0 = P(SU * 1.75, SV * .18), c1 = P(SU * 2.55, SV * .24);
