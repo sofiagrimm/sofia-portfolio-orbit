@@ -119,11 +119,12 @@ function notFoundPage() {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Inter:wght@400;500&family=Reenie+Beanie&display=swap">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+  main{position:relative;z-index:10}
   body{display:grid;place-items:center;padding:24px;color:#dfe7ff;font-family:Inter,system-ui,sans-serif;text-align:center;
     background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
       radial-gradient(1.5px 1.5px at 33% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff8 50%,transparent 51%),
       radial-gradient(1px 1px at 60% 40%,#fff6 50%,transparent 51%),#0b1633}
-  .code{font-family:'Reenie Beanie',cursive;font-size:30px;color:#f3b6c8}
+  .code{font-family:'Reenie Beanie',cursive;font-size:40px;color:#f3b6c8}
   h1{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:6px 0 14px}
   p{color:#b9c6ea;font-size:16px;line-height:1.6;max-width:30em;margin:0 auto}
   nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
@@ -134,7 +135,7 @@ function notFoundPage() {
   <h1>this page drifted out of orbit</h1>
   <p>Nothing lives at this address. Try one of these instead:</p>
   <nav aria-label="Site"><a href="/">./home</a><a href="/about">./about</a><a href="/research">./research</a><a href="/projects">./projects</a><a href="/lab/">./lab</a><a href="/contact">./contact</a></nav>
-</main></body></html>`;
+</main><script src="/night.js"></script></body></html>`;
 }
 const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });
 
