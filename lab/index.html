@@ -122,6 +122,20 @@
 #bench{--tint:#e6dcf7}#sling{--tint:#d6e3f6}#gel{--tint:#f6d9e0}
 #sling .art::before{border-radius:50%;left:8%;right:8%}
 </style>
+<style>
+/* the game switcher as paper folder tabs (like research), not app icon tiles; goals as one handwritten line, not pill chips */
+.tabs{gap:4px;align-items:flex-end}
+.tabs button{border-radius:12px 12px 0 0!important;border-bottom-width:0!important;padding:9px 20px 7px!important;box-shadow:none!important;background:#f7f1e6!important;transform:none!important}
+.tabs button svg{display:none}
+.tabs button span{font:400 20px/1 var(--hand)}
+.tabs button[aria-selected="true"]{padding-bottom:13px!important;background:var(--tc,#e6dcf7)!important}
+.tabs button[data-tab="chem"]{--tc:#e6dcf7}.tabs button[data-tab="astro"]{--tc:#d6e3f6}.tabs button[data-tab="bio"]{--tc:#f6d9e0}
+.tabs button:hover{transform:none!important;background:#fffdf8!important}
+.tabs button[aria-selected="true"]:hover{background:var(--tc)!important}
+.bench .goal{gap:4px 14px;align-items:baseline}
+.bench .goal::before{content:"goal";font:400 15px/1 var(--serif);font-style:italic;color:var(--soft)}
+.bench .goal span{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:#c23a35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
