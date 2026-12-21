@@ -46,24 +46,24 @@ function gatePage(wrong) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..900;1,400..900&family=Pinyon+Script&display=swap">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{display:grid;place-items:center;padding:24px;color:#2b2620;font-family:'Jost',monospace;
+  body{display:grid;place-items:center;padding:24px;color:#2b2620;font-family:'Nunito',monospace;
     background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
       radial-gradient(1.5px 1.5px at 33% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff8 50%,transparent 51%),
       radial-gradient(1px 1px at 60% 40%,#fff6 50%,transparent 51%),linear-gradient(180deg,#0a1530,#163566 70%,#1b4a6e)}
   .note{width:min(440px,100%);background:#f4efe1;padding:34px 30px 30px;transform:rotate(-1.5deg);box-shadow:0 24px 50px rgba(0,0,0,.5);position:relative;
     background-image:repeating-linear-gradient(to bottom,transparent 0 27px,#cdd6e6 27px 28px);background-position:0 70px}
   .note::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(236,226,198,.75);transform:rotate(-3deg)}
-  h1{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-style:italic;font-weight:400;font-size:40px;line-height:1;color:#24306b}
-  p{font-family:'EB Garamond',Georgia,serif;font-size:26px;line-height:28px;color:#24306b;margin-top:14px}
+  h1{font-family:'Nunito',system-ui,sans-serif;font-style:italic;font-style:italic;font-weight:400;font-size:40px;line-height:1;color:#24306b}
+  p{font-family:'Nunito',system-ui,sans-serif;font-size:26px;line-height:28px;color:#24306b;margin-top:14px}
   form{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
-  input{flex:1;min-width:0;font:15px 'Jost',monospace;padding:10px 12px;border:1px solid #b9b2a2;background:#fffdf7;border-radius:4px}
-  button{font:15px 'Jost',monospace;padding:10px 16px;border:0;border-radius:4px;background:#24306b;color:#fff;cursor:pointer}
+  input{flex:1;min-width:0;font:15px 'Nunito',monospace;padding:10px 12px;border:1px solid #b9b2a2;background:#fffdf7;border-radius:4px}
+  button{font:15px 'Nunito',monospace;padding:10px 16px;border:0;border-radius:4px;background:#24306b;color:#fff;cursor:pointer}
   input:focus-visible,button:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
-  .wrong{font-family:'Jost',monospace;font-size:13px;color:#a1243a;margin-top:10px;line-height:1.4}
+  .wrong{font-family:'Nunito',monospace;font-size:13px;color:#a1243a;margin-top:10px;line-height:1.4}
   .sig{text-align:right;margin-top:18px}
 </style></head><body>
 <main class="note">
@@ -116,7 +116,7 @@ const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return
 function notFoundPage() {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fell off the desk | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..900;1,400..900&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/desk.css">
 <style>.lost{max-width:560px;margin:70px auto 0;padding:44px 48px 48px;background:#f6e27a;transform:rotate(-3deg);box-shadow:0 18px 24px -10px rgba(20,10,4,.55)}
 .lost h1{font:400 52px/1 var(--hand2);color:var(--navy);margin-bottom:14px}.lost p{font:400 26px/1.25 var(--hand2);color:#2d2a40}</style>
