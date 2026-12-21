@@ -65,3 +65,19 @@ desk, it doesn't go on the page.
 
 ## Sofia's own marks
 img/hand/flower1-5.webp are cut from a photo of her own annotated page (the "Alice and Jean" draft, Sept 2026): pen flowers she drew in the margins. Use these instead of generated doodles.
+
+## Pinterest recipe, page by page (Dec 2026)
+
+Every main page is one object from her own boards, set on the same crumpled paper, with her handwriting font (Sofia Hand) for the notes.
+
+| Page | Pin it comes from | Object |
+|---|---|---|
+| Title | hackprinceton: "My Recent Favs" | a record with five sleeves and a tracklist |
+| Research | hackprinceton: "Books & Moods" | book covers joined by a purple string, dates and asides in her hand |
+| About | grokathon: "Typical Combo" lunch tray | a steel tray of her parts, honors as a cafeteria receipt, a letter, a menu |
+| Contact | grokathon board idea: pink rotary phone | a dial whose holes 1, 2, 3 dial email, LinkedIn, GitHub |
+| The lab | grokathon: the shoebox on gingham | a kraft box of polaroids on a gingham cloth |
+| Projects | (kept) the pool hall and card room | header now matches the paper pages |
+
+Shared pieces live in `paper.css`: the name (SOFIA in Garamond + Grimm in Pinyon), the numbered handwritten menu, the paper background, tape, footer.
+Type: EB Garamond for titles and body, Pinyon Script for one accent per page, Jost only for tiny labels, Sofia Hand for anything a person would write by hand.
