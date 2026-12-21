@@ -72,16 +72,37 @@
 .games{margin:0 0 50px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .tabs button{all:unset;cursor:pointer;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2);padding:8px 14px 9px;font:400 22px/1 var(--hand);letter-spacing:-.02em}
-.tabs button i{display:block;font:400 14px/1.2 var(--serif);font-style:italic;color:var(--soft);margin-top:2px}
+.tabs{gap:16px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 16px 8px;border-radius:14px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+.tabs button svg{width:46px;height:46px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.tabs button span{font:400 20px/1 var(--hand)}
+.tabs button:hover{transform:translateY(-3px) rotate(-2deg)}
+.tabs button:hover svg{transform:rotate(-10deg) scale(1.08)}
+.tabs button[aria-selected="true"] svg{animation:tabwig 1.8s ease-in-out infinite}
+@keyframes tabwig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.tabs button[aria-selected="true"] svg{animation:none}}
 .tabs button[aria-selected="true"]{background:#f4b3c9;box-shadow:4px 5px 0 #1d1b1a}
 .tabs button[aria-selected="true"] i{color:#4a1631}
 .tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 .games .bench{margin:0}
 .games .bench[hidden]{display:none}
-.bench .goal{font:400 16px/1.35 var(--serif);background:#fbf2c9;border:2px dashed #1d1b1a;padding:6px 9px;margin:4px 0 8px}
-.bench .goal b{font:500 11px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;margin-right:.4em}
+.bench .goal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.bench .goal span{font:400 19px/1 var(--hand);letter-spacing:-.02em;background:#fbf2c9;border:2px solid #1d1b1a;border-radius:999px;padding:5px 11px 6px;box-shadow:2px 3px 0 #1d1b1a}
+.bench .goal span:nth-child(2){background:#d8ecf7;transform:rotate(1.5deg)}.bench .goal span:nth-child(3){background:#f6c3d6;transform:rotate(-1.5deg)}
+.bench .goal b{font:inherit}
+.bench h2{font-size:40px!important}
+.bench .note{font:400 20px/1.2 var(--hand)!important;letter-spacing:-.02em;color:#4a1631;min-height:1.3em!important}
+.bench .reads span{white-space:nowrap}
+.intro .tabs{margin:0 0 14px auto}
+.bench .reads{font:400 22px/1.2 var(--hand)!important;letter-spacing:-.02em}
+.bench .btns button{border:2px solid #1d1b1a;border-radius:999px;padding:6px 13px 7px;text-decoration:none!important;background:#fffdf8;box-shadow:2px 3px 0 #1d1b1a;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+.bench .btns button:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.bench .btns button:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #1d1b1a}
+.pol .cap{margin-top:10px}
 .bench .stars{color:#d9a400;letter-spacing:.1em;font-size:18px}
-#lens-c{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop2);background:#14173a;cursor:grab;touch-action:none;image-rendering:auto}
+#sling-c{width:100%;max-width:600px;margin:0 auto;height:auto;display:block;border:2.5px solid #1d1b1a;border-radius:18px;box-shadow:7px 8px 0 var(--pop2);background:#20265c;cursor:grab;touch-action:none}
+#sling-c:active{cursor:grabbing}
+.lvname{font-style:normal;color:#5d5852;font-size:.8em}
 #gel-s{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;overflow:visible}
 #gel-s .lane{cursor:pointer}
 .meter{height:14px;border:2px solid #1d1b1a;background:#fff;margin-top:8px}.meter i{display:block;height:100%;width:0;background:#f6d36b;transition:width .2s}
@@ -105,20 +126,19 @@
 <main id="main">
 <div class="intro">
   <h1 class="ttl">THE LAB<i>side quests</i></h1>
-  <p>Three experiments to run, one each from chemistry, astrophysics and biology, then a box of side quests, including the first versions of this site. The serious work lives in <a href="/research">research</a> and <a href="/projects">projects</a>.</p>
+  <div class="tabs" role="tablist" aria-label="Experiments">
+    <button type="button" role="tab" aria-selected="true" data-tab="chem" aria-label="chemistry: distil it"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 5h10M17 5v11L8 32a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-9-16V5" fill="#fffdf8" stroke="#1d1b1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 27h18l3 5a3 3 0 0 1-3 4H11a3 3 0 0 1-3-4z" fill="#ef7fb4" stroke="#1d1b1a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="31" r="1.6" fill="#fff"/><circle cx="23" cy="29" r="1.1" fill="#fff"/></svg><span>distil</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="astro" aria-label="astrophysics: gravity slingshot"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 33C9 20 20 12 33 9" fill="none" stroke="#1d1b1a" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/><circle cx="22" cy="24" r="9" fill="#f4b3c9" stroke="#1d1b1a" stroke-width="2.4"/><path d="M33 4l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.8-3.3 1.8.8-3.6L27.8 7.8l3.6-.4z" fill="#f6d36b" stroke="#1d1b1a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="31" r="3.4" fill="#ef7fb4" stroke="#1d1b1a" stroke-width="1.8"/></svg><span>slingshot</span></button>
+    <button type="button" role="tab" aria-selected="false" data-tab="bio" aria-label="biology: run a gel"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="28" height="30" rx="2" fill="#d8ecf7" stroke="#1d1b1a" stroke-width="2.4"/><path d="M11 10h5M18 10h5M25 10h4" stroke="#1d1b1a" stroke-width="2.4" stroke-linecap="round"/><path d="M11 18h5M18 22h5M25 15h4M11 27h5M25 26h4" stroke="#2a4fa8" stroke-width="2.6" stroke-linecap="round"/><path d="M18 29h5" stroke="#ef7fb4" stroke-width="2.8" stroke-linecap="round"/></svg><span>gel</span></button>
+  </div>
 </div>
 <div class="games" id="games">
-  <div class="tabs" role="tablist" aria-label="Experiments">
-    <button type="button" role="tab" aria-selected="true" data-tab="chem">chemistry<i>distil it</i></button>
-    <button type="button" role="tab" aria-selected="false" data-tab="astro">astrophysics<i>make an Einstein ring</i></button>
-    <button type="button" role="tab" aria-selected="false" data-tab="bio">biology<i>run a gel</i></button>
-  </div>
 <section class="bench game" id="bench" data-game="chem" aria-labelledby="bench-h">
   <div class="art"></div>
   <div class="panel">
     <span class="tape" aria-hidden="true"></span>
-    <h2 id="bench-h">run a distillation</h2>
-    <p class="goal"><b>goal</b> collect 40 mL of ethyl acetate, 95% pure, in under 2 minutes.</p>
+    <h2 id="bench-h">distil it</h2>
+    <p class="goal" aria-label="goal: collect 40 mL of ethyl acetate, 95% pure, in under 2 minutes"><span>40 mL</span><span>95% pure</span><span>&lt; 2:00</span></p>
     <p class="note" id="bench-note" aria-live="polite">turn the heat up and watch the thermometer.</p>
     <label>heat <input type="range" id="heat" min="0" max="10" step="1" value="5"><span id="heat-v">5</span></label>
     <dl class="reads">
@@ -134,17 +154,15 @@
     </div>
   </div>
 </section>
-<section class="bench game" id="lens" data-game="astro" aria-labelledby="lens-h" hidden>
-  <div class="art"><canvas id="lens-c" width="520" height="420" aria-label="A lensing galaxy in the middle and a blue galaxy behind it that you drag. Line them up to bend its light into a ring."></canvas></div>
+<section class="bench game" id="sling" data-game="astro" aria-labelledby="sling-h" hidden>
+  <div class="art"><canvas id="sling-c" width="560" height="420" aria-label="A comet, a few planets and a star. Pull the comet back and let it go so gravity bends its path into the star. Keyboard: arrows aim, space launches."></canvas></div>
   <div class="panel">
     <span class="tape" aria-hidden="true"></span>
-    <h2 id="lens-h">make an Einstein ring</h2>
-    <p class="goal"><b>goal</b> drag the little blue galaxy until the yellow one bends its light into a ring, at least 95% closed.</p>
-    <p class="note" id="lens-note" aria-live="polite">drag the blue galaxy, or use the arrow keys.</p>
-    <label>lens mass <input type="range" id="lens-m" min="30" max="80" value="55"></label>
-    <dl class="reads"><b>RING</b><span><span id="lens-p">0%</span></span><b>TRIES</b><span id="lens-n">0</span></dl>
-    <div class="meter" aria-hidden="true"><i id="lens-bar"></i></div>
-    <div class="btns"><button type="button" id="lens-new">new galaxy</button></div>
+    <h2 id="sling-h">slingshot</h2>
+    <p class="goal" aria-label="goal: pull the comet back and let go so the planets' gravity bends it into the star"><span>pull back</span><span>let go</span><span>hit the star</span></p>
+    <p class="note" id="sling-note" aria-live="polite">pull the comet back and let go.</p>
+    <dl class="reads"><b>LEVEL</b><span><span id="sling-lv">1 / 4</span> <i id="sling-name" class="lvname"></i></span><b>SHOTS</b><span><span id="sling-n">0</span> <span class="stars" id="sling-stars"></span></span></dl>
+    <div class="btns"><button type="button" id="sling-again">reset</button><button type="button" id="sling-next" hidden>next level</button></div>
   </div>
 </section>
 <section class="bench game" id="gel" data-game="bio" aria-labelledby="gel-h" hidden>
@@ -152,7 +170,7 @@
   <div class="panel">
     <span class="tape" aria-hidden="true"></span>
     <h2 id="gel-h">run a gel</h2>
-    <p class="goal"><b>goal</b> run the gel until the bands separate, then tap the sample lane that has a <b id="gel-t">300</b> bp band. don't run them off the end.</p>
+    <p class="goal" aria-label="goal: run the gel, then tap the sample lane with the target band, without running it off the end"><span>find <b id="gel-t">300</b> bp</span><span>don't run off</span></p>
     <p class="note" id="gel-note" aria-live="polite">hold run to switch the current on.</p>
     <dl class="reads"><b>VOLTAGE</b><span id="gel-v">off</span><b>RUN TIME</b><span id="gel-time">0 min</span><b>SCORE</b><span id="gel-score">0</span></dl>
     <div class="btns"><button type="button" id="gel-run">hold to run</button><button type="button" id="gel-new">new gel</button></div>
@@ -165,31 +183,31 @@
     <span class="lid" aria-hidden="true">the lab</span>
     <ul class="items">
     <li class="pol" style="--r:-4deg;--dx:0px;--dy:6px"><a href="/orbit" data-sfx-hover="paper">
-      <img src="/img/lab/orbit.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia's world</span><span class="d">The first homepage: five planets in orbit, one for each lab.</span></a></li>
+      <img src="/img/lab/orbit.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia's world</span></a></li>
     <li class="pol" style="--r:3deg;--dx:-10px;--dy:-8px"><a href="/research-globe" data-sfx-hover="paper">
-      <img src="/img/lab/research-globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the research globe</span><span class="d">Everywhere I've done research, pinned on a globe you can spin.</span></a></li>
+      <img src="/img/lab/research-globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the research globe</span></a></li>
     <li class="pol" style="--r:-2deg;--dx:8px;--dy:10px"><a href="/projects" data-sfx-hover="paper">
-      <img src="/img/lab/pool-hall.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the pool hall</span><span class="d">Break the rack and the projects come out as cards.</span></a></li>
+      <img src="/img/lab/pool-hall.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the pool hall</span></a></li>
     <li class="pol" style="--r:5deg;--dx:-6px;--dy:-4px"><a href="/letter" data-sfx-hover="paper">
-      <img src="/img/lab/letter.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">a letter for you</span><span class="d">A sealed letter in a garden. Break the seal to read it.</span></a></li>
+      <img src="/img/lab/letter.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">a letter for you</span></a></li>
     <li class="pol" style="--r:-3deg;--dx:12px;--dy:0px"><a href="/lab/cards" data-sfx-hover="paper">
-      <img src="/img/lab/cards.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the card catalog</span><span class="d">Everything I've worked on, one playing card each.</span></a></li>
+      <img src="/img/lab/cards.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the card catalog</span></a></li>
     <li class="pol" style="--r:2deg;--dx:-8px;--dy:12px"><a href="/lab/notes" data-sfx-hover="paper">
-      <img src="/img/lab/notes.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">notes</span><span class="d">A scrapbook hello: a name tag, a paper plane and a sky.</span></a></li>
+      <img src="/img/lab/notes.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">notes</span></a></li>
     <li class="pol" style="--r:-5deg;--dx:6px;--dy:-6px"><a href="/lab/skills" data-sfx-hover="paper">
-      <img src="/img/lab/skills.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">my orbit of languages</span><span class="d">The languages I speak and the ones I code in, as planets.</span></a></li>
+      <img src="/img/lab/skills.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">my orbit of languages</span></a></li>
     <li class="pol" style="--r:4deg;--dx:-12px;--dy:4px"><a href="/lab/wonderland" data-sfx-hover="paper">
-      <img src="/img/lab/wonderland.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">down the rabbit hole</span><span class="d">Turn the key and fall to where the works ended up.</span></a></li>
+      <img src="/img/lab/wonderland.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">down the rabbit hole</span></a></li>
     <li class="pol" style="--r:-1deg;--dx:4px;--dy:-10px"><a href="/lab/flipbook" data-sfx-hover="paper">
-      <img src="/img/lab/flipbook.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">flip book</span><span class="d">A six-page book that turns from every side.</span></a></li>
+      <img src="/img/lab/flipbook.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">flip book</span></a></li>
     <li class="pol" style="--r:3deg;--dx:-4px;--dy:8px"><a href="/lab/sofia-is" data-sfx-hover="paper">
-      <img src="/img/lab/sofia-is.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia is…</span><span class="d">Pick a word and I'll show you.</span></a></li>
+      <img src="/img/lab/sofia-is.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia is…</span></a></li>
     <li class="pol" style="--r:-4deg;--dx:10px;--dy:-4px"><a href="/lab/arts" data-sfx-hover="paper">
-      <img src="/img/lab/arts.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">arts</span><span class="d">A House Like Yours, my custom LEGO set, and paintings in 3D.</span></a></li>
+      <img src="/img/lab/arts.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">arts</span></a></li>
     <li class="pol" style="--r:2deg;--dx:-8px;--dy:6px"><a href="/lab/lace" data-sfx-hover="paper">
-      <img src="/img/lab/lace.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">tilt</span><span class="d">The whole site again, in lace, ribbons and pink.</span></a></li>
+      <img src="/img/lab/lace.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">tilt</span></a></li>
     <li class="pol" style="--r:-3deg;--dx:0px;--dy:-8px"><a href="/lab/globe" data-sfx-hover="paper">
-      <img src="/img/lab/globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">globe, first draft</span><span class="d">An even earlier research globe, kept for the airplane.</span></a></li>
+      <img src="/img/lab/globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">globe, first draft</span></a></li>
     </ul>
     <span class="happy" aria-hidden="true">handle with care</span>
   </section>
