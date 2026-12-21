@@ -32,7 +32,9 @@ body{background:#f3e7e1}
 .here kbd{font:500 11px/1 var(--label);border:1px solid #bbb;border-radius:3px;padding:2px 4px;margin-left:6px;color:var(--soft)}
 .hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;font:400 20px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);transition:opacity .6s;pointer-events:none;text-align:center}
 .hint.gone{opacity:0}
-.score{position:fixed;right:32px;top:84px;z-index:5;font:400 22px/1 var(--hand);letter-spacing:-.02em;background:#fbfaf3;padding:6px 12px 8px;transform:rotate(2deg);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.hud{position:fixed;right:32px;top:84px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hud p{font:400 21px/1 var(--hand);letter-spacing:-.02em;background:#fbfaf3;padding:6px 12px 8px;transform:rotate(2deg);box-shadow:0 4px 8px rgba(0,0,0,.2);white-space:pre}
+.hud p:nth-child(2){transform:rotate(-1.5deg)}
 .toast{position:fixed;left:50%;top:40%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:.3s;background:#f4c3d6;padding:10px 18px 12px;font:400 26px/1 var(--hand);letter-spacing:-.02em;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
 #stick{position:fixed;z-index:4;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px dashed rgba(29,27,26,.35);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -46,7 +48,7 @@ body{background:#f3e7e1}
 .nogl{display:none;position:fixed;inset:0;z-index:9;place-content:center;text-align:center;padding:30px}
 .no-gl .nogl{display:grid}
 .no-gl #world{display:none}
-@media (max-width:720px){.isa{left:18px;top:118px;font-size:24px}.isa b{font-size:21px}.score{right:16px;top:118px;font-size:18px}.here{bottom:22px;min-width:220px}.places{bottom:40px}}
+@media (max-width:720px){.isa{left:18px;top:118px;font-size:24px}.isa b{font-size:21px}.hud{right:12px;top:118px}.hud p{font-size:16px}.here{bottom:22px;min-width:220px}.places{bottom:40px}}
 </style>
 </head>
 <body>
@@ -64,7 +66,7 @@ body{background:#f3e7e1}
   </ul></nav>
 </header>
 <p class="isa" aria-live="polite">is a<b id="word">___</b></p>
-<p class="score" id="score" hidden>potted 0 of 15</p>
+<div class="hud"><p id="timer">roll through the black gate to start</p><p id="facts" hidden>facts 0 of 8</p><p id="score" hidden>potted 0 of 15</p></div>
 <div class="here" id="here" aria-live="polite"><span class="tape" aria-hidden="true"></span><h2 id="here-t"></h2><p id="here-n"></p><a id="here-a" href="/">open it<kbd>enter</kbd></a></div>
 <p class="hint" id="hint">roll to anything to open it</p>
 <p class="toast" id="toast" role="status"></p>

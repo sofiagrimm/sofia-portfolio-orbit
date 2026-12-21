@@ -417,6 +417,145 @@ function props() {
     .forEach(([n, x, z, r]) => flatPic('/img/stickers/' + n + '.webp', 1.5, x, z, r, 0.018));
 }
 
+
+// ---------- THE COURSE: gates in order, sweepers, bumpers, hurdles, facts to collect, a ghost of your best run ----------
+const GATES = [[-4.8, 0.4], [-9, -14], [0, -21.2], [9, -14.5], [24.5, -14], [23.5, 1], [7, 15.5], [0, 21.8], [-7.5, 15.5], [-20.5, 3]];
+const sweepers = [], bumpers = [], facts = [];
+const C = { on: false, next: 0, t: 0, lap: [], best: null, ghost: null, gi: 0 };
+try { C.best = JSON.parse(localStorage.getItem('sg_world_best') || 'null'); } catch (e) {}
+const gateMeshes = [];
+const pinkGlow = new THREE.MeshStandardMaterial({ color: 0xef8fb3, roughness: 0.35, emissive: 0xef6f9f, emissiveIntensity: 0.0 });
+function course() {
+  const postMat = mat(0xfbf7ee, 0.5);
+  GATES.forEach(([x, z], i) => {
+    const prev = GATES[(i - 1 + GATES.length) % GATES.length], next = GATES[(i + 1) % GATES.length];
+    const tx = i === 0 ? -1 : next[0] - prev[0], tz = i === 0 ? 0 : next[1] - prev[1], tl = Math.hypot(tx, tz);
+    const nx = -tz / tl, nz = tx / tl;              // across the path
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const W = 1.7, Hh = 2.2;
+    const m = i === 0 ? mat(0x1d1b1a, 0.5) : pinkGlow.clone();
+    [-1, 1].forEach((sgn) => {
+      const p = mesh(new THREE.CylinderGeometry(0.14, 0.16, Hh, 16), postMat); p.position.set(nx * W * sgn, Hh / 2, nz * W * sgn); g.add(p);
+      posts.push({ x: x + nx * W * sgn, z: z + nz * W * sgn, r: 0.16 });
+    });
+    const bar = mesh(new THREE.CylinderGeometry(0.11, 0.11, W * 2 + 0.3, 16), m);
+    bar.position.y = Hh; bar.rotation.z = Math.PI / 2; bar.rotation.y = Math.atan2(nz, -nx); g.add(bar);
+    const flag = mesh(new THREE.ConeGeometry(0.28, 0.6, 4), m); flag.position.y = Hh + 0.55; flag.rotation.x = Math.PI; g.add(flag);
+    scene.add(g); gateMeshes.push({ g, bar: m, x, z, nx, nz });
+    if (i === 0) paint('start / finish', '400 $ "Sofia Hand"', '#1d1b1a', 0.45, x - 0.4, z + 2.4, 0.02);
+  });
+  // sweepers: long pool cues spinning on a pivot
+  [[4.6, -19.2, 3.3, 1.3], [13.2, 18.4, 3.1, -1.5], [-15.2, 12.4, 3.2, 1.15]].forEach(([x, z, L, w]) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    const hub = mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.5, 20), mat(0x6b2a3a, 0.5)); hub.position.y = 0.25; g.add(hub);
+    const cue = new THREE.Group(); cue.position.y = 0.32; g.add(cue);
+    const shaft = mesh(new THREE.CylinderGeometry(0.07, 0.12, L * 2, 14), mat(0xe2c08f, 0.45)); shaft.rotation.z = Math.PI / 2; cue.add(shaft);
+    const tip = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.12, 12), mat(0x2a4fa8, 0.6)); tip.rotation.z = Math.PI / 2; tip.position.x = L; cue.add(tip);
+    const butt = mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.6, 14), mat(0x1d1b1a, 0.4)); butt.rotation.z = Math.PI / 2; butt.position.x = -L + 0.3; cue.add(butt);
+    sweepers.push({ x, z, L, w, a: Math.random() * 6, cue });
+  });
+  // bumpers: pink and springy
+  [[-6.2, -17.2], [-4.4, -19.6], [-3.4, -16.6]].forEach(([x, z]) => {
+    const b = mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.7, 28), new THREE.MeshStandardMaterial({ color: 0xf4b3c9, roughness: 0.3, emissive: 0xef6f9f, emissiveIntensity: 0 }));
+    b.position.set(x, 0.35, z); scene.add(b);
+    const ring = mesh(new THREE.TorusGeometry(0.66, 0.08, 10, 30), mat(0xfbf7ee, 0.4)); ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.72, z); scene.add(ring);
+    const p = { x, z, r: 0.7, bump: true, m: b, flash: 0 }; posts.push(p); bumpers.push(p);
+  });
+  // hurdles: hop over them (space, or the hop button)
+  [[23.8, -6.5, 1.9, 0.12], [-3.6, 18.9, 0.16, 1.9, 0.62]].forEach(([x, z, hw, hd, rot = 0]) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
+    const bar = mesh(new THREE.BoxGeometry(hw * 2, 0.16, hd * 2 > 0.4 ? 0.24 : hd * 2), new THREE.MeshStandardMaterial({ color: 0xc8333b, roughness: 0.5 }));
+    if (hd > hw) { bar.geometry = new THREE.BoxGeometry(0.24, 0.16, hd * 2); }
+    bar.position.y = 0.36; g.add(bar);
+    [-1, 1].forEach((sgn) => { const leg = mesh(new THREE.BoxGeometry(0.1, 0.36, 0.1), mat(0xfbf7ee)); if (hd > hw) leg.position.set(0, 0.18, sgn * hd); else leg.position.set(sgn * hw, 0.18, 0); g.add(leg); });
+    walls.push({ x, z, hw: hd > hw ? 0.3 : hw, hd: hd > hw ? hd : 0.3, hurdle: true });
+  });
+  paint('hop!', '400 $ "Sofia Hand"', '#c8333b', 0.55, 25.6, -6.4, 0);
+  paint('hop!', '400 $ "Sofia Hand"', '#c8333b', 0.55, -1.8, 20.4, 0);
+  // facts about her, as little spinning stickers
+  const FACTS = [
+    [-8.2, -8.8, 'grew up in Hong Kong'], [-1.4, -23.2, 'Yale, class of 2029'], [16.5, -16.2, 'trained CNNs at Fermilab'],
+    [24.6, -10.4, 'read all 420 Cushing case files'], [18.5, 4.2, 'Best Solo Hack at YHack'], [3.6, 19.2, 'speaks four languages'],
+    [-12.5, 16.8, 'designed a LEGO set: A House Like Yours'], [-19.2, -3.8, 'draws her own playing cards'],
+  ];
+  FACTS.forEach(([x, z, text]) => {
+    const t = canvasTex(256, 256, (g) => {
+      g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill();
+      g.strokeStyle = '#efa0c0'; g.lineWidth = 12; g.stroke();
+      g.fillStyle = '#4a1631'; g.font = '400 120px "Pinyon Script"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S', 128, 140);
+    });
+    const m = mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 32), [mat(0xefa0c0), new THREE.MeshStandardMaterial({ map: t, roughness: .5 }), new THREE.MeshStandardMaterial({ map: t, roughness: .5 })]);
+    m.rotation.x = Math.PI / 2; m.position.set(x, 1.1, z); scene.add(m);
+    facts.push({ x, z, text, m, got: false });
+  });
+  const ghostM = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 16), new THREE.MeshStandardMaterial({ color: 0xc9b6ff, transparent: true, opacity: 0.35, roughness: 0.3 }));
+  ghostM.visible = false; scene.add(ghostM); C.ghost = ghostM;
+  gateGlow();
+}
+function gateGlow() { gateMeshes.forEach((gm, i) => { if (i === 0) return; gm.bar.emissiveIntensity = (C.on && i === C.next) ? 0.9 : 0.0; gm.bar.color.set(C.on && i < C.next && i > 0 ? 0xbfb3c9 : 0xef8fb3); }); }
+const fmt = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
+let factsGot = 0;
+function crossed(gm, px, pz, x, z) {
+  // passed between the posts: we were on one side of the gate line and now on the other, within its width
+  const tx = gm.nz, tz = -gm.nx; // along the path
+  const s0 = (px - gm.x) * tx + (pz - gm.z) * tz, s1 = (x - gm.x) * tx + (z - gm.z) * tz;
+  const across = Math.abs((x - gm.x) * gm.nx + (z - gm.z) * gm.nz);
+  return s0 * s1 <= 0 && s0 !== s1 && across < 1.6;
+}
+let prevX = 0, prevZ = 0;
+function courseStep(dt) {
+  for (const sw of sweepers) sw.a += sw.w * dt;
+  if (C.on) { C.t += dt; C.rec = (C.rec || 0) + dt; if (C.rec >= 0.1) { C.rec = 0; C.lap.push([+cue.x.toFixed(2), +cue.z.toFixed(2)]); } }
+  const gm = gateMeshes[C.on ? C.next : 0];
+  if (gm && crossed(gm, prevX, prevZ, cue.x, cue.z)) {
+    if (!C.on) { C.on = true; C.next = 1; C.t = 0; C.lap = []; C.rec = 0; play('shuffle'); toast('go! through the pink gates'); C.gi = 0; }
+    else if (C.next === 0) { finish(); }
+    else { play('chip'); C.next = (C.next + 1) % GATES.length; }
+    gateGlow();
+  }
+  prevX = cue.x; prevZ = cue.z;
+  for (const f of facts) if (!f.got && Math.hypot(cue.x - f.x, cue.z - f.z) < 1.1) {
+    f.got = true; f.m.visible = false; factsGot++; play('done'); toast('Sofia ' + f.text);
+    $('facts').textContent = 'facts ' + factsGot + ' of ' + facts.length; $('facts').hidden = false;
+  }
+}
+function finish() {
+  C.on = false; const t = C.t;
+  const isBest = !C.best || t < C.best.t;
+  if (isBest) { C.best = { t, path: C.lap }; try { localStorage.setItem('sg_world_best', JSON.stringify(C.best)); } catch (e) {} }
+  toast(isBest ? 'new best: ' + fmt(t) + '!' : 'lap ' + fmt(t) + '. best is ' + fmt(C.best.t));
+  play(isBest ? 'done' : 'place'); C.next = 0; gateGlow();
+}
+function courseDraw(t0) {
+  for (const sw of sweepers) sw.cue.rotation.y = -sw.a;
+  for (const b of bumpers) { b.flash = Math.max(0, b.flash - 0.05); b.m.material.emissiveIntensity = b.flash; }
+  for (const f of facts) if (!f.got) { f.m.rotation.z = t0 * 2; f.m.position.y = 1.1 + Math.sin(t0 * 2 + f.x) * 0.15; }
+  gateMeshes.forEach((gm, i) => { if (C.on && i === C.next && i > 0) gm.g.position.y = Math.abs(Math.sin(t0 * 4)) * 0.15; else gm.g.position.y = 0; });
+  // ghost of the best lap
+  if (C.on && C.best && C.best.path.length) {
+    const k = Math.min(C.best.path.length - 1, C.t / 0.1), i = Math.floor(k), f = k - i, a = C.best.path[i], b = C.best.path[Math.min(i + 1, C.best.path.length - 1)];
+    C.ghost.visible = true; C.ghost.position.set(a[0] + (b[0] - a[0]) * f, 0.55, a[1] + (b[1] - a[1]) * f);
+  } else C.ghost.visible = false;
+  $('timer').textContent = (C.on ? fmt(C.t) : 'roll through the black gate to start') + (C.best ? '   best ' + fmt(C.best.t) : '');
+}
+// sweepers and springy bumpers in the physics
+function sweepHit(b) {
+  if (b.y > 0.6) return;
+  for (const sw of sweepers) {
+    const ex = Math.cos(sw.a), ez = Math.sin(sw.a);
+    const ax = sw.x - ex * sw.L, az = sw.z - ez * sw.L;
+    let t = ((b.x - ax) * ex + (b.z - az) * ez) / (2 * sw.L); t = Math.max(0, Math.min(1, t));
+    const cx = ax + ex * 2 * sw.L * t, cz = az + ez * 2 * sw.L * t;
+    const dx = b.x - cx, dz = b.z - cz, d = Math.hypot(dx, dz), m = b.r + 0.12;
+    if (d < m && d > 0) {
+      const nx = dx / d, nz = dz / d; b.x = cx + nx * m; b.z = cz + nz * m;
+      const lever = (t * 2 - 1) * sw.L, vx = -sw.w * lever * ez, vz = sw.w * lever * ex; // the bar's own speed there
+      const rel = (b.vx - vx) * nx + (b.vz - vz) * nz;
+      if (rel < 0) { b.vx -= 1.6 * rel * nx; b.vz -= 1.6 * rel * nz; if (-rel > 2) play('shove'); }
+    }
+  }
+}
+
 // ---------- input ----------
 const keys = {};
 addEventListener('keydown', (e) => {
@@ -446,7 +585,7 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('dblclick', hop);
 $('hop') && $('hop').addEventListener('click', hop);
 
-function hop() { if (cue.y < 0.02) { cue.vy = 7.5; play('click'); } }
+function hop() { if (cue.y < 0.02) { cue.vy = 8.5; play('click'); } }
 function respawn() { cue.x = START.x; cue.z = START.z; cue.vx = cue.vz = 0; cue.y = 3; cue.vy = 0; }
 function play(n) { if (window.sfx) window.sfx.play(n); }
 
@@ -484,7 +623,8 @@ function step(dt) {
     if (Math.abs(b.x) > WORLD) { b.x = Math.sign(b.x) * WORLD; b.vx *= -0.6; }
     if (Math.abs(b.z) > WORLD) { b.z = Math.sign(b.z) * WORLD; b.vz *= -0.6; }
     // walls (only when low enough to hit them)
-    if (b.y < 0.35) for (const w of walls) {
+    for (const w of walls) {
+      if (b.y > (w.hurdle ? 0.3 : 0.35)) continue;
       const cx = Math.max(w.x - w.hw, Math.min(b.x, w.x + w.hw)), cz = Math.max(w.z - w.hd, Math.min(b.z, w.z + w.hd));
       let dx = b.x - cx, dz = b.z - cz, d = Math.hypot(dx, dz);
       if (d < b.r) {
@@ -499,8 +639,9 @@ function step(dt) {
     }
     for (const p of posts) {
       const dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz), m = b.r + p.r;
-      if (d < m && d > 0) { const nx = dx / d, nz = dz / d; b.x = p.x + nx * m; b.z = p.z + nz * m; const vn = b.vx * nx + b.vz * nz; if (vn < 0) { b.vx -= 1.7 * vn * nx; b.vz -= 1.7 * vn * nz; if (-vn > 2) play('chip'); } }
+      if (d < m && d > 0 && b.y < 0.8) { const nx = dx / d, nz = dz / d; b.x = p.x + nx * m; b.z = p.z + nz * m; const vn = b.vx * nx + b.vz * nz; if (vn < 0) { b.vx -= 1.7 * vn * nx; b.vz -= 1.7 * vn * nz; if (p.bump) { b.vx += nx * 7; b.vz += nz * 7; p.flash = 1; play('chip'); } else if (-vn > 2) play('chip'); } }
     }
+    sweepHit(b);
     // pockets
     if (onFelt || (Math.abs(b.x - TABLE.x) < TABLE.hw + 0.6 && Math.abs(b.z - TABLE.z) < TABLE.hd + 0.6)) for (const p of pockets) {
       if (Math.hypot(b.x - p.x, b.z - p.z) < 0.62 && (b.ball || b.player)) {
@@ -560,6 +701,7 @@ function frame(now) {
   const STEP = 1 / 120; let n = 0;
   while (acc >= STEP && n < 8) { step(STEP); acc -= STEP; n++; }
   sync(dt);
+  courseStep(dt); courseDraw(t0);
   if (record && !still) record.rotation.y += dt * 0.35;
   if (dialRing && !still) dialRing.rotation.y = Math.sin(t0 * 0.5) * 0.06;
   // camera follows with a little look-ahead
@@ -588,7 +730,7 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 // ---------- build once the fonts are in, so the painted words use them ----------
 (async function () {
   try { await Promise.race([Promise.all(['400 40px "EB Garamond"', 'italic 400 40px "EB Garamond"', '400 40px "Pinyon Script"', '400 40px "Sofia Hand"', '500 40px Jost', '700 40px Jost'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]); } catch (e) {}
-  start(); projects(); crossword(); about(); lab(); contact(); props(); await research();
+  start(); projects(); crossword(); about(); lab(); contact(); props(); course(); await research();
   camera.position.set(cue.x + CAM.x, CAM.y + 6, cue.z + CAM.z + 6);
   document.documentElement.classList.add('ready');
   requestAnimationFrame(frame);
