@@ -89,7 +89,7 @@
     let dl = to[0] - from[0]; dl = ((dl + 540) % 360) - 180; to[0] = from[0] + dl;
     const t0 = performance.now(), dur = still ? 1 : 900;
     anim = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       rot = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e, 0]; proj.rotate(rot); draw();
       if (k >= 1) { anim = null; fly(r); }
     };
@@ -106,9 +106,9 @@
     if (anim) anim(now);
     else if (!drag && !flight && !still && sel < 0) { idle += 1; if (idle > 30) { rot = [rot[0] + 0.12, rot[1], 0]; proj.rotate(rot); draw(); } }
     if (flight) {
-      const k = Math.min(1, (now - flight.t0) / flight.dur), c = flight.r.line.coordinates, f = k * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f));
+      const k = Math.max(0, Math.min(1, (now - flight.t0) / flight.dur)), c = flight.r.line.coordinates, f = k * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f));
       const a = c[i], b = c[i + 1], ll = [a[0] + (b[0] - a[0]) * (f - i), a[1] + (b[1] - a[1]) * (f - i)];
-      const p = proj(ll), q = proj(b), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+      const p = proj(ll) || [0, 0], q = proj(b) || p, ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
       const lift = Math.sin(k * Math.PI) * 18;
       plane.setAttribute('transform', `translate(${p[0]} ${p[1] - lift}) rotate(${ang}) scale(${flight.r.j.mode === 'drive' ? 0.8 : 1.15})`);
       plane.style.opacity = visible(ll) ? 1 : 0;
