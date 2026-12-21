@@ -37,7 +37,14 @@ function cookies(req) {
 
 function gatePage(wrong) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>under construction | Sofia Grimm</title><meta name="robots" content="noindex">
+<title>Sofia Grimm</title><meta name="robots" content="noindex">
+<meta name="description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+<meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Yale student in Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics. Research in neurodegeneration, the history of medicine, and biomedical engineering.">
+<meta property="og:url" content="https://www.sofiagrimm.com/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300;400;500;600&family=Reenie+Beanie&display=swap">
 <style>
@@ -98,9 +105,62 @@ async function getArt(key) {
   return b;
 }
 function serveArt(key, res) {
-  if (!ART[key]) return send(res, 404, 'not found');
+  if (!ART[key]) return notFound(res);
   getArt(key).then(b => { res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Content-Length': b.length, 'Cache-Control': 'private, max-age=604800', 'X-Robots-Tag': 'noindex' }); res.end(b); },
     () => send(res, 502, 'could not fetch the painting', { 'Content-Type': 'text/plain' }));
+}
+
+const PUBLIC = new Set(['/og.jpg', '/favicon.svg']);
+const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return false; } };
+
+function notFoundPage() {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lost in space | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Inter:wght@400;500&family=Reenie+Beanie&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+  body{display:grid;place-items:center;padding:24px;color:#dfe7ff;font-family:Inter,system-ui,sans-serif;text-align:center;
+    background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff8 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 33% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff8 50%,transparent 51%),
+      radial-gradient(1px 1px at 60% 40%,#fff6 50%,transparent 51%),#0b1633}
+  .code{font-family:'Reenie Beanie',cursive;font-size:30px;color:#f3b6c8}
+  h1{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:6px 0 14px}
+  p{color:#b9c6ea;font-size:16px;line-height:1.6;max-width:30em;margin:0 auto}
+  nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
+  nav a{font-family:'Reenie Beanie',cursive;font-size:28px;color:#dfe7ff;text-decoration:none}
+  nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+</style></head><body><main>
+  <div class="code">404</div>
+  <h1>this page drifted out of orbit</h1>
+  <p>Nothing lives at this address. Try one of these instead:</p>
+  <nav aria-label="Site"><a href="/">./home</a><a href="/about">./about</a><a href="/research">./research</a><a href="/projects">./projects</a><a href="/lab/">./lab</a><a href="/contact">./contact</a></nav>
+</main></body></html>`;
+}
+const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });
+
+function serveFile(file, req, res) {
+  file = path.normalize(file);
+  if (!file.startsWith(ROOT) || BLOCKED.has(path.basename(file)) || path.basename(file).startsWith('.')) return notFound(res);
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return notFound(res);
+    const ext = path.extname(file).toLowerCase(), type = TYPES[ext] || 'application/octet-stream';
+    // a cheap fingerprint so browsers can ask "has this changed?" and get a tiny 304 back
+    const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
+    const headers = { 'Content-Type': type, 'ETag': etag, 'X-Robots-Tag': 'noindex', 'Vary': 'Accept-Encoding',
+      // pages and scripts check back every time (so edits show up), pictures are reused for an hour
+      'Cache-Control': /\.(html|js|css|md|txt|json)$/.test(ext) ? 'private, no-cache' : 'private, max-age=3600' };
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
+    // text is gzipped (a page like projects.html shrinks to about a quarter), kept in memory until it changes
+    const textual = /^(text\/|application\/json|image\/svg)/.test(type) || ext === '.js';
+    if (textual && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      const hit = GZ.get(file);
+      const out = buf => { headers['Content-Encoding'] = 'gzip'; headers['Content-Length'] = buf.length; res.writeHead(200, headers); res.end(buf); };
+      if (hit && hit.etag === etag) return out(hit.buf);
+      return fs.readFile(file, (e, data) => { if (e) return res.end(); const buf = zlib.gzipSync(data, { level: 9 }); GZ.set(file, { etag, buf }); out(buf); });
+    }
+    headers['Content-Length'] = st.size; res.writeHead(200, headers);
+    fs.createReadStream(file).pipe(res);
+  });
 }
 
 http.createServer((req, res) => {
@@ -118,6 +178,10 @@ http.createServer((req, res) => {
     return;
   }
 
+  // the link-preview picture and the tab icon are public, so a shared link shows a card
+  // even while the rest of the site is behind the password
+  if (PUBLIC.has(url.pathname)) return serveFile(path.join(ROOT, url.pathname), req, res);
+
   const ok = safeEqual(cookies(req)[COOKIE] || '', TOKEN);
   if (!ok) return send(res, 401, gatePage(false), { 'Content-Type': 'text/html; charset=utf-8' });
 
@@ -127,29 +191,14 @@ http.createServer((req, res) => {
   const art = /^\/lab\/art\/([a-z]+)\.jpg$/.exec(url.pathname);
   if (art) return serveArt(art[1], res);
 
-  // serve the site
-  let p = decodeURIComponent(url.pathname);
-  if (p.endsWith('/')) p += 'index.html';
-  const file = path.normalize(path.join(ROOT, p));
-  if (!file.startsWith(ROOT) || BLOCKED.has(path.basename(file)) || path.basename(file).startsWith('.')) return send(res, 404, 'not found');
-  fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) return send(res, 404, 'not found', { 'Content-Type': 'text/plain' });
-    const ext = path.extname(file).toLowerCase(), type = TYPES[ext] || 'application/octet-stream';
-    // a cheap fingerprint so browsers can ask "has this changed?" and get a tiny 304 back
-    const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
-    const headers = { 'Content-Type': type, 'ETag': etag, 'X-Robots-Tag': 'noindex', 'Vary': 'Accept-Encoding',
-      // pages and scripts check back every time (so edits show up), pictures are reused for an hour
-      'Cache-Control': /\.(html|js|css|md|txt|json)$/.test(ext) ? 'private, no-cache' : 'private, max-age=3600' };
-    if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
-    // text is gzipped (a page like projects.html shrinks to about a quarter), kept in memory until it changes
-    const textual = /^(text\/|application\/json|image\/svg)/.test(type) || ext === '.js';
-    if (textual && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
-      const hit = GZ.get(file);
-      const send = buf => { headers['Content-Encoding'] = 'gzip'; headers['Content-Length'] = buf.length; res.writeHead(200, headers); res.end(buf); };
-      if (hit && hit.etag === etag) return send(hit.buf);
-      return fs.readFile(file, (e, data) => { if (e) return res.end(); const buf = zlib.gzipSync(data, { level: 9 }); GZ.set(file, { etag, buf }); send(buf); });
-    }
-    headers['Content-Length'] = st.size; res.writeHead(200, headers);
-    fs.createReadStream(file).pipe(res);
-  });
+  // serve the site. Clean addresses work too: /about finds about.html, /lab finds lab/index.html.
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch (e) { return notFound(res); }
+  const base = path.normalize(path.join(ROOT, p));
+  if (!base.startsWith(ROOT)) return notFound(res);
+  if (!p.endsWith('/') && !path.extname(p)) {
+    if (isFile(base + '.html')) return serveFile(base + '.html', req, res);
+    if (isFile(path.join(base, 'index.html'))) return send(res, 301, '', { Location: p + '/' + url.search });
+  }
+  serveFile(p.endsWith('/') ? path.join(base, 'index.html') : base, req, res);
 }).listen(PORT, () => console.log('listening on ' + PORT));
