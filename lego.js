@@ -234,7 +234,7 @@ function start() {
   function need() { dirty = true; }
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); need();
+    renderer.setSize(w, h, false); camera.aspect = w / h; view.r = camera.aspect < 1.2 ? 30 + (1.2 - camera.aspect) * 34 : 30; camera.updateProjectionMatrix(); need();
   }
   new ResizeObserver(size).observe(canvas);
   let visible = true;
