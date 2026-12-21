@@ -4,108 +4,226 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Sofia Grimm</title>
-<meta name="description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
+<meta name="description" content="Sofia Grimm's research: neurodegeneration in the Higley Lab, the Harvey Cushing Brain Tumor Registry, biomedical engineering at Yale SEAS, and earlier work at Fermilab, Michigan State and Stanford.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-<meta property="og:title" content="Research | Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
+<meta property="og:title" content="Research | Sofia Grimm"><meta property="og:description" content="Neurodegeneration, the history of medicine, biomedical engineering, and earlier work at Fermilab, Michigan State and Stanford.">
 <meta property="og:url" content="https://www.sofiagrimm.com/research"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcdcda">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="/paper.css">
 <style>
+/* the board: covers pinned to paper, joined in order by one purple string */
+.board{position:relative;aspect-ratio:1320/1620;margin-top:-10px}
+.board>.ttl{position:absolute;left:0;top:10px;width:46%;font-size:clamp(54px,6.6vw,96px)}
+.board .lede{position:absolute;left:1%;top:calc(300/1620*100%);width:30%}
+.str{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.str path{fill:none;stroke:var(--string);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.str circle{fill:var(--string)}
 
-.spread{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;background:#fdfcf7;
-  box-shadow:0 0 0 7px #1a1a1a,0 0 0 9px #2a2a2a,0 34px 50px -18px rgba(20,10,4,.7)}
-.pg{position:relative;padding:44px 40px 60px 70px;
-  background-image:linear-gradient(90deg,transparent 52px,#e7a0a8 52px 53.5px,transparent 53.5px),
-    repeating-linear-gradient(transparent 0 31px,#c4d6ee 31px 32px);background-position:0 0,0 14px}
-.pg.l{box-shadow:inset -26px 0 30px -24px rgba(0,0,0,.35)}
-.pg.r{box-shadow:inset 26px 0 30px -24px rgba(0,0,0,.35)}
-h1{font:400 58px/64px var(--hand2);color:var(--navy);transform:rotate(-1.5deg);transform-origin:left}
-.lede{font:400 30px/32px var(--hand);color:var(--pencil);margin:0 0 32px}
-h2{font:400 34px/64px var(--hand);color:#b23a48;margin-top:10px}
-h2 u{text-decoration-thickness:2px;text-underline-offset:6px}
-.entry{position:relative;margin-bottom:32px}
-.entry h3{font:400 26px/32px var(--hand2);color:var(--navy)}
-.entry .meta{font:400 14px/32px var(--typed);color:var(--pencil)}
-.entry::after{content:"";display:block;clear:both}
-.entry p{font-size:16px;line-height:32px}
-.taped{float:right;width:74px;margin:2px -4px 10px 18px;border-radius:5px;transform:rotate(var(--r));box-shadow:0 4px 8px rgba(0,0,0,.25)}
-.taped::before{content:""}
-.on-wood.aside{margin-top:44px;transform:rotate(-1deg)}
-@media (max-width:900px){.spread{grid-template-columns:1fr}.pg.l,.pg.r{box-shadow:none}.pg{padding:36px 22px 48px 58px}.pg.l{border-bottom:2px dashed #d8d2c4}h1{font-size:46px}}
+.bk{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);width:calc(200/1320*100%);
+  transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.2,1);z-index:2}
+.bk button{all:unset;display:block;width:100%;cursor:pointer;background:#fbfaf6;padding:6% 6% 0;
+  box-shadow:0 1px 2px rgba(0,0,0,.22),0 18px 26px -14px rgba(0,0,0,.55)}
+.bk:hover,.bk:focus-within{transform:rotate(0deg) translateY(-8px);z-index:4}
+.bk button:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+.bk .cap{display:block;text-align:center;font:400 clamp(13px,1.35vw,19px)/1 var(--hand);letter-spacing:-.02em;color:var(--soft);padding:.7em 0 .75em}
 
+/* each cover is its own little book jacket */
+.cv{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;container-type:inline-size}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .t{position:absolute;z-index:2}
+
+.c-higley img{object-position:62% 50%;filter:saturate(.85)}
+.c-higley::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,34,74,.1) 40%,rgba(26,34,74,.78))}
+.c-higley .t{left:7%;right:7%;bottom:6%;font:400 17cqi/.95 var(--script);color:#fff}
+.c-higley .t small{display:block;font:500 6.5cqi/1 var(--label);letter-spacing:.14em;margin-top:6%;color:#c9d2f4}
+
+.c-cushing{background:#6c1b2b}
+.c-cushing img{inset:auto 8% 6% 8%;width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.c-cushing .t{left:0;right:0;top:8%;text-align:center;font:italic 400 13cqi/1 var(--serif);color:#e9cf9b}
+.c-cushing .t small{display:block;font:400 8cqi/1.2 var(--hand);color:#f3dfb6;margin-top:5%;font-style:normal}
+
+.c-pcdd img{object-position:58% 30%}
+.c-pcdd .t{left:0;right:0;bottom:9%;background:#f4c3d6;padding:4% 7% 5%;font:700 10.5cqi/1 var(--label);letter-spacing:-.01em;color:#1d1b1a;transform:rotate(-3deg) scale(1.06)}
+.c-pcdd .t small{display:block;font:400 6.5cqi/1.1 var(--serif);font-style:italic;margin-top:3%}
+
+.c-fermi img{filter:grayscale(1) contrast(1.1) brightness(.55)}
+.c-fermi .ring{position:absolute;z-index:1;left:22%;top:20%;width:56%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff6d6 0 6%,rgba(255,246,214,0) 13%,rgba(255,246,214,0) 56%,rgba(255,214,150,.95) 61%,rgba(255,246,214,.55) 66%,rgba(255,246,214,0) 72%)}
+.c-fermi .t{left:0;right:0;bottom:7%;text-align:center;font:400 12cqi/1 var(--serif);color:#fff;letter-spacing:.02em}
+.c-fermi .t small{display:block;font:500 6cqi/1 var(--label);letter-spacing:.16em;margin-top:5%;color:#ffd9a0}
+
+.c-sun img{filter:contrast(1.05) brightness(.8)}
+.c-sun::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,20,.82) 0 34%,rgba(20,24,20,0) 60%)}
+.c-sun .t{z-index:3;left:8%;right:8%;top:8%;font:400 13cqi/1.02 var(--hand);color:#f5f3ea;letter-spacing:-.02em;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.c-sun .t small{display:block;font-size:.6em;margin-top:6%;color:#cfe0c2}
+
+.c-stanx{background:#f2d64b}
+.c-stanx .gfp{position:absolute;left:18%;top:30%;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b9ff7a 0 18%,#3fcf4a 36%,rgba(30,140,40,.25) 62%,rgba(30,140,40,0) 72%)}
+.c-stanx .t{left:8%;right:8%;top:7%;font:500 16cqi/.92 var(--serif);color:#1d1b1a}
+.c-stanx .t small{display:block;font:italic 400 9cqi/1 var(--serif);margin-top:4%}
+.c-stanx .b{position:absolute;left:8%;bottom:7%;font:500 6cqi/1 var(--label);letter-spacing:.12em;color:#1d1b1a}
+
+.c-ccir{background:#f3ede0}
+.c-ccir svg{position:absolute;left:0;top:22%;width:100%;height:62%}
+.c-ccir .t{left:8%;right:8%;top:6%;font:700 10cqi/1 var(--label);color:#1d1b1a}
+.c-ccir .t small{display:block;font:400 7.5cqi/1.1 var(--serif);font-style:italic;color:#5d5852;margin-top:3%}
+.c-ccir .b{position:absolute;left:8%;bottom:6%;font:400 9cqi/1 var(--hand);color:#b23a48}
+
+.c-sev{background:
+  radial-gradient(circle at 50% 50%,#f6f1e2 0 18%,transparent 19%) 0 0/25% 18.75%,
+  conic-gradient(from 45deg,#1f4f9c 0 25%,#f6f1e2 0 50%,#1f4f9c 0 75%,#f6f1e2 0) 0 0/25% 18.75%}
+.c-sev .t{left:12%;right:12%;top:34%;background:#fbf7ec;padding:9% 6%;text-align:center;font:400 11cqi/1.02 var(--serif);color:#1f4f9c;box-shadow:0 0 0 2px #1f4f9c inset,0 0 0 5px #fbf7ec inset}
+.c-sev .t small{display:block;font:400 8cqi/1 var(--hand);color:#b23a48;margin-top:6%}
+
+/* the handwritten notes around the covers */
+.hn{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);transform:rotate(var(--r,0deg));
+  font:400 clamp(14px,1.6vw,22px)/1.15 var(--hand);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.hn.big{font-size:clamp(20px,2.6vw,36px);color:var(--plum)}
+.fl{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);width:calc(var(--w)/1320*100%);transform:rotate(var(--r,0deg));mix-blend-mode:multiply;opacity:.9}
+.board .tape{z-index:5}
+.globe{position:absolute;left:calc(860/1320*100%);top:calc(1660/1620*100%)}
+.globe a{text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* the index card that opens from a cover */
+dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(560px,92vw);overflow:visible}
+dialog::backdrop{background:rgba(29,27,26,.35)}
+.card{position:relative;background:#fffdf8;padding:40px 36px 30px;transform:rotate(-1deg);
+  background-image:linear-gradient(transparent 0 66px,#e7a0a8 66px 67.5px,transparent 67.5px),repeating-linear-gradient(transparent 0 29px,#c9d8ee 29px 30px);
+  background-position:0 0,0 8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.card .tape{left:42%;top:-14px}
+.card h2{font:500 30px/36px var(--serif);margin-bottom:8px}
+.card .where{font:400 21px/30px var(--hand);letter-spacing:-.02em;color:var(--soft)}
+.card p:not(.where){font-size:17px;line-height:30px;margin-top:0}
+.card .x{all:unset;cursor:pointer;position:absolute;right:16px;top:12px;font:400 20px/1 var(--hand);color:var(--plum);padding:4px 6px}
+.card .x:focus-visible{outline:2px solid var(--plum)}
+
+@media (max-width:760px){
+  .board{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;padding-bottom:20px}
+  .board>.ttl,.board .lede{position:static;width:auto;grid-column:1/-1}
+  .str,.hn,.fl,.board>.tape{display:none}
+  .bk{position:relative;left:auto;top:auto;width:auto}
+  .bk .cap{font-size:16px}
+  .hn.keep{display:block;position:static;grid-column:1/-1;white-space:normal;transform:none;font-size:24px;margin-top:10px}
+  .globe{position:static;grid-column:1/-1}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
-  <a class="dymo" href="index.html" aria-label="Sofia Grimm, back to the desk">SOFIA GRIMM</a>
-  <nav class="tapes" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html" aria-current="page">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
+  <a class="name" href="/" aria-label="Sofia Grimm, back to the title page">SOFIA<i>Grimm</i></a>
+  <nav aria-label="Site"><ul class="trk">
+    <li><a href="/research" aria-current="page" data-sfx-hover="paper"><b>01</b>research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper"><b>02</b>projects</a></li>
+    <li><a href="/crossword" data-sfx-hover="paper"><b>03</b>crossword</a></li>
+    <li><a href="/about" data-sfx-hover="paper"><b>04</b>about</a></li>
+    <li><a href="/lab/" data-sfx-hover="paper"><b>05</b>the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper"><b>06</b>contact</a></li>
+  </ul></nav>
 </header>
 <main id="main">
-<div class="spread">
-  <div class="pg l">
-    <h1>Where I've explored.</h1>
-    <p class="lede">computational labs, wet labs, and one archive</p>
-    <h2><u>now, at Yale</u></h2>
-<article class="entry">
-  <img class="taped" src="img/table/cKspade.webp" alt="King of spades from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:5deg">
-  <h3>Higley Lab, Locus Coeruleus</h3>
-  <p class="meta">Neuroscience, Yale SOM. New Haven, CT.</p>
-  <p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</p>
-</article>
-<article class="entry">
-  <img class="taped" src="img/table/cJclub.webp" alt="Jack of clubs from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:-5deg">
-  <h3>Harvey Cushing Brain Tumor Registry</h3>
-  <p class="meta">History of Medicine, Yale. New Haven, CT.</p>
-  <p>Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p>
-</article>
-<article class="entry">
-  <img class="taped" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="370" height="520" loading="lazy" style="--r:5deg">
-  <h3>PCDD, Activated-Carbon Screening</h3>
-  <p class="meta">Biomedical Engineering, Yale SEAS. New Haven, CT.</p>
-  <p>Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p>
-</article>
+<section class="board" aria-labelledby="t">
+  <h1 class="ttl" id="t">RESEARCH<i>where I've been</i></h1>
+  <p class="lede note">wet labs, computational labs, and one archive. tap a cover to open it.</p>
+
+  <svg class="str" viewBox="0 0 1320 1620" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M790 52 C 880 120, 960 150, 1030 202 S 760 400, 660 442 S 330 520, 260 572 S 560 760, 620 832 S 960 700, 1060 772 S 480 1080, 360 1142 S 780 1180, 860 1232"/>
+    <circle cx="790" cy="52" r="8"/><circle cx="1030" cy="202" r="8"/><circle cx="660" cy="442" r="8"/><circle cx="260" cy="572" r="8"/>
+    <circle cx="620" cy="832" r="8"/><circle cx="1060" cy="772" r="8"/><circle cx="360" cy="1142" r="8"/><circle cx="860" cy="1232" r="8"/>
+  </svg>
+
+  <p class="hn big keep" style="--x:480;--y:330;--r:-4deg">now, at Yale</p>
+
+  <div class="bk" style="--x:690;--y:40;--r:-3deg">
+    <button type="button" data-open="higley" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-higley"><img src="/img/photos/lab-desk.webp" alt="" width="1200" height="900" loading="lazy"><span class="t">Locus Coeruleus<small>HIGLEY LAB</small></span></span>
+      <span class="cap">New Haven, now</span>
+    </button>
   </div>
-  <div class="pg r">
-    <h2><u>earlier</u></h2>
-<article class="entry">
-  <img class="taped" src="img/cards/card-7-spades.webp" alt="A cat looking through a telescope" width="370" height="520" loading="lazy" style="--r:-5deg">
-  <h3>Gravitational Lens CNN</h3>
-  <p class="meta">Astrophysics, Fermilab. Batavia, IL.</p>
-  <p>Generated 40,000-image benchmark datasets of double-source plane gravitational lenses &amp; Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.</p>
-</article>
-<article class="entry">
-  <img class="taped" src="img/table/cTdiamond.webp" alt="Ten of diamonds from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:5deg">
-  <h3>Sun Lab, Top-Down Proteomics</h3>
-  <p class="meta">Proteomics, Michigan State. East Lansing, MI.</p>
-  <p>Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.</p>
-</article>
-<article class="entry">
-  <img class="taped" src="img/table/c2club.webp" alt="Two of clubs from Sofia&#x27;s hand-drawn deck" width="370" height="520" loading="lazy" style="--r:-5deg">
-  <h3>Stan-X, Enhancer Trap Line</h3>
-  <p class="meta">Genetics, Stanford. Palo Alto, CA.</p>
-  <p>Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.</p>
-</article>
-<article class="entry">
-  <img class="taped" src="img/cards/card-8-diamonds.webp" alt="A cat driving a bus along a dotted route" width="370" height="520" loading="lazy" style="--r:5deg">
-  <h3>Cambridge Centre for International Research</h3>
-  <p class="meta">STEM Research, CCIR. Cambridge, UK.</p>
-  <p>Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.</p>
-</article>
-    <h2><u>clinical</u></h2>
-<article class="entry">
-  <img class="taped" src="img/cards/card-6-clubs-alt.webp" alt="A cat in a hat with a suitcase" width="370" height="520" loading="lazy" style="--r:-5deg">
-  <h3>Clínica Santa Isabel, Medical Shadowing</h3>
-  <p class="meta">Medical Shadowing, Clínica Santa Isabel. Sevilla, Spain.</p>
-  <p>Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.</p>
-</article>
+  <p class="hn" style="--x:930;--y:96;--r:5deg">confocal, IHC,<br>a lot of mice</p>
+
+  <div class="bk" style="--x:930;--y:190;--r:4deg">
+    <button type="button" data-open="cushing" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-cushing"><img src="/img/desk/case-files.webp" alt="" width="541" height="418" loading="lazy"><span class="t">The Cushing<br>Registry<small>420 case files</small></span></span>
+      <span class="cap">New Haven, now</span>
+    </button>
   </div>
-</div>
-<p class="on-wood aside">the spinning globe version is in <a href="research-globe.html">the lab</a>.</p>
+  <p class="hn" style="--x:1000;--y:530;--r:-3deg">I read every one.</p>
+
+  <div class="bk" style="--x:560;--y:430;--r:-2deg">
+    <button type="button" data-open="pcdd" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-pcdd"><img src="/img/photos/pipette.webp" alt="" width="900" height="1200" loading="lazy"><span class="t">Activated Carbon<small>a drug deactivation device</small></span></span>
+      <span class="cap">Yale SEAS, now</span>
+    </button>
+  </div>
+  <p class="hn" style="--x:370;--y:470;--r:-6deg">14 carbons,<br>5 suppliers</p>
+  <p class="hn big keep" style="--x:840;--y:560;--r:3deg">earlier</p>
+
+  <div class="bk" style="--x:160;--y:560;--r:3deg">
+    <button type="button" data-open="fermi" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-fermi"><img src="/img/photos/atrium.webp" alt="" width="900" height="1200" loading="lazy"><span class="ring"></span><span class="t">Einstein Rings<small>FERMILAB</small></span></span>
+      <span class="cap">Batavia, IL, 2023</span>
+    </button>
+  </div>
+  <p class="hn" style="--x:40;--y:900;--r:-4deg">40,000 lenses,<br>zero telescopes</p>
+
+  <div class="bk" style="--x:520;--y:820;--r:-4deg">
+    <button type="button" data-open="sun" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-sun"><img src="/img/photos/chalkboard.webp" alt="" width="1200" height="900" loading="lazy"><span class="t">top-down proteomics<small>Sun Lab</small></span></span>
+      <span class="cap">East Lansing, MI</span>
+    </button>
+  </div>
+  <p class="hn" style="--x:760;--y:1010;--r:4deg">30x more<br>sample in</p>
+
+  <div class="bk" style="--x:960;--y:760;--r:2deg">
+    <button type="button" data-open="stanx" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-stanx"><span class="gfp"></span><span class="t">Enhancer Trap<small>in Drosophila</small></span><span class="b">STAN-X</span></span>
+      <span class="cap">Palo Alto, CA</span>
+    </button>
+  </div>
+  <p class="hn" style="--x:1010;--y:1100;--r:-3deg">now living in<br>Bloomington</p>
+
+  <div class="bk" style="--x:260;--y:1130;--r:-3deg">
+    <button type="button" data-open="ccir" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-ccir">
+        <span class="t">Low-Emission Routes<small>a model in Julia</small></span>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M14 132 L 58 132 L 58 84 L 110 84 L 110 40 L 186 40" fill="none" stroke="#b23a48" stroke-width="5" stroke-linejoin="round"/><path d="M14 60 L 80 60 L 80 120 L 186 120" fill="none" stroke="#1f4f9c" stroke-width="5" stroke-linejoin="round" stroke-dasharray="1 0"/><g fill="#fff" stroke="#1d1b1a" stroke-width="3"><circle cx="14" cy="132" r="6"/><circle cx="58" cy="108" r="6"/><circle cx="110" cy="62" r="6"/><circle cx="186" cy="40" r="6"/><circle cx="80" cy="84" r="7"/><circle cx="186" cy="120" r="6"/><circle cx="14" cy="60" r="6"/></g></svg>
+        <span class="b">CCIR</span>
+      </span>
+      <span class="cap">Cambridge, UK, 2023</span>
+    </button>
+  </div>
+
+  <div class="bk" style="--x:760;--y:1220;--r:4deg">
+    <button type="button" data-open="sevilla" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
+      <span class="cv c-sev"><span class="t">Clínica Santa Isabel<small>shadowing</small></span></span>
+      <span class="cap">Sevilla, Spain</span>
+    </button>
+  </div>
+  <p class="hn" style="--x:1000;--y:1340;--r:6deg">todo en español</p>
+
+  <img class="fl" src="/img/hand/flower3.webp" alt="" style="--x:1150;--y:40;--w:70;--r:8deg">
+  <img class="fl" src="/img/hand/flower1.webp" alt="" style="--x:120;--y:1000;--w:60;--r:-10deg">
+  <img class="fl" src="/img/hand/flower4.webp" alt="" style="--x:560;--y:1400;--w:66;--r:6deg">
+  <span class="tape" style="left:62%;top:20%;--r:38deg" aria-hidden="true"></span>
+
+  <p class="hn globe keep" style="--x:860;--y:1560">the spinning globe version is in <a href="/research-globe">the lab</a></p>
+</section>
+
+<dialog id="card" aria-labelledby="card-h">
+  <div class="card"><span class="tape" aria-hidden="true"></span>
+    <button class="x" type="button" data-sfx-click="paperdown">close</button>
+    <h2 id="card-h"></h2><p class="where"></p><p class="body"></p>
+  </div>
+</dialog>
+
+<noscript>
+  <section class="card" style="margin-top:30px"><h2>Higley Lab, Locus Coeruleus</h2><p class="where">Neuroscience, Yale School of Medicine</p><p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson's disease.</p></section>
+</noscript>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
@@ -113,6 +231,31 @@ h2 u{text-decoration-thickness:2px;text-underline-offset:6px}
   <a href="https://github.com/sofiagrimm">github</a>
   <span>41.3083° N, 72.9279° W</span>
 </footer>
-<script src="gh.js"></script>
+<script>
+(function () {
+  var R = {
+    higley: ['Higley Lab, Locus Coeruleus', 'Neuroscience, Yale School of Medicine. New Haven, CT.', 'Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.'],
+    cushing: ['Harvey Cushing Brain Tumor Registry', 'History of Medicine, Yale. New Haven, CT.', 'Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.'],
+    pcdd: ['PCDD, Activated-Carbon Screening', 'Biomedical Engineering, Yale SEAS. New Haven, CT.', 'Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.'],
+    fermi: ['Gravitational Lens CNN', 'Astrophysics, Fermilab. Batavia, IL.', 'Generated 40,000-image benchmark datasets of double-source plane gravitational lenses and Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.'],
+    sun: ['Sun Lab, Top-Down Proteomics', 'Proteomics, Michigan State. East Lansing, MI.', 'Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.'],
+    stanx: ['Stan-X, Enhancer Trap Line', 'Genetics, Stanford. Palo Alto, CA.', 'Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.'],
+    ccir: ['Cambridge Centre for International Research', 'STEM Research, CCIR. Cambridge, UK.', 'Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.'],
+    sevilla: ['Clínica Santa Isabel, Medical Shadowing', 'Medical Shadowing. Sevilla, Spain.', 'Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.']
+  };
+  var d = document.getElementById('card'), h = d.querySelector('h2'), w = d.querySelector('.where'), b = d.querySelector('.body'), last;
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    var r = R[btn.getAttribute('data-open')]; btn.setAttribute('aria-label', 'Open: ' + r[0]);
+    btn.addEventListener('click', function () {
+      last = btn; h.textContent = r[0]; w.textContent = r[1]; b.textContent = r[2];
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    });
+  });
+  d.querySelector('.x').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  d.addEventListener('close', function () { if (last) last.focus(); });
+})();
+</script>
+<script src="/sfx.js"></script>
 </body>
 </html>
