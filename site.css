@@ -23,7 +23,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--drawer);color:var(--ink);font:17px/1.65 var(--serif);
   background-image:radial-gradient(rgba(28,34,50,.035) 1px,transparent 1px);background-size:5px 5px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--stamp);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:2px}
