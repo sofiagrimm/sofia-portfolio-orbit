@@ -11,10 +11,10 @@
     '.sgm-sheet{position:fixed;inset:0;z-index:1000;display:none;background:rgba(20,16,14,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
     '.sgm-sheet.open{display:block}' +
     '.sgm-panel{position:absolute;top:10px;right:10px;left:10px;max-height:calc(100% - 20px);overflow:auto;background:#fbf8f2;border-radius:18px;padding:14px 10px 10px;box-shadow:0 20px 50px rgba(0,0,0,.3)}' +
-    '.sgm-panel a{display:block;font:500 17px/1.2 Inter,Helvetica,Arial,sans-serif;color:#2b2724;text-decoration:none;padding:12px 14px;border-radius:10px}' +
+    '.sgm-panel a{display:block;font:400 24px/1.2 \'Sofia Hand\',\'EB Garamond\',serif;letter-spacing:-.02em;color:#2b2724;text-decoration:none;padding:12px 14px;border-radius:10px}' +
     '.sgm-panel a[aria-current],.sgm-panel a.active{background:#f6dbe6}' +
     '.sgm-panel a:focus-visible,.sgm-panel a:hover{background:#efe8dc;outline:none}' +
-    '.sgm-close{float:right;font:600 12px Inter,sans-serif;background:none;border:0;color:#6b625b;padding:8px 10px;cursor:pointer}' +
+    '.sgm-close{float:right;font:400 20px \'Sofia Hand\',serif;background:none;border:0;color:#6b625b;padding:8px 10px;cursor:pointer}' +
     '@media (max-width:760px){.sgm-hide{display:none !important}.sgm-btn{display:inline-block}}' +
     // immersive pages (the pool hall) ask for the folded menu at every size: <body data-menu="compact">
     '.sgm-always .sgm-hide{display:none !important}.sgm-always .sgm-btn{display:inline-block}';
@@ -34,7 +34,7 @@
   panel.appendChild(close);
   Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
     var c = document.createElement('a'); c.href = a.getAttribute('href');
-    c.textContent = a.textContent.replace(/^\.\//, '').replace(/^./, function (m) { return m.toUpperCase(); });
+    c.textContent = a.textContent.replace(/^\.\//, '');
     if (a.getAttribute('aria-current') || a.classList.contains('active')) c.setAttribute('aria-current', 'page');
     panel.appendChild(c);
   });

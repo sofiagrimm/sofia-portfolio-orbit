@@ -276,12 +276,10 @@
 </style>
 <style>
   /* the header speaks like Notes: handwritten, light blue, no pill */
-  body > nav .nav-name{font-family:'EB Garamond',Georgia,serif !important;font-style:normal !important;font-weight:400 !important;letter-spacing:0 !important;font-size:30px !important;color:#c9d6ff !important}
-  body > nav .nav-name::before{content:"./"}
-  body > nav .sgm-btn{font:400 26px/1 'EB Garamond',Georgia,serif;letter-spacing:0;color:#c9d6ff;background:none;border:0;box-shadow:none;padding:4px 2px}
-  body > nav .sgm-btn::before{content:"./"}
+  body > nav .nav-name{font-family:'EB Garamond',Georgia,serif !important;font-style:normal !important;font-weight:400 !important;letter-spacing:0 !important;font-size:32px !important;letter-spacing:.06em !important;color:#fbefe6 !important}
+  body > nav .sgm-btn{font:400 26px/1 'EB Garamond',Georgia,serif;letter-spacing:0;color:#fbefe6;background:none;border:0;box-shadow:none;padding:4px 2px}
   body > nav .sgm-btn:hover,body > nav .sgm-btn:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:4px;outline:none}
-  .sgm-panel a{font-family:'EB Garamond',Georgia,serif;font-size:26px}
+  .sgm-panel a{font-family:'Sofia Hand','EB Garamond',Georgia,serif;font-size:26px}
   .deck-label{color:#fff4c9 !important;text-shadow:0 0 18px rgba(255,236,170,.3)}
 </style>
 <style>
@@ -340,6 +338,13 @@
   })();
 </script>
 <noscript><style>.memory-grid,.deck-wrap,.poster-card,.feltprint{display:none}.page{min-height:0 !important}</style></noscript>
+<style>
+/* match the paper pages: her name in Garamond + script, the menu in her handwriting */
+@font-face{font-family:'Sofia Hand';src:url(/fonts/SofiaHand.woff2) format('woff2'),url(/fonts/SofiaHand.ttf) format('truetype');font-display:swap}
+nav .nav-name i{font:400 30px/1 'Pinyon Script',cursive;letter-spacing:0;margin-left:.12em}
+.sgm-btn{font:400 20px/1 'Sofia Hand','EB Garamond',serif!important;letter-spacing:-.02em!important;padding:7px 14px 9px!important}
+@media (max-width:760px){nav .nav-name{font-size:26px}nav .nav-name i{font-size:23px}}
+</style>
 </head>
 <body data-menu="compact" data-own-sky>
 <script src="sfx.js"></script>
@@ -347,13 +352,14 @@
 <div id="table" aria-hidden="true"></div>
 <div id="cardframe" aria-hidden="true"></div>
   <nav>
-    <a class="nav-name" href="index.html">Sofia Grimm</a>
+    <a class="nav-name" href="/">SOFIA<i>Grimm</i></a>
     <div class="nav-links">
-      <a href="about.html">About</a><span class="divider">|</span>
-      <a href="research.html">Research</a><span class="divider">|</span>
-      <a href="projects.html" class="active" aria-current="page">Projects</a><span class="divider">|</span>
-      <a href="lab/index.html">Lab</a><span class="divider">|</span>
-      <a href="contact.html">Contact</a>
+      <a href="/research">research</a>
+      <a href="/projects" class="active" aria-current="page">projects</a>
+      <a href="/crossword">crossword</a>
+      <a href="/about">about</a>
+      <a href="/lab/">the lab</a>
+      <a href="/contact">contact</a>
     </div>
   </nav>
   <div class="pv-toggle" role="group" aria-label="How to show the projects">
