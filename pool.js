@@ -24,8 +24,8 @@
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
   @keyframes film{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
   #pool .flash{position:absolute;inset:0;pointer-events:none;background:#fff8e6;opacity:0}
-  #pool .prompt{position:absolute;font:400 clamp(22px,2vw,28px)/1.05 'Reenie Beanie',cursive;color:#f1ecdc;pointer-events:none;transition:opacity .4s;z-index:2;transform:rotate(-2deg)}
-  #pool .prompt b{font-family:'Reenie Beanie',cursive;font-weight:400;display:block;font-size:1.9em;color:#fff4c9;margin-bottom:6px;text-shadow:0 0 18px rgba(255,236,170,.35)}
+  #pool .prompt{position:absolute;font:400 clamp(22px,2vw,28px)/1.05 'Reenie Beanie',cursive;color:#1f2d6b;pointer-events:none;transition:opacity .4s;z-index:2;transform:rotate(-2deg)}
+  #pool .prompt b{font-family:'Reenie Beanie',cursive;font-weight:400;display:block;font-size:1.9em;color:#c0243b;margin-bottom:6px}
   #pool .banner{position:absolute;left:clamp(18px,3.4vw,48px);top:clamp(64px,10vh,96px);font:italic 400 clamp(30px,3.4vw,52px)/1 'DM Serif Display',Georgia,serif;color:#16101f;
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);white-space:nowrap;transform:rotate(-3deg);transition:opacity .5s,transform .5s;z-index:4;padding:0 .12em}
   #pool .banner span{position:absolute;right:-.4em;bottom:-.62em;font:400 .5em/1 'Reenie Beanie',cursive;color:#6b5420;text-shadow:none;background:rgba(232,214,160,.86);padding:.18em .8em .1em;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-5deg)}
@@ -69,7 +69,7 @@
     '<div class="motes">' + Array.from({ length: 8 }, function (_, i) { return '<i style="left:' + (20 + Math.random() * 60) + '%;top:' + (15 + Math.random() * 60) + '%;--d:' + (8 + Math.random() * 8) + 's;--dl:-' + (Math.random() * 10) + 's;--mx:' + ((Math.random() - .5) * 120) + 'px;--my:' + (-40 - Math.random() * 80) + 'px"></i>'; }).join('') + '</div>' +
     '<div class="meter"><b></b><small>power</small></div><button class="skip" type="button">skip</button><button class="snd" type="button" aria-pressed="true">sound: on</button>' +
     '<div class="bar t"></div><div class="bar b"></div><div class="stamp" aria-hidden="true">BREAK</div>' +
-    '<svg class="shade" viewBox="0 0 560 260" aria-hidden="true"><path d="M280 0 V60" stroke="#1a1a1a" stroke-width="5"/><path d="M40 230 Q60 90 280 70 Q500 90 520 230Z" fill="#1f5a3c"/>' +
+    '<svg class="shade" viewBox="0 0 560 260" aria-hidden="true"><path d="M280 0 V60" stroke="#1a1a1a" stroke-width="5"/><path d="M40 230 Q60 90 280 70 Q500 90 520 230Z" fill="#c0243b"/>' +
     '<path d="M40 230 Q60 90 280 70 Q500 90 520 230Z" fill="url(#shadeHi)"/><rect x="30" y="222" width="500" height="18" rx="9" fill="#c9a45a"/><ellipse cx="280" cy="240" rx="230" ry="16" fill="#fff4d0" opacity=".85"/>' +
     '<defs><linearGradient id="shadeHi" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
   document.body.appendChild(pool);
