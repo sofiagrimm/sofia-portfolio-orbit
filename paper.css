@@ -6,10 +6,11 @@
   --ink:#1d1b1a; --soft:#5d5852; --plum:#4a1631; --string:#5b3fb0; --pink:#efa0c0; --hi:rgba(239,127,180,.42);
   --serif:'EB Garamond',Georgia,serif; --label:'Jost',system-ui,sans-serif; --script:'Pinyon Script',cursive;
   --hand:'Sofia Hand','EB Garamond',Georgia,serif;
+  --line:2.5px solid #1d1b1a; --pop:#f6c3d6; --pop2:#bcd9ef;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;font-optical-sizing:auto}
-body{min-height:100vh;color:var(--ink);font:18px/1.55 var(--serif);background:#f6ece6 linear-gradient(rgba(255,244,238,.62),rgba(255,244,238,.62)),url(/img/favs/paper.webp) center/cover fixed}
+body{min-height:100vh;color:var(--ink);font:18px/1.55 var(--serif);background-color:#fdf6ee;background-image:linear-gradient(rgba(224,122,162,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(224,122,162,.13) 1px,transparent 1px);background-size:30px 30px;background-attachment:fixed}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--plum);outline-offset:4px}
@@ -35,8 +36,7 @@ main{max-width:1320px;margin:0 auto;padding:30px 32px 0}
 .note{font:400 22px/1.25 var(--hand);letter-spacing:-.02em;color:var(--ink)}
 
 /* tape, the masking kind */
-.tape{position:absolute;width:96px;height:28px;background:rgba(176,190,140,.62);transform:rotate(var(--r,-6deg));
-  clip-path:polygon(0 8%,6% 0,94% 4%,100% 0,98% 92%,100% 100%,4% 96%,0 100%);mix-blend-mode:multiply}
+.tape{position:absolute;width:92px;height:26px;background:#cfe0b4;border:2px solid #1d1b1a;transform:rotate(var(--r,-6deg));z-index:3}
 
 .foot{max-width:1320px;margin:90px auto 0;padding:22px 32px 40px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .foot a{font:400 22px/1 var(--hand);letter-spacing:-.02em;color:var(--ink)}
@@ -49,3 +49,6 @@ main{max-width:1320px;margin:0 auto;padding:30px 32px 0}
   .foot{padding:20px 18px 34px}.foot span{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* one look for every object: an ink outline and a flat offset shadow, like a sticker */
+.ink{border:var(--line);box-shadow:5px 6px 0 var(--pop)}
