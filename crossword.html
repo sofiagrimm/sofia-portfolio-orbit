@@ -98,6 +98,7 @@
 @media (max-width:820px){.bk-wrap{grid-template-columns:1fr}.bk-panel{border-left:0;border-top:2.5px solid #1d1b1a}.bk-wrap canvas{height:56vh}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -276,5 +277,6 @@ var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", ""
 })();
 </script>
 <script src="gh.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>

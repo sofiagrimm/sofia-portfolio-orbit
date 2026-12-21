@@ -93,10 +93,10 @@
     set(); sync = set;
     b.addEventListener('click', function () { on = !on; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} set(); unlocked = true; play('toggle'); tune(want); });
     var css = document.createElement('style');
-    css.textContent = '.sfx-toggle{position:fixed;z-index:50;left:14px;bottom:12px;font:inherit;font-size:13px;line-height:1;padding:6px 8px;background:rgba(255,255,255,.7);color:#1a1a1a;border:1px solid rgba(0,0,0,.25);border-radius:2px;cursor:pointer}.sfx-toggle:hover{background:#fff}.sfx-toggle[aria-pressed=false]{opacity:.6}';
+    css.textContent = '.sfx-toggle{position:fixed;z-index:50;left:14px;bottom:14px;font:400 17px/1 "Sofia Hand",cursive;letter-spacing:-.02em;padding:6px 11px 7px;background:#fffdf8;color:#1d1b1a;border:2px solid #1d1b1a;border-radius:999px;box-shadow:2px 3px 0 #1d1b1a;cursor:pointer;transform:rotate(-2deg);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.sfx-toggle:hover{transform:rotate(-2deg) translateY(-2px)}.sfx-toggle[aria-pressed=false]{opacity:.6}';
     document.head.appendChild(css); document.body.appendChild(b);
     label = document.createElement('span'); label.className = 'sfx-song'; label.setAttribute('aria-live', 'polite'); document.body.appendChild(label);
-    var c2 = document.createElement('style'); c2.textContent = '.sfx-song{position:fixed;z-index:50;left:92px;bottom:15px;font:13px/1 "Sofia Hand",cursive;color:#5d5852;pointer-events:none;white-space:nowrap}.sfx-song:empty{display:none}@media (max-width:560px){.sfx-song{display:none}}'; document.head.appendChild(c2);
+    var c2 = document.createElement('style'); c2.textContent = '.sfx-song{position:fixed;z-index:50;left:200px;bottom:18px;font:13px/1 "Sofia Hand",cursive;color:#5d5852;pointer-events:none;white-space:nowrap}.sfx-song:empty{display:none}@media (max-width:560px){.sfx-song{display:none}}'; document.head.appendChild(c2);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', button); else button();
   window.sfx = { play: play, set: function (v) { on = !!v; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} sync(); tune(want); } };

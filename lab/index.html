@@ -108,6 +108,7 @@
 .meter{height:14px;border:2px solid #1d1b1a;background:#fff;margin-top:8px}.meter i{display:block;height:100%;width:0;background:#f6d36b;transition:width .2s}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -223,5 +224,6 @@
 <script src="/sfx.js"></script>
 <script src="/lab/bench.js" defer></script>
 <script src="/lab/games.js" defer></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>

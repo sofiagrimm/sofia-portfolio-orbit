@@ -42,6 +42,7 @@
 @media (max-width:900px){.trip{grid-template-columns:1fr}.trip .left{position:static}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -84,5 +85,6 @@
 <script src="/vendor/topojson-client.min.js"></script>
 <script src="/travel.js"></script>
 <script src="/sfx.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>

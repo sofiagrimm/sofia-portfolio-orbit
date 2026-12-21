@@ -76,6 +76,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.disc .spin,.disc .float{animation:none}.cover{transition:none}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="wobT" type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -199,5 +200,6 @@ a{color:inherit;text-decoration:none}
 </script>
 <script src="sfx.js"></script>
 <script src="gh.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>

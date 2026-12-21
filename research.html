@@ -76,6 +76,7 @@ main.file{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px 56
 @media (prefers-reduced-motion:reduce){.folder,.tab,.cab .dr{transition:none}.folder.front.flip{animation:none}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
+<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -235,5 +236,6 @@ main.file{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px 56
 })();
 </script>
 <script src="/sfx.js"></script>
+<script src="/alive.js" defer></script>
 </body>
 </html>
