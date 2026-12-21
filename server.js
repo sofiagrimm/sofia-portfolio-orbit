@@ -115,15 +115,19 @@ const isFile = f => { try { return fs.statSync(f).isFile(); } catch (e) { return
 
 function notFoundPage() {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fell off the desk | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Track not found | Sofia Grimm</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="/desk.css">
-<style>.lost{max-width:560px;margin:70px auto 0;padding:44px 48px 48px;background:#f6e27a;transform:rotate(-3deg);box-shadow:0 18px 24px -10px rgba(20,10,4,.55)}
-.lost h1{font:400 52px/1 var(--hand2);color:var(--navy);margin-bottom:14px}.lost p{font:400 26px/1.25 var(--hand2);color:#2d2a40}</style>
+<link rel="stylesheet" href="/paper.css">
+<style>.lost{display:grid;grid-template-columns:auto 1fr;gap:20px 50px;align-items:center;max-width:980px;margin:50px auto 0}
+.lost img{width:min(340px,70vw);transform:rotate(-8deg);filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+.lost p{font:400 24px/1.3 var(--hand);letter-spacing:-.02em;margin-top:18px}
+.lost a{text-underline-offset:4px}
+@media (max-width:720px){.lost{grid-template-columns:1fr}}</style>
 </head><body>
-<header class="top"><a class="dymo" href="/">SOFIA GRIMM</a>
-<nav class="tapes" aria-label="Site"><ul><li><a href="/about">about</a></li><li><a href="/research">research</a></li><li><a href="/projects">projects</a></li><li><a href="/lab/">lab</a></li><li><a href="/contact">contact</a></li></ul></nav></header>
-<main id="main"><div class="lost"><h1>this one fell off the desk.</h1><p>nothing lives at this address. go <a href="/">back to the desk</a>, or pick a label up there.</p></div></main>
+<header class="top"><a class="name" href="/">SOFIA<i>Grimm</i></a>
+<nav aria-label="Site"><ul class="trk"><li><a href="/research"><b>01</b>research</a></li><li><a href="/projects"><b>02</b>projects</a></li><li><a href="/crossword"><b>03</b>crossword</a></li><li><a href="/about"><b>04</b>about</a></li><li><a href="/lab/"><b>05</b>the lab</a></li><li><a href="/contact"><b>06</b>contact</a></li></ul></nav></header>
+<main id="main"><div class="lost"><img src="/img/favs/record.webp" alt="">
+<div><h1 class="ttl">404<i>this track skipped</i></h1><p>nothing plays at this address. put the needle back on <a href="/">the title page</a>.</p></div></div></main>
 </body></html>`;
 }
 const notFound = res => send(res, 404, notFoundPage(), { 'Content-Type': 'text/html; charset=utf-8' });
