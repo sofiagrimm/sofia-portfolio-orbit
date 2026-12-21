@@ -59,6 +59,42 @@
 
 .paper-card{border:2.5px solid #1d1b1a;box-shadow:8px 9px 0 var(--pop)}
 .solved>div{border:2.5px solid #1d1b1a;box-shadow:8px 9px 0 var(--pop)}
+
+/* tidy, centred header and puzzle */
+.sheet{grid-template-columns:minmax(0,560px) minmax(0,400px);justify-content:center;max-width:1040px;margin-inline:auto}
+.head{justify-content:center}
+.head .ttl{font-size:clamp(30px,3.4vw,44px);letter-spacing:.18em;text-align:center}
+/* tongue twister */
+.twist{max-width:720px;margin:90px auto 0;text-align:center;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop2);padding:26px 28px 24px;transform:rotate(.6deg)}
+.twist h2{font:400 34px/1 var(--script);color:var(--plum)}
+.tw-line{font:400 21px/1.4 var(--hand);letter-spacing:-.02em;margin-top:12px}
+.tw-form{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
+.tw-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tw-form input{font:400 20px/1 var(--hand);border:0;border-bottom:2px solid #1d1b1a;background:transparent;padding:4px 6px;width:15ch;text-align:center}
+.tw-form button,.bk-panel button{font:400 18px/1 var(--hand);letter-spacing:-.02em;background:#fffaf3;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;padding:7px 12px;cursor:pointer}
+.tw-form button:active,.bk-panel button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1d1b1a}
+.tw-out{min-height:1.4em;margin-top:12px;font:400 21px/1.3 var(--hand);color:var(--plum)}
+/* brick table */
+.bricks{max-width:1100px;margin:90px auto 40px}
+.bk-head{text-align:center;max-width:60ch;margin:0 auto 18px}
+.bk-head h2{font:400 clamp(30px,3.4vw,44px)/1 var(--serif);letter-spacing:.18em;text-transform:uppercase}
+.bk-goal{margin-top:10px}
+.bk-wrap{position:relative;display:grid;grid-template-columns:1fr 280px;border:2.5px solid #1d1b1a;box-shadow:8px 9px 0 var(--pop);background:#fdf6ee}
+.bk-wrap canvas{width:100%;height:min(62vh,560px);display:block;touch-action:none;cursor:crosshair}
+.bk-panel{border-left:2.5px solid #1d1b1a;padding:18px;background:#fffdf8;display:flex;flex-direction:column;gap:14px}
+.bk-prog{font:400 22px/1 var(--hand)}.bk-prog b{font-weight:400;color:var(--plum)}
+.bk-bar{height:14px;border:2px solid #1d1b1a;background:#fff}.bk-bar i{display:block;height:100%;width:0;background:#bcd9ef;transition:width .3s}
+.bk-panel fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.bk-panel legend{font:500 11px/1 var(--label);letter-spacing:.1em;margin-bottom:6px;color:var(--soft)}
+.bk-panel [aria-pressed="true"]{background:#f4b3c9}
+.sw button{width:30px;height:30px;padding:0;background:var(--c)!important;box-shadow:none}
+.sw button[aria-pressed="true"]{outline:3px solid #1d1b1a;outline-offset:2px}
+.bk-tools{display:flex;flex-wrap:wrap;gap:6px}
+.bk-tools kbd{font:500 10px/1 var(--label);border:1px solid #999;padding:1px 3px;margin-left:3px}
+.bk-say{position:absolute;left:24px;top:20px;background:#f4c3d6;border:2px solid #1d1b1a;padding:6px 12px 8px;font:400 21px/1 var(--hand);opacity:0;transform:rotate(-2deg) translateY(-6px);transition:.3s;pointer-events:none}
+.bk-say.on{opacity:1;transform:rotate(-2deg)}
+.bricks .nogl{display:none}.bricks.no-gl .nogl{display:block}.bricks.no-gl .bk-wrap{display:none}
+@media (max-width:820px){.bk-wrap{grid-template-columns:1fr}.bk-panel{border-left:0;border-top:2.5px solid #1d1b1a}.bk-wrap canvas{height:56vh}}
 </style>
 </head>
 <body>
@@ -78,8 +114,7 @@
 <main id="main">
 <div class="sheet">
   <div class="head">
-    <h1 class="ttl">CROSSWORD<i>the Grimm one</i></h1>
-    <p class="note">every answer is somewhere on this site. tap a square, tap again to turn, and type.</p>
+    <h1 class="ttl">CROSSWORD</h1>
   </div>
   <div class="paper-card">
     <span class="tape" aria-hidden="true"></span>
@@ -103,11 +138,59 @@
     <section><h2>down</h2><ol id="cd"></ol></section>
   </div>
 </div>
+<section class="twist" aria-labelledby="tw-h">
+  <h2 id="tw-h">say it three times fast</h2>
+  <p class="tw-line">Sofia&rsquo;s Grimm great-great-grand-greats grew grim tales,<br>so she sifts slides, sorts sleeves, solves squares.<br>Which bearded brothers brewed bedtime stories big enough for both?</p>
+  <form class="tw-form" id="tw-form" autocomplete="off">
+    <label for="tw-in">your guess</label>
+    <input id="tw-in" type="text" spellcheck="false" placeholder="the ____ brothers">
+    <button type="submit">guess</button>
+    <button type="button" id="tw-show">tell me</button>
+  </form>
+  <p class="tw-out" id="tw-out" aria-live="polite"></p>
+</section>
+
+<section class="bricks" id="bricks" aria-labelledby="bk-h">
+  <div class="bk-head">
+    <h2 id="bk-h">brick table</h2>
+    <p class="bk-goal">Build the house from my brick set, <i>A House Like Yours</i>. Fill the blue outline. Click to place, drag to turn the table, right-click or erase to take one off.</p>
+  </div>
+  <div class="bk-wrap">
+    <canvas aria-label="A 3D brick table. Click to place bricks; the controls beside it pick size and colour."></canvas>
+    <p class="bk-say" aria-live="polite"></p>
+    <div class="bk-panel">
+      <p class="bk-prog">house built <b>0%</b></p>
+      <div class="bk-bar" aria-hidden="true"><i></i></div>
+      <fieldset><legend>size</legend>
+        <button type="button" data-size="1x1" aria-pressed="false">1&times;1</button><button type="button" data-size="1x2" aria-pressed="false">1&times;2</button><button type="button" data-size="2x2" aria-pressed="true">2&times;2</button><button type="button" data-size="2x4" aria-pressed="false">2&times;4</button>
+      </fieldset>
+      <fieldset class="sw"><legend>colour</legend>
+        <button type="button" data-color="#f4b3c9" aria-pressed="true" aria-label="pink" style="--c:#f4b3c9"></button><button type="button" data-color="#ef7fb4" aria-pressed="false" aria-label="hot pink" style="--c:#ef7fb4"></button><button type="button" data-color="#bcd9ef" aria-pressed="false" aria-label="sky blue" style="--c:#bcd9ef"></button><button type="button" data-color="#2a4fa8" aria-pressed="false" aria-label="cobalt" style="--c:#2a4fa8"></button><button type="button" data-color="#fffaf3" aria-pressed="false" aria-label="cream" style="--c:#fffaf3"></button><button type="button" data-color="#f6d36b" aria-pressed="false" aria-label="yellow" style="--c:#f6d36b"></button><button type="button" data-color="#b23a48" aria-pressed="false" aria-label="brick red" style="--c:#b23a48"></button><button type="button" data-color="#1d1b1a" aria-pressed="false" aria-label="black" style="--c:#1d1b1a"></button>
+      </fieldset>
+      <div class="bk-tools">
+        <button type="button" data-tool="turn">turn <kbd>R</kbd></button>
+        <button type="button" data-tool="erase" aria-pressed="false">erase</button>
+        <button type="button" data-tool="undo">undo</button>
+        <button type="button" data-tool="goal" aria-pressed="true">outline</button>
+        <button type="button" data-tool="reset">reset</button>
+      </div>
+    </div>
+  </div>
+  <p class="nogl">The brick table needs WebGL, which this browser has turned off.</p>
+</section>
 </main>
 
 <div class="solved" id="solved" role="dialog" aria-modal="true" aria-labelledby="sv"><div><span class="tape" aria-hidden="true" style="left:42%;top:-14px"></span><h2 id="sv">you solved it!</h2><p id="svp"></p><button type="button" id="svb">admire the grid</button></div></div>
 
 <script src="/sfx.js"></script>
+<script>
+(function(){var f=document.getElementById('tw-form'),i=document.getElementById('tw-in'),o=document.getElementById('tw-out');
+function win(){o.textContent='the Brothers Grimm. yes, those ones. I am related to them, which is why I tell stories.';if(window.sfx)sfx.play('done')}
+f.addEventListener('submit',function(e){e.preventDefault();if(/grimm/i.test(i.value))win();else{o.textContent='not quite. hint: read my last name.';if(window.sfx)sfx.play('wrong')}});
+document.getElementById('tw-show').addEventListener('click',win)})();
+</script>
+<script type="module" src="/lego.js"></script>
+
 <script>
 var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", "", ""], ["P", "Y", "T", "O", "R", "C", "H", "", "", "", "", "", "P", "", "", "V"], ["", "", "", "N", "", "", "", "", "", "S", "E", "V", "I", "L", "L", "A"], ["", "H", "I", "G", "L", "E", "Y", "", "", "", "", "", "P", "", "", "N"], ["", "", "", "K", "", "", "", "", "", "Y", "A", "L", "E", "", "", "T"], ["L", "E", "G", "O", "", "", "D", "", "", "", "", "", "T", "", "", "A"], ["A", "", "", "N", "E", "U", "R", "O", "P", "R", "I", "N", "T", "", "", "G"], ["T", "", "", "G", "", "", "O", "", "", "", "", "", "E", "", "", "E"], ["I", "", "J", "", "C", "U", "S", "H", "I", "N", "G", "", "", "C", "", ""], ["N", "", "U", "", "", "", "O", "", "", "", "", "B", "", "H", "", ""], ["", "", "L", "", "", "", "P", "R", "O", "T", "E", "O", "M", "I", "C", "S"], ["", "", "I", "", "", "", "H", "", "", "", "", "D", "", "C", "", ""], ["", "", "A", "R", "C", "H", "I", "V", "E", "S", "", "O", "", "A", "", ""], ["", "", "", "", "", "", "L", "", "", "", "", "N", "", "G", "", ""], ["F", "E", "R", "M", "I", "L", "A", "B", "", "", "", "I", "", "O", "", ""]], "words": [["CUSHING", 8, 4, "A", "Harvey ___, whose brain tumor registry I transcribed, all 420 case files"], ["DROSOPHILA", 5, 6, "D", "Fly behind my enhancer trap line at Stan-X"], ["PROTEOMICS", 10, 6, "A", "Top-down ___, my work in the Sun Lab"], ["NEUROPRINT", 6, 3, "A", "Parkinson's tracker that took 3rd at HackDartmouth"], ["ARCHIVES", 12, 2, "A", "Where I spend a lot of time with the Cushing registry"], ["HONGKONG", 0, 3, "D", "Where I grew up"], ["FERMILAB", 14, 0, "A", "Where I trained CNNs to sort gravitational lenses"], ["PIPETTE", 1, 12, "D", "What I'm holding in most of my lab photos"], ["SEVILLA", 2, 9, "A", "Spanish city where I shadowed doctors, all in Spanish"], ["PYTORCH", 1, 0, "A", "Framework behind my lens classifiers"], ["VANTAGE", 1, 15, "D", "My Polymarket terminal, Best Solo Hack at YHack"], ["CHICAGO", 8, 13, "D", "Where I moved at fourteen for high school"], ["HIGLEY", 3, 1, "A", "Yale School of Medicine lab where I study locus coeruleus axons"], ["BODONI", 9, 11, "D", "Italian typeface with hairline strokes, cut in Parma"], ["JULIA", 8, 2, "D", "Language of my green vehicle routing model"], ["YALE", 4, 9, "A", "Where I study, class of 2029"], ["LEGO", 5, 0, "A", "A House Like Yours is 724 pieces of this"], ["LATIN", 5, 0, "D", "One of my four languages, rated working"]]};
 (function () {

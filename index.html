@@ -34,6 +34,9 @@ a{color:inherit;text-decoration:none}
 .blank{height:var(--h)}
 .blank img.line{position:absolute;left:0;right:0;bottom:0;width:100%;height:28px}
 .blank .w{position:absolute;left:3%;bottom:14px;font:400 calc(var(--fs)*.6)/1 var(--hand);letter-spacing:-.02em;color:var(--plum);white-space:nowrap}
+.blank .w.in{animation:wordin .32s cubic-bezier(.2,.9,.2,1)}
+@keyframes wordin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.blank .w.in{animation:none}}
 .blank .w:empty::before{content:'pick a record';font-size:.5em;color:#7a7470}
 .doodle{pointer-events:none;z-index:4}
 
@@ -107,7 +110,7 @@ a{color:inherit;text-decoration:none}
 </main>
 <script>
 (function () {
-  var words = ['researcher', 'archivist', 'builder', 'puzzler', 'all of the above'];
+  var words = ['researcher', 'archivist', 'builder', 'puzzler', 'all of the above'], arts = ['a', 'an', 'a', 'a', ''];
   var stage = document.getElementById('stage'), $ = function (id) { return document.getElementById(id); };
   var covers = [].slice.call(document.querySelectorAll('.cover')), tracks = [].slice.call(document.querySelectorAll('.tracks a'));
   // placed by hand, not on a curve: x, y, size, rotation, shadow depth
@@ -158,7 +161,10 @@ a{color:inherit;text-decoration:none}
     covers.forEach(function (c, k) { c.classList.toggle('on', k === i); });
     tracks.forEach(function (t, k) { t.classList.toggle('on', k === i); });
     stage.classList.toggle('playing', i >= 0);
-    wordEl.textContent = i >= 0 ? words[i] : ''; fit();
+    var isa = $('isa'), art = i >= 0 ? arts[i] : 'a';
+    isa.innerHTML = 'is' + (art ? ' <span class="art">' + art + '</span>' : '');
+    wordEl.classList.remove('in'); void wordEl.offsetWidth;
+    wordEl.textContent = i >= 0 ? words[i] : ''; fit(); if (i >= 0) wordEl.classList.add('in');
   }
   covers.concat(tracks).forEach(function (el) {
     var i = +el.getAttribute('data-i');
