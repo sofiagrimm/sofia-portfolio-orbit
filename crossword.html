@@ -133,6 +133,7 @@ main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:20px 28p
 
 <div class="solved" id="solved" role="dialog" aria-modal="true" aria-labelledby="sv"><div><h2 id="sv">You solved it!</h2><p id="svp"></p><button type="button" id="svb">Admire the grid</button></div></div>
 
+<script src="sfx.js"></script>
 <script>
 var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", "", ""], ["P", "Y", "T", "O", "R", "C", "H", "", "", "", "", "", "P", "", "", "V"], ["", "", "", "N", "", "", "", "", "", "S", "E", "V", "I", "L", "L", "A"], ["", "H", "I", "G", "L", "E", "Y", "", "", "", "", "", "P", "", "", "N"], ["", "", "", "K", "", "", "", "", "", "Y", "A", "L", "E", "", "", "T"], ["L", "E", "G", "O", "", "", "D", "", "", "", "", "", "T", "", "", "A"], ["A", "", "", "N", "E", "U", "R", "O", "P", "R", "I", "N", "T", "", "", "G"], ["T", "", "", "G", "", "", "O", "", "", "", "", "", "E", "", "", "E"], ["I", "", "J", "", "C", "U", "S", "H", "I", "N", "G", "", "", "C", "", ""], ["N", "", "U", "", "", "", "O", "", "", "", "", "B", "", "H", "", ""], ["", "", "L", "", "", "", "P", "R", "O", "T", "E", "O", "M", "I", "C", "S"], ["", "", "I", "", "", "", "H", "", "", "", "", "D", "", "C", "", ""], ["", "", "A", "R", "C", "H", "I", "V", "E", "S", "", "O", "", "A", "", ""], ["", "", "", "", "", "", "L", "", "", "", "", "N", "", "G", "", ""], ["F", "E", "R", "M", "I", "L", "A", "B", "", "", "", "I", "", "O", "", ""]], "words": [["CUSHING", 8, 4, "A", "Harvey ___, whose brain tumor registry I transcribed, all 420 case files"], ["DROSOPHILA", 5, 6, "D", "Fly behind my enhancer trap line at Stan-X"], ["PROTEOMICS", 10, 6, "A", "Top-down ___, my work in the Sun Lab"], ["NEUROPRINT", 6, 3, "A", "Parkinson's tracker that took 3rd at HackDartmouth"], ["ARCHIVES", 12, 2, "A", "Where I spend a lot of time with the Cushing registry"], ["HONGKONG", 0, 3, "D", "Where I grew up"], ["FERMILAB", 14, 0, "A", "Where I trained CNNs to sort gravitational lenses"], ["PIPETTE", 1, 12, "D", "What I'm holding in most of my lab photos"], ["SEVILLA", 2, 9, "A", "Spanish city where I shadowed doctors, all in Spanish"], ["PYTORCH", 1, 0, "A", "Framework behind my lens classifiers"], ["VANTAGE", 1, 15, "D", "My Polymarket terminal, Best Solo Hack at YHack"], ["CHICAGO", 8, 13, "D", "Where I moved at fourteen for high school"], ["HIGLEY", 3, 1, "A", "Yale School of Medicine lab where I study locus coeruleus axons"], ["BODONI", 9, 11, "D", "Typeface on this very page"], ["JULIA", 8, 2, "D", "Language of my green vehicle routing model"], ["YALE", 4, 9, "A", "Where I study, class of 2029"], ["LEGO", 5, 0, "A", "A House Like Yours is 724 pieces of this"], ["LATIN", 5, 0, "D", "One of my four languages, rated working"]]};
 (function () {
@@ -179,7 +180,7 @@ var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", ""
     if (j >= 0 && j < ps.length) { cur.r = ps[j][0]; cur.c = ps[j][1]; } }
   function nextWord(back) { var i = words.indexOf(wordAt(cur.r, cur.c, cur.d)); var w = words[(i + (back ? -1 : 1) + words.length) % words.length]; select(w.r, w.c, w.d); }
   function move(dr, dc) { var r = cur.r + dr, c = cur.c + dc; while (r >= 0 && r < H && c >= 0 && c < W) { if (G[r][c]) { cur.r = r; cur.c = c; break; } r += dr; c += dc; } }
-  function type(ch) { start(); fill[cur.r][cur.c] = ch; cells[cur.r][cur.c].classList.remove('bad'); step(1); paint(); won(); }
+  function type(ch) { start(); window.sfx && sfx.play('key'); fill[cur.r][cur.c] = ch; cells[cur.r][cur.c].classList.remove('bad'); step(1); paint(); won(); }
   kbd.addEventListener('keydown', function (e) {
     var k = e.key;
     if (/^[a-z]$/i.test(k)) { e.preventDefault(); type(k.toUpperCase()); return; }
@@ -199,8 +200,8 @@ var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", ""
   function stop() { if (!running) return; acc += Date.now() - t0; running = false; clearInterval(tick); timerEl.textContent = fmt(now()); }
   document.getElementById('pause').addEventListener('click', function () { if (running) { stop(); this.textContent = 'Resume'; } else { start(); kbd.focus(); } });
   // check and reveal
-  function mark(ps) { ps.forEach(function (p) { var e = cells[p[0]][p[1]]; if (fill[p[0]][p[1]] && fill[p[0]][p[1]] !== G[p[0]][p[1]]) e.classList.add('bad'); }); }
-  function reveal(ps) { ps.forEach(function (p) { if (fill[p[0]][p[1]] !== G[p[0]][p[1]]) { fill[p[0]][p[1]] = G[p[0]][p[1]]; cells[p[0]][p[1]].classList.add('rev'); cells[p[0]][p[1]].classList.remove('bad'); } }); paint(); won(); }
+  function mark(ps) { var n = 0; ps.forEach(function (p) { var e = cells[p[0]][p[1]]; if (fill[p[0]][p[1]] && fill[p[0]][p[1]] !== G[p[0]][p[1]]) { e.classList.add('bad'); n++; } }); window.sfx && sfx.play(n ? 'wrong' : 'click'); }
+  function reveal(ps) { window.sfx && sfx.play('fan'); ps.forEach(function (p) { if (fill[p[0]][p[1]] !== G[p[0]][p[1]]) { fill[p[0]][p[1]] = G[p[0]][p[1]]; cells[p[0]][p[1]].classList.add('rev'); cells[p[0]][p[1]].classList.remove('bad'); } }); paint(); won(); }
   function all() { var o = []; for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) if (G[r][c]) o.push([r, c]); return o; }
   document.getElementById('checkw').addEventListener('click', function () { mark(cellsOf(wordAt(cur.r, cur.c, cur.d))); });
   document.getElementById('check').addEventListener('click', function () { mark(all()); });
@@ -209,7 +210,7 @@ var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", ""
   document.getElementById('clear').addEventListener('click', function () { all().forEach(function (p) { fill[p[0]][p[1]] = ''; cells[p[0]][p[1]].classList.remove('bad', 'rev'); }); paint(); });
   var isWon = false;
   function won() { if (isWon || !all().every(function (p) { return fill[p[0]][p[1]] === G[p[0]][p[1]]; })) return;
-    isWon = true; stop(); document.getElementById('svp').textContent = 'Finished in ' + fmt(now()) + '. Every answer is somewhere on this site.'; document.getElementById('solved').classList.add('on'); document.getElementById('svb').focus(); }
+    isWon = true; stop(); window.sfx && sfx.play('done'); document.getElementById('svp').textContent = 'Finished in ' + fmt(now()) + '. Every answer is somewhere on this site.'; document.getElementById('solved').classList.add('on'); document.getElementById('svb').focus(); }
   document.getElementById('svb').addEventListener('click', function () { document.getElementById('solved').classList.remove('on'); });
   paint();
 })();

@@ -90,7 +90,7 @@
     mute: function (on) { this.muted = on; if (this.m) this.m.gain.setTargetAtTime(on ? 0 : .35, this.c.currentTime, .05); },
     // an upright-bass walk under the chase: quiet, plucky, a few bars of E minor
     bassT: null,
-    bass: function (on) { var self = this, c = this.c; if (!c) return; clearInterval(this.bassT); if (!on) return;
+    bass: function (on) { return; var self = this, c = this.c; if (!c) return; clearInterval(this.bassT); if (!on) return;
       var notes = [82.4, 98, 110, 123.5, 146.8, 123.5, 110, 98, 82.4, 87.3, 98, 110, 130.8, 123.5, 110, 92.5], i = 0;
       var pluck = function (f) { var t = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
         o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2; lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(220, t + .3);
@@ -109,18 +109,18 @@
       o.frequency.setValueAtTime(f, t); if (glide) o.frequency.exponentialRampToValueAtTime(f * glide, t + dur * .7);
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(audio.out()); o.start(t); o.stop(t + dur + .05); },
     PENTA: [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880],
-    clack: function (v) { v = Math.max(.15, Math.min(1, v)); this.noise(.025, 2100 + Math.random() * 300, 2.2, .55 * v); this.tone(980 + Math.random() * 80, .07, .07 * v, 'sine'); this.tone(170, .09, .12 * v, 'sine');
-      return; v = Math.max(.15, Math.min(1, v)); this.noise(.04, 3000 + Math.random() * 900, 1.3, .5 * v); this.tone(1700 + Math.random() * 400, .06, .08 * v); this.tone(380, .05, .1 * v, 'triangle'); },
-    cue: function () { this.noise(.04, 700, .8, .45, 'lowpass'); this.tone(150, .14, .2, 'sine'); this.note(392, .12, .03, 'sine', .02); return; this.noise(.05, 1400, 1, .5); this.tone(220, .08, .2, 'triangle'); },
-    cushion: function () { this.tone(95, .16, .22, 'sine'); this.noise(.05, 300, .7, .25, 'lowpass'); this.note(130.81, .3, .05, 'triangle', .01, 1.25); },
-    gulp: function () { this.noise(.08, 500, 1.4, .3); this.note(620, .35, .07, 'sine', .05, .32); this.tone(90, .25, .15, 'sine', .12); },
-    whistle: function () { this.note(420, .45, .05, 'sine', 0, 2.6); },
-    tok: function (v) { var b = [784, 659.25, 880, 587.33][Math.floor(Math.random() * 4)]; this.note(b, .11, .1 * v, 'triangle', 0, .86); this.noise(.06, 260, .7, .25 * v, 'lowpass'); },
-    boing: function () { this.note(320, .45, .09, 'sine', 0, .45); this.note(640, .3, .03, 'sine', .02, .5); },
-    twinkle: function () { var self = this; [5, 7, 9, 8, 6].forEach(function (k, j) { self.note(self.PENTA[k] * 2, .5, .03, 'sine', j * .12); }); },
-    thump: function () { this.boing(); this.tone(110, .25, .35, 'sine'); this.noise(.08, 400, .7, .3, 'lowpass'); },
+    // real recorded sounds (Kenney, CC0) through sfx.js; nothing synthesized
+    clack: function (v) { if (v > .25 && window.sfx) sfx.play('chip'); },
+    cue: function () { window.sfx && sfx.play('shove'); },
+    cushion: function () { window.sfx && sfx.play('place'); },
+    gulp: function () { window.sfx && sfx.play('drop'); },
+    whistle: function () {},
+    tok: function () { window.sfx && sfx.play('click'); },
+    boing: function () {},
+    twinkle: function () { window.sfx && sfx.play('fan'); },
+    thump: function () { window.sfx && sfx.play('place'); },
     rumble: null,
-    roll: function (on) { var c = this.c; if (!c) return; if (on && !this.rumble) { var n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    roll: function (on) { return; var c = this.c; if (!c) return; if (on && !this.rumble) { var n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
         for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; s.loop = true; var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 260;
         var g = c.createGain(); g.gain.value = 0; s.connect(f).connect(g).connect(audio.out()); s.start(); this.rumble = { s: s, g: g }; }
       if (!on && this.rumble) { var r = this.rumble; r.g.gain.setTargetAtTime(0, c.currentTime, .15); setTimeout(function () { try { r.s.stop(); } catch (e) {} }, 800); this.rumble = null; } },
@@ -291,7 +291,7 @@
   }
 
   var dragFrom = null, maxPull;
-  pool.querySelector('.snd').addEventListener('click', function (e) { audio.init(); var on = audio.muted; audio.mute(!on); e.currentTarget.textContent = 'sound: ' + (on ? 'on' : 'off'); e.currentTarget.setAttribute('aria-pressed', on); });
+  pool.querySelector('.snd').addEventListener('click', function (e) { audio.init(); var on = audio.muted; audio.mute(!on); window.sfx && sfx.set(on); e.currentTarget.textContent = 'sound: ' + (on ? 'on' : 'off'); e.currentTarget.setAttribute('aria-pressed', on); });
   // the dice on the pool table roll too
   var PIP = { 1: [[28, 28]], 2: [[16, 16], [40, 40]], 3: [[16, 16], [28, 28], [40, 40]], 4: [[16, 16], [40, 16], [16, 40], [40, 40]], 5: [[16, 16], [40, 16], [28, 28], [16, 40], [40, 40]], 6: [[16, 14], [40, 14], [16, 28], [40, 28], [16, 42], [40, 42]] };
   function rollDie(g) { if (g.__rolling) return; g.__rolling = true; var t0 = performance.now(), base = g.getAttribute('transform') || '', sp = (Math.random() < .5 ? -1 : 1) * (540 + Math.random() * 360);

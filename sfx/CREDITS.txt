@@ -1,0 +1,5 @@
+Sound effects: Kenney (www.kenney.nl), all CC0 1.0 (public domain).
+- Casino Audio: cardSlide1/3/5, cardPlace1, cardShove2, cardShuffle, cardFan1, chipsCollide1/3, chipLay1 (drop), diceThrow1 (rattle)
+- RPG Audio: book_flip_1/2, book_place_1
+- Interface Sounds: tick_001/002, click_002, confirmation_002, error_004, toggle_002
+Converted to mono 64 kbps MP3.
