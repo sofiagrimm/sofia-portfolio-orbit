@@ -110,15 +110,15 @@ a{color:inherit;text-decoration:none}
   var covers = [].slice.call(document.querySelectorAll('.cover')), tracks = [].slice.call(document.querySelectorAll('.tracks a'));
   // two arrangements in stage units: landscape for laptops, portrait for phones
   var L = { W: 1600, H: 1000,
-    sofia: [90, 90, 210], isa: [250, 255, 200], word: [100, 440, 150, 0, 470], aside: [150, 610, 64], arrow: [330, 660, 160],
+    sofia: [90, 90, 210], isa: [250, 255, 200], word: [100, 440, 150, 0, 400], aside: [150, 610, 64], arrow: [330, 660, 160],
     st1: [740, 70, 52], st2: [700, 300, 46], st3: [60, 400, 34], hrt: [560, 560, 40],
     rec: [1080, 740, 820], arc: 490, a0: 205, a1: 342, cs: 186,
     sleeve: [560, 700, 1000, 420], tracks: [70, 30, 29], tag: [1290, 70, 26] };
   var P = { W: 1000, H: 1500,
     sofia: [130, 50, 235], isa: [330, 230, 200], word: [0, 410, 140, 'c', 900], aside: [0, 0, 0], arrow: [0, 0, 0],
     st1: [80, 270, 50], st2: [850, 250, 46], st3: [880, 60, 34], hrt: [140, 580, 40],
-    rec: [500, 1110, 860], arc: 480, a0: 200, a1: 340, cs: 172,
-    sleeve: [30, 1080, 940, 440], tracks: [44, 34, 31], tag: [610, 600, 26] };
+    rec: [500, 1110, 860], arc: 445, a0: 208, a1: 332, cs: 168,
+    sleeve: [30, 1080, 940, 560], tracks: [44, 34, 31], tag: [600, 1360, 28] };
   function put(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; }
   function layout() {
     var vw = innerWidth, vh = innerHeight, C = vw / vh > 1 ? L : P;
