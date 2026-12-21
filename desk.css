@@ -1,9 +1,10 @@
 /* desk.css: the inner pages sit on the same desk as the home page.
    Wood under a lamp, paper on top, her handwriting on masking tape. See DESIGN.md. */
+html{font-optical-sizing:auto}
 :root{
   --wood:#6e4a31; --ink:#2a2420; --pencil:#4f4a44; --navy:#24306b; --pink:#f3b6c8; --tape:rgba(240,228,196,.95);
-  --hand:'Reenie Beanie','Bradley Hand',cursive; --hand2:'Gochi Hand','Reenie Beanie',cursive;
-  --serif:'Libre Caslon Text',Georgia,serif; --display:'Libre Caslon Display',Georgia,serif; --typed:'Courier Prime','Courier New',monospace;
+  --hand:'Reenie Beanie','Bradley Hand',cursive; --hand2:'Reenie Beanie','Bradley Hand',cursive;
+  --serif:'Bodoni Moda',Georgia,serif; --display:'Bodoni Moda',Georgia,serif; --typed:'Special Elite','Courier New',monospace; --script:'Pinyon Script',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
