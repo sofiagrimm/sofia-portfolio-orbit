@@ -23,7 +23,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.gif': 'image/gif', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.md': 'text/plain; charset=utf-8',
-  '.heic': 'image/heic', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.woff': 'font/woff', '.mp4': 'video/mp4'
+  '.heic': 'image/heic', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.woff': 'font/woff', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg'
 };
 
 const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
@@ -151,6 +151,16 @@ function serveFile(file, req, res) {
       const out = buf => { headers['Content-Encoding'] = 'gzip'; headers['Content-Length'] = buf.length; res.writeHead(200, headers); res.end(buf); };
       if (hit && hit.etag === etag) return out(hit.buf);
       return fs.readFile(file, (e, data) => { if (e) return res.end(); const buf = zlib.gzipSync(data, { level: 9 }); GZ.set(file, { etag, buf }); out(buf); });
+    }
+    // byte ranges, so songs can loop and pick up where they left off
+    headers['Accept-Ranges'] = 'bytes';
+    const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (r && (r[1] || r[2])) {
+      let a = r[1] ? +r[1] : st.size - +r[2], b = r[1] && r[2] ? +r[2] : st.size - 1;
+      if (a >= st.size || a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + st.size }); return res.end(); }
+      b = Math.min(b, st.size - 1);
+      headers['Content-Range'] = 'bytes ' + a + '-' + b + '/' + st.size; headers['Content-Length'] = b - a + 1;
+      res.writeHead(206, headers); return fs.createReadStream(file, { start: a, end: b }).pipe(res);
     }
     headers['Content-Length'] = st.size; res.writeHead(200, headers);
     fs.createReadStream(file).pipe(res);

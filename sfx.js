@@ -14,7 +14,62 @@
     if (!a) { a = cache[f] = new Audio(base + 'sfx/' + f + '.mp3'); a.preload = 'auto'; }
     try { var b = a.cloneNode(); b.volume = vol[name] != null ? vol[name] : .5; b.play().catch(function () {}); } catch (e) {}
   }
-  function unlock() { unlocked = true; removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); }
+
+  /* ---- one quiet song per section; hovering a menu link previews that section's song ---- */
+  var SONG = {
+    research: 'Prelude in C, J. S. Bach', projects: 'Maple Leaf Rag, Scott Joplin', crossword: 'Sonata in C, K. 545, Mozart',
+    about: 'Prayer of a Tired Child, Amy Beach', lab: 'Mazurka Op. 6 No. 2, Chopin', contact: "Aloha 'Oe, Lili'uokalani", world: "Alexander's Ragtime Band, Irving Berlin"
+  };
+  var MVOL = .16;
+  function trackOf(href) {
+    var p; try { p = new URL(href, location.href).pathname.replace(/\.html$/, '').replace(/\/index$/, '/'); } catch (e) { return null; }
+    if (/^\/lab(\/|$)/.test(p)) return 'lab';
+    if (/^\/(research|research-globe|orbit)$/.test(p)) return 'research';
+    var m = p.match(/^\/(projects|crossword|about|contact|world|letter)$/);
+    if (!m) return null; return m[1] === 'letter' ? 'contact' : m[1];
+  }
+  var here = trackOf(location.href), want = here, players = {}, label;
+  function player(t) {
+    var a = players[t];
+    if (!a) {
+      a = players[t] = new Audio(base + 'music/' + t + '.mp3'); a.loop = true; a.preload = 'none'; a.volume = 0; a._v = 0;
+      try { var pos = +sessionStorage.getItem('sg_mpos_' + t); if (pos) a.currentTime = pos; } catch (e) {}
+    }
+    return a;
+  }
+  var fading = null;
+  function mix() {
+    if (fading) return;
+    fading = setInterval(function () {
+      var busy = false;
+      Object.keys(players).forEach(function (t) {
+        var a = players[t], goal = (on && unlocked && t === want) ? MVOL : 0;
+        a._v += Math.max(-.012, Math.min(.012, goal - a._v)); if (Math.abs(goal - a._v) > .001) busy = true; else a._v = goal;
+        a.volume = Math.max(0, Math.min(1, a._v));
+        if (a._v === 0 && !a.paused) a.pause();
+      });
+      if (!busy) { clearInterval(fading); fading = null; }
+    }, 40);
+  }
+  function tune(t) {
+    want = t;
+    if (t && on && unlocked) { var a = player(t); if (a.paused) a.play().catch(function () {}); }
+    if (label) { label.textContent = (t && on) ? '\u266A ' + SONG[t] : ''; }
+    mix();
+  }
+  var back;
+  document.addEventListener('mouseover', function (e) {
+    var a = e.target.closest && e.target.closest('nav a[href], .trk a[href], .tracks a[href], a.cover[href], .tag a[href], .places a[href]');
+    if (!a) return; var t = trackOf(a.href); if (!t) return;
+    clearTimeout(back); if (t !== want) tune(t);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var a = e.target.closest && e.target.closest('nav a[href], .trk a[href], .tracks a[href], a.cover[href], .tag a[href], .places a[href]');
+    if (!a || a.contains(e.relatedTarget)) return;
+    clearTimeout(back); back = setTimeout(function () { if (want !== here) tune(here); }, 350);
+  });
+  addEventListener('pagehide', function () { Object.keys(players).forEach(function (t) { try { sessionStorage.setItem('sg_mpos_' + t, players[t].currentTime); } catch (e) {} }); });
+  function unlock() { unlocked = true; removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); tune(want); }
   addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
   document.addEventListener('mouseover', function (e) {
     var t = e.target.closest && e.target.closest('[data-sfx-hover]');
@@ -33,11 +88,13 @@
     b.type = 'button'; b.className = 'sfx-toggle';
     var set = function () { b.textContent = on ? 'sound on' : 'sound off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
     set(); sync = set;
-    b.addEventListener('click', function () { on = !on; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} set(); unlocked = true; play('toggle'); });
+    b.addEventListener('click', function () { on = !on; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} set(); unlocked = true; play('toggle'); tune(want); });
     var css = document.createElement('style');
     css.textContent = '.sfx-toggle{position:fixed;z-index:50;left:14px;bottom:12px;font:inherit;font-size:13px;line-height:1;padding:6px 8px;background:rgba(255,255,255,.7);color:#1a1a1a;border:1px solid rgba(0,0,0,.25);border-radius:2px;cursor:pointer}.sfx-toggle:hover{background:#fff}.sfx-toggle[aria-pressed=false]{opacity:.6}';
     document.head.appendChild(css); document.body.appendChild(b);
+    label = document.createElement('span'); label.className = 'sfx-song'; label.setAttribute('aria-live', 'polite'); document.body.appendChild(label);
+    var c2 = document.createElement('style'); c2.textContent = '.sfx-song{position:fixed;z-index:50;left:92px;bottom:15px;font:13px/1 "Sofia Hand",cursive;color:#5d5852;pointer-events:none;white-space:nowrap}.sfx-song:empty{display:none}@media (max-width:560px){.sfx-song{display:none}}'; document.head.appendChild(c2);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', button); else button();
-  window.sfx = { play: play, set: function (v) { on = !!v; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} sync(); } };
+  window.sfx = { play: play, set: function (v) { on = !!v; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} sync(); tune(want); } };
 })();
