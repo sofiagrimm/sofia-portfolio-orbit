@@ -4,91 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofia Grimm</title>
-<meta name="description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Researcher, artist, writer, builder, archivist, editor, consultant and explorer.">
+<meta name="description" content="Sofia Grimm is a researcher, archivist, builder and puzzler at Yale, class of 2029.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-<meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Researcher, artist, writer, builder, archivist, editor, consultant and explorer. Yale, class of 2029.">
+<meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Sofia is a researcher, an archivist, a builder and a puzzler. Yale, class of 2029.">
 <meta property="og:url" content="https://www.sofiagrimm.com/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f27bb6">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fb017b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=League+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,700;6..72,800&display=swap">
 <style>
-/* Front page: only her headshot and three lines of type.
-   1  SOFIA  in a fashion-week Didone, so big it runs edge to edge
-   2  IS A   in an ultra-condensed poster gothic, black on hot pink
-   3  the blank, a rotating word in Didone italic, with two hand-drawn asterisks */
-:root{--pink:#f27bb6;--ink:#141217;--cream:#fff6ee;--didone:'Bodoni Moda',Didot,'Times New Roman',serif;--gothic:'League Gothic','Arial Narrow',sans-serif}
+/* Built from two /taste studies (notes in DESIGN.md).
+   From System Magazine: one serif family for everything, cover lines set straight onto the picture,
+   stacked flush-left at 0.95 leading, one accent (#fee800), square hairline chrome, 9:16 covers
+   edge to edge that scroll sideways, expo-out motion on transform only.
+   From Susan Alexandra: one object, one flat color, no gutters between tiles. */
+:root{--acc:#fee800;--ink:#000;--paper:#fff;--serif:'Newsreader','Times New Roman',Times,serif;
+  --h:100vh;--w:calc(var(--h)*9/16);--ease:cubic-bezier(.19,1,.22,1)}
+@supports (height:100dvh){:root{--h:100dvh}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--pink);color:var(--ink);overflow:hidden}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{background:var(--ink);color:var(--ink);font-family:var(--serif);font-variation-settings:'opsz' 72;overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.menu{position:fixed;top:16px;right:20px;z-index:9;display:flex;gap:16px;list-style:none}
-.menu a{font:italic 500 16px/1 var(--didone);text-decoration:none;color:var(--ink)}
-.menu a:hover,.menu a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.strip{display:flex;height:var(--h);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.cover{position:relative;flex:0 0 var(--w);height:var(--h);overflow:hidden;display:block;color:var(--acc)}
+.cover .lines{position:absolute;z-index:2;left:calc(var(--w)*.09);top:calc(var(--h)*.075);right:calc(var(--w)*.06)}
+.cover h1,.cover h2{font-weight:800;font-size:calc(var(--w)*.155);line-height:.95;letter-spacing:-.019em}
+.cover p{margin-top:calc(var(--w)*.04);max-width:24ch;font-weight:400;font-size:calc(var(--w)*.04);line-height:1.15;letter-spacing:-.01em}
+.cover p b{font-weight:700;border-bottom:1px solid currentColor}
+.obj{position:absolute;z-index:1;transition:transform .7s var(--ease)}
+.cover:hover .obj,.cover:focus-visible .obj{transform:translateY(-1.2%)}
 
-.poster{position:relative;height:100vh;height:100svh;overflow:hidden}
-.l1{position:absolute;z-index:1;left:0;right:0;top:3vh;text-align:center;
-  font:400 min(29vw,46vh)/.8 var(--didone);font-variation-settings:'opsz' 96;letter-spacing:-.04em}
-.l2{position:absolute;z-index:3;left:2.5vw;top:45vh;font:400 min(30vh,19vw)/.82 var(--gothic);letter-spacing:.005em;text-transform:uppercase}
-.l2 span{display:block}
-.l3{position:absolute;z-index:4;left:0;right:0;bottom:4vh;text-align:center;white-space:nowrap;
-  font:italic 400 min(17vw,30vh)/.9 var(--didone);font-variation-settings:'opsz' 96;letter-spacing:-.035em}
-.l3 a{text-decoration:none;color:var(--cream);display:inline-block;animation:in .55s cubic-bezier(.2,.8,.2,1) both;
-  text-shadow:0 .02em .06em rgba(20,18,23,.18)}
-.l3 a:hover{color:var(--ink)}
-@keyframes in{from{opacity:0;transform:translateY(.2em)}}
+/* 1. Sofia is a */
+.c-sofia{background:#fb017b}
+.c-sofia h1{font-size:calc(var(--w)*.31);line-height:.9;letter-spacing:-.025em}
+.c-sofia h1 span{display:block}
+.c-sofia .obj{left:-4%;right:-4%;bottom:0;width:108%}
+.c-sofia .who{position:absolute;z-index:2;left:calc(var(--w)*.09);bottom:calc(var(--h)*.03);color:var(--paper);font-weight:700;font-size:calc(var(--w)*.04);letter-spacing:-.01em}
+/* 2. researcher */
+.c-research{background:#003399}
+.c-research .obj{right:-6%;bottom:0;height:64%}
+/* 3. archivist */
+.c-archive{background:#6b0000}
+.c-archive .obj{left:12%;bottom:9%;width:82%}
+/* 4. builder */
+.c-build{background:#7a6c00}
+.c-build .obj{bottom:12%;width:44%}
+.c-build .k{left:12%;transform:rotate(-9deg)}
+.c-build .j{left:44%;bottom:15%;transform:rotate(7deg)}
+.c-build:hover .k{transform:rotate(-12deg) translateY(-2%)}
+.c-build:hover .j{transform:rotate(10deg) translateY(-2%)}
+/* 5. puzzler */
+.c-puzzle{background:var(--paper);color:var(--ink)}
+.grid{position:absolute;left:calc(var(--w)*.09);right:calc(var(--w)*.09);bottom:calc(var(--h)*.11);display:grid;grid-template-columns:repeat(7,1fr);border:2px solid var(--ink);background:var(--ink);gap:1px}
+.grid i{aspect-ratio:1;background:var(--paper);font:700 normal calc(var(--w)*.05)/1 var(--serif);display:grid;place-items:center;text-transform:uppercase}
+.grid i.b{background:var(--ink)}
+.grid i.y{background:var(--acc)}
 
-.me{position:absolute;z-index:2;left:50%;bottom:0;height:min(84vh,62vw);width:auto;transform:translateX(-46%);pointer-events:none}
-.ast{position:absolute;z-index:4;width:min(9vw,13vh);pointer-events:none}
-.a1{right:7vw;top:36vh;transform:rotate(12deg)}
-.a2{right:16vw;top:51vh;width:min(5vw,8vh);transform:rotate(-8deg)}
+/* chrome: one hairline bar, like a magazine's buy button */
+.bar{position:fixed;z-index:5;left:50%;bottom:calc(var(--h)*.025);transform:translateX(-50%);display:flex;background:var(--paper);box-shadow:0 0 0 1px var(--ink)}
+.bar a{display:block;padding:10px 14px 11px;font:700 18px/1 var(--serif);letter-spacing:-.01em;border-left:1px solid var(--ink)}
+.bar a:first-child{border-left:0}
+.bar a:hover{background:var(--ink);color:var(--paper)}
+.hint{position:fixed;z-index:5;right:16px;bottom:calc(var(--h)*.025 + 8px);color:var(--paper);font:400 16px/1 var(--serif);mix-blend-mode:difference;transition:opacity .4s}
+.hint.gone{opacity:0}
 
+/* phones: covers stack top to bottom instead */
 @media (max-aspect-ratio:3/4){
-  .l1{top:7vh;font-size:30vw}
-  .l2{top:24vh;font-size:20vw}
-  .me{height:62vh;transform:translateX(-40%)}
-  .l3{font-size:19vw;bottom:6vh}
-  .a1{top:26vh;right:6vw}.a2{top:38vh}
-  .menu{left:16px;right:16px;justify-content:center;flex-wrap:wrap}
+  :root{--w:100vw;--h:min(177.78vw,100vh)}
+  @supports (height:100svh){:root{--h:min(177.78vw,100svh)}}
+  body{overflow:auto}
+  .strip{display:block;height:auto;overflow:visible;scroll-snap-type:y mandatory}
+  .cover{scroll-snap-align:start}
+  .bar{bottom:12px}.bar a{padding:9px 10px 10px;font-size:15px}
+  .hint{display:none}
+  html{scroll-snap-type:y mandatory}
 }
-@media (prefers-reduced-motion:reduce){.l3 a{animation:none}}
+@media (prefers-reduced-motion:reduce){.obj{transition:none}.cover:hover .obj{transform:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Site"><ul class="menu"><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
-<main class="poster" id="main">
-  <h1 class="sr-only">Sofia Grimm</h1>
-  <p class="l1" aria-hidden="true">SOFIA</p>
-  <p class="l2" aria-hidden="true"><span>IS A</span></p>
-  <img class="me" src="img/stickers/headshot-cut.webp" alt="Sofia Grimm" width="690" height="682">
-  <p class="l3" id="word"></p>
-  <img class="ast a1" src="img/deco/asterisk-ink.svg" alt="">
-  <img class="ast a2" src="img/deco/asterisk-cherry.svg" alt="">
+<main class="strip" id="strip">
+  <a class="cover c-sofia" href="about.html" aria-label="Sofia is a. About Sofia.">
+    <div class="lines"><h1><span>Sofia</span><span>is a</span></h1></div>
+    <img class="obj" src="img/stickers/headshot-cut.webp" alt="Sofia Grimm" width="690" height="682">
+    <span class="who">Sofia Grimm, Yale &rsquo;29</span>
+  </a>
+  <a class="cover c-research" href="research.html">
+    <div class="lines"><h2>researcher.</h2><p>Locus coeruleus axons in the Higley Lab, and carbon screening at Yale SEAS. <b>Research</b></p></div>
+    <img class="obj" src="img/stickers/me-cover.webp" alt="Sofia at the bench with a pipette" width="708" height="1054" loading="lazy">
+  </a>
+  <a class="cover c-archive" href="research.html">
+    <div class="lines"><h2>archivist.</h2><p>All 420 case files of Harvey Cushing&rsquo;s brain tumor registry, transcribed. <b>Research</b></p></div>
+    <img class="obj" src="img/desk/case-files.webp" alt="A bundle of old case files tied with string" width="541" height="418" loading="lazy">
+  </a>
+  <a class="cover c-build" href="projects.html">
+    <div class="lines"><h2>builder.</h2><p>Vantage, NeuroPrint and the rest, laid out on a pool table. <b>Projects</b></p></div>
+    <img class="obj k" src="img/stickers/cKspade.webp" alt="" width="287" height="390" loading="lazy">
+    <img class="obj j" src="img/stickers/card-joker.webp" alt="" width="303" height="412" loading="lazy">
+  </a>
+  <a class="cover c-puzzle" href="crossword.html">
+    <div class="lines"><h2>puzzler.</h2><p>Eighteen answers about her, in a crossword. <b>Play it</b></p></div>
+    <div class="grid" aria-hidden="true">
+      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>s</i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i>p</i><i class="b"></i>
+      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>a</i><i></i>
+      <i class="y">c</i><i class="y">u</i><i class="y">s</i><i class="y">h</i><i class="y">i</i><i class="y">n</i><i class="y">g</i>
+      <i></i><i class="b"></i><i></i><i></i><i class="b"></i><i>i</i><i class="b"></i>
+      <i></i><i></i><i></i><i></i><i></i><i>s</i><i></i>
+      <i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i>h</i><i class="b"></i>
+    </div>
+  </a>
 </main>
+<nav class="bar" aria-label="Site"><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="lab/index.html">Lab</a><a href="contact.html">Contact</a></nav>
+<span class="hint" id="hint" aria-hidden="true">Scroll &rarr;</span>
 <script>
-// line three: the blank after "sofia is a" changes every couple of seconds,
-// and each word is a link to the page that fits it
 (function () {
-  var words = [['researcher','research.html'],['artist','lab/arts.html'],['writer','contact.html'],['builder','projects.html'],
-    ['archivist','lab/cards.html'],['editor','about.html'],['consultant','projects.html'],['explorer','research-globe.html']];
-  var el = document.getElementById('word'), is = document.querySelector('.l2 span'), i = 0, t;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(k) {
-    var w = words[k], a = document.createElement('a'); a.href = w[1]; a.textContent = w[0];
-    a.setAttribute('aria-label', 'Sofia is ' + (/^[aeiou]/.test(w[0]) ? 'an ' : 'a ') + w[0]);
-    is.textContent = /^[aeiou]/.test(w[0]) ? 'IS AN' : 'IS A';
-    el.innerHTML = ''; el.appendChild(a); i = k;
-  }
-  function go() { clearInterval(t); if (!still) t = setInterval(function () { if (!document.hidden) show((i + 1) % words.length); }, 2200); }
-  show(0); go();
-  el.addEventListener('mouseenter', function () { clearInterval(t); });
-  el.addEventListener('mouseleave', go);
-  el.addEventListener('focusin', function () { clearInterval(t); });
-  el.addEventListener('focusout', go);
+  var s = document.getElementById('strip'), hint = document.getElementById('hint');
+  var sideways = function () { return !matchMedia('(max-aspect-ratio:3/4)').matches; };
+  s.addEventListener('wheel', function (e) {
+    if (!sideways() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); s.scrollLeft += e.deltaY;
+  }, { passive: false });
+  s.addEventListener('scroll', function () { if (s.scrollLeft > 20) hint.classList.add('gone'); });
+  function fit() { if (sideways() && s.scrollWidth <= s.clientWidth + 2) hint.classList.add('gone'); }
+  fit(); addEventListener('resize', fit);
 })();
 </script>
 <script src="gh.js"></script>
