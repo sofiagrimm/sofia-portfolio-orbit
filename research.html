@@ -77,6 +77,13 @@ main.file>.ttl i{white-space:nowrap}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 <script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
+<style>
+.anno{position:absolute;z-index:6;font:400 20px/1.05 var(--hand);letter-spacing:-.02em;color:#c23a35;pointer-events:none;white-space:nowrap}
+.anno svg{position:absolute;overflow:visible;fill:none;stroke:#c23a35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sgFrameWob)}
+.anno.r1{left:calc(100% + 26px);top:22px;transform:rotate(5deg)}
+.anno.r1 svg{right:96%;top:22px;width:52px}
+@media (max-width:900px){.anno{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -97,7 +104,7 @@ main.file>.ttl i{white-space:nowrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <h1 class="ttl" id="t">RESEARCH<i>where I've been</i></h1>
 <div class="side">
-  <div class="cabwrap"><svg class="cab" viewBox="0 0 260 420" role="group" aria-label="A filing cabinet with three drawers">
+  <div class="cabwrap"><span class="anno r1" aria-hidden="true">pull a<br>drawer<svg viewBox="0 0 70 60"><path d="M66 6 C 46 2, 18 10, 8 44 M1 30 L8 46 L20 36"/></svg></span><svg class="cab" viewBox="0 0 260 420" role="group" aria-label="A filing cabinet with three drawers">
   <g filter="url(#cwob)">
   <path d="M14 26 Q14 18 22 18 L238 18 Q246 18 246 26 L246 402 L14 402 Z" fill="#b9d6c2" stroke="#1d1b1a" stroke-width="2.8"/>
   <path d="M20 404 L20 414 M240 404 L240 414" stroke="#1d1b1a" stroke-width="5" stroke-linecap="round"/>
