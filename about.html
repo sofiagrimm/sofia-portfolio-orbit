@@ -186,5 +186,15 @@ h1{margin:0}
 </footer>
 <script src="/sfx.js"></script>
 <script src="/alive.js" defer></script>
+<style>
+/* the tray answers a tap: the thing in the compartment hops and settles */
+.cell{cursor:pointer}
+.cell.hop>*{animation:trayHop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes trayHop{0%{transform:translateY(0)}35%{transform:translateY(-12px) rotate(-3deg)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.cell.hop>*{animation:none}}
+</style>
+<script>
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.cell');if(!c)return;c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');if(window.sfx)window.sfx.play('place')});
+</script>
 </body>
 </html>

@@ -153,3 +153,6 @@ Sofia: "not cohesive". A fresh critic and her saved framed-portfolio pins (Yasme
 - One mat: a 14px oxblood (#6e1a24) frame around the viewport on every page (8px on phones), with a wobbled ink edge. Oxblood comes from the card backs and the felt. The card room's felt sits inside it.
 - One header: "SOFIA Grimm" centred, four tracks left, four right, no numbers. The card room uses it in cream; the home page keeps SOFIA as the hero and shows the right half (about, the lab, contact, the world) in the same spot.
 - One title system: serif caps + script subtitle (RESEARCH / where I've been, ABOUT / all of the above). Crossword keeps its small centred caps by request.
+
+## Sticker book (Dec 21 2026)
+A reason to visit every track: each page hides one sticker (research has two), earned by doing that page's one thing. Open a folder, find the Cushing files, pick a ticket, flip a card, check the crossword, poke the lunch tray, play a lab game, dial the phone. The sticker art is the home page's album-cover drawings (img/stk/*.svg), plus a new flask and a new phone in the same riso recipe. It peels up where you clicked and flies into the "stickers n/8" pill beside the cat. The book shows what's missing, with a hint and a link. Saved in localStorage sg_stk. Motion only on touch; with reduced motion, the pill just counts.

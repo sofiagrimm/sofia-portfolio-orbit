@@ -47,6 +47,7 @@
     '@media print{.sg-cat,.sg-bub{display:none}}'
   ].join('\n');
   document.head.appendChild(css);
+  if (!document.querySelector('script[src="/stickers.js"]')) { var stk = document.createElement('script'); stk.src = '/stickers.js'; stk.defer = true; document.body.appendChild(stk); }
   // the mat around every page (grounds.css .sg-frame), with its own wobble filter for the inked edge
   if (!document.querySelector('.sg-frame')) {
     var fr = document.createElement('div'); fr.className = 'sg-frame'; fr.setAttribute('aria-hidden', 'true');
@@ -56,12 +57,12 @@
 
   // ---------- the cat ----------
   var HINTS = {
-    home: ['pick a record, any record', 'hover a track to hear its song', 'psst. the lab has games'],
-    research: ['tap a cover to open it', 'follow the purple string', 'the archive one is my favourite'],
-    projects: ['pick a card off the table', 'try spinning the roulette', 'list view is at the bottom'],
-    travel: ['spin the globe!', 'pick a ticket and watch it fly', 'Hong Kong is where I started'],
+    home: ['pick a record, any record', 'there\u2019s a sticker hidden on every page', 'psst. the lab has games'],
+    research: ['pull a drawer', 'two stickers live in this cabinet', 'the Cushing files are my favourite'],
+    projects: ['pick a card off the table', 'flip a card for a sticker', 'try spinning the roulette', 'list view is at the bottom'],
+    travel: ['spin the globe!', 'pick a ticket and watch it fly (sticker inside)', 'Hong Kong is where I started'],
     crossword: ['every answer is on this site', 'stuck? try the riddle', 'build the house underneath'],
-    about: ['I drew those cards myself', 'tap the photos', 'that combo is all of me'],
+    about: ['I drew those cards myself', 'tap the lunch tray', 'the receipt has everything'],
     lab: ['the slingshot: 3 stars if first try', 'add a boiling chip!', 'there are old versions of the site in the box'],
     contact: ['dial 1 for email', 'lift the handset', 'dial 0 for the operator'],
     '': ['hi!']
