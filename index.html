@@ -132,8 +132,15 @@ a{color:inherit;text-decoration:none}
     disc: [500, 1110, 860, 42], numR: 282,
     cv: [[30, 812, 162, -9, 1], [170, 630, 176, 6, 2], [392, 566, 158, -4, 1.4], [596, 614, 172, 7, 2.2], [790, 800, 164, -7, 1.2]],
     sleeve: [30, 1082, 940, 560], tracks: [44, 34, 31], tag: [600, 1370, 28] };
+  // tall phones: everything bigger, stacked a little looser
+  var T = { W: 820, H: 1700,
+    sofia: [64, 170, 214], isa: [250, 345, 168], blank: [64, 560, 690, 108, 100],
+    arrow: [0, 0, 0], hrt: [650, 120, 70], st1: [24, 400, 60], nums: null,
+    disc: [410, 1090, 760, 40], numR: 262,
+    cv: [[6, 900, 170, -9, 1], [150, 700, 182, 6, 2], [380, 640, 160, -4, 1.4], [578, 694, 176, 7, 2.2], [640, 905, 166, -7, 1.2]],
+    sleeve: [18, 1085, 784, 600], tracks: [40, 40, 37], tag: [470, 1440, 30] };
   function put(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; if (w != null) el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; }
-  function cfg() { return innerWidth / innerHeight > 1 ? L : P; }
+  function cfg() { var r = innerWidth / innerHeight; return r > 1 ? L : r < .6 ? T : P; }
   function layout() {
     var C = cfg(), s = Math.min(innerWidth / C.W, innerHeight / C.H);
     stage.style.width = C.W + 'px'; stage.style.height = C.H + 'px';
