@@ -8,134 +8,104 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
 <meta property="og:title" content="The Grimm Crossword"><meta property="og:description" content="A crossword about Sofia Grimm's labs, hackathons, languages and cities.">
 <meta property="og:url" content="https://www.sofiagrimm.com/crossword"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcdcda">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="/paper.css">
 <style>
-/* The Grimm Crossword. The solving interface follows the newspaper crossword app people know:
-   yellow square, blue word, clue bar, timer, check and reveal. Around it the page is a Bodoni
-   type poster: thick and thin strokes, giant letters turned on the diagonal, a narrow justified column. */
-:root{--ink:#121212;--paper:#fff;--sel:#ffda00;--word:#a7d8ff;--bar:#dcefff;--wrong:#e63333;--revealed:#2860d8;--line:#959595;
-  --didone:'Bodoni Moda',Didot,'Times New Roman',serif;--franklin:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--franklin);overflow-x:hidden;min-height:100vh}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* the poster around the puzzle */
-.deco{position:fixed;pointer-events:none;user-select:none;color:var(--ink);font-family:var(--didone);font-variation-settings:'opsz' 96;z-index:0}
-.amp{left:-6vw;top:-14vh;font:400 74vh/1 var(--didone);transform:rotate(-14deg)}
-.across{left:-1vw;bottom:-6vh;font:700 22vh/.8 var(--didone);transform:rotate(-90deg);transform-origin:left bottom;translate:15vh 0;letter-spacing:-.02em}
-.down{right:-3vw;bottom:-4vh;font:italic 400 30vh/.8 var(--didone);transform:rotate(-55deg);transform-origin:right bottom;opacity:1}
-.rule-thin{position:fixed;left:0;right:0;top:50%;height:1px;background:var(--ink);transform:rotate(-55deg);z-index:0;pointer-events:none}
-
-header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;padding:18px 28px 0 calc(28px + 12vh)}
-.home{font:italic 600 18px/1 var(--didone);text-decoration:none;background:#fff;padding:6px 10px;margin-left:-10px}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px}
-nav a{font:italic 500 16px/1 var(--didone);text-decoration:none}
-nav a:hover,.home:hover{text-decoration:underline;text-underline-offset:4px}
-
-main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:20px 28px 60px calc(28px + 12vh)}
-.mast{display:flex;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px}
-.mast h1{font:700 clamp(40px,5.4vw,74px)/.9 var(--didone);letter-spacing:-.02em}
-.mast h1 i{font-weight:400}
-.mast p{font:400 14px/1.4 var(--franklin);color:#333;padding-bottom:6px}
-.mast p b{font-weight:700;color:var(--ink)}
-
-.toolbar{display:flex;align-items:center;gap:6px;border-bottom:1px solid #dcdcdc;padding:8px 0;margin-bottom:14px;flex-wrap:wrap}
-.toolbar button{font:600 14px/1 var(--franklin);background:none;border:0;padding:9px 12px;border-radius:4px;cursor:pointer;color:var(--ink)}
-.toolbar button:hover{background:#f0f0f0}
-.timer{font:700 16px/1 var(--franklin);min-width:66px;padding:0 8px;font-variant-numeric:tabular-nums}
-.toolbar .grow{flex:1}
-
-.play{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
-.cluebar{display:flex;align-items:center;gap:12px;background:var(--bar);min-height:52px;padding:10px 16px;margin-bottom:10px;font:500 17px/1.3 var(--franklin)}
-.cluebar b{font-weight:800}
+/* The crossword, printed on a sheet and taped to the same paper as every other page. */
+:root{--sel:#f6d7e3;--word:#efe3f4;--wrong:#b23a48;--revealed:#5b3fb0}
+.sheet{position:relative;display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:40px 56px;align-items:start;margin-top:10px}
+.head{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:10px 40px;flex-wrap:wrap}
+.head .note{padding-bottom:14px;max-width:34ch}
+.paper-card{position:relative;background:#fffdf8;padding:18px 18px 22px;transform:rotate(-.8deg);box-shadow:0 2px 3px rgba(0,0,0,.18),0 30px 50px -24px rgba(0,0,0,.55)}
+.paper-card .tape{left:44%;top:-14px}
+.cluebar{min-height:46px;padding:4px 2px 12px;font:400 19px/1.3 var(--serif)}
+.cluebar b{font:400 21px/1 var(--hand);letter-spacing:-.02em;color:var(--plum);margin-right:.3em}
 .board{position:relative;width:100%}
 .grid{display:grid;border:2px solid var(--ink);background:var(--ink);gap:1px;touch-action:manipulation}
-.cell{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center;cursor:pointer;user-select:none}
-.cell.blk{background:var(--ink);cursor:default}
-.cell .n{position:absolute;left:2px;top:1px;font:500 clamp(8px,1vw,11px)/1 var(--franklin)}
-.cell .ch{font:500 clamp(14px,2.2vw,26px)/1 var(--franklin);text-transform:uppercase;margin-top:6%}
+.cell{position:relative;aspect-ratio:1;background:#fffdf8;display:grid;place-items:center;cursor:pointer;user-select:none}
+.cell.blk{background:#1d1b1a;cursor:default}
+.cell .n{position:absolute;left:2px;top:1px;font:500 clamp(8px,.9vw,10px)/1 var(--label);color:#3a3633}
+.cell .ch{font:400 clamp(16px,2.3vw,27px)/1 var(--hand);text-transform:uppercase;margin-top:8%}
 .cell.word{background:var(--word)}
 .cell.sel{background:var(--sel)}
 .cell.bad .ch{color:var(--wrong)}
-.cell.bad::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:1.5px;background:var(--wrong);transform:rotate(-45deg)}
+.cell.bad::after{content:"";position:absolute;left:14%;right:14%;top:52%;height:1.5px;background:var(--wrong);transform:rotate(-40deg)}
 .cell.rev .ch{color:var(--revealed)}
-.cell.rev::before{content:"";position:absolute;right:0;top:0;border:5px solid transparent;border-top-color:var(--revealed);border-right-color:var(--revealed)}
 #kbd{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
-
-.clues{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.clues h2{font:700 12px/1 var(--franklin);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #dcdcdc;padding-bottom:8px;margin-bottom:6px}
-.clues ol{list-style:none;max-height:62vh;overflow:auto}
-.clues li{display:flex;gap:10px;padding:6px 8px;font:400 15px/1.35 var(--franklin);cursor:pointer;border-left:10px solid transparent;border-radius:0}
-.clues li b{min-width:20px;text-align:right;font-weight:700}
-.clues li.cur{background:var(--word)}
-.clues li.other{border-left-color:var(--word)}
-.clues li.done{color:#999}
-
-.colophon{margin-top:40px;max-width:260px;font:400 13px/1.45 var(--didone);text-align:justify;hyphens:auto;column-count:1}
-.colophon:first-line{font-variant:small-caps}
-
-.solved{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(255,255,255,.82)}
+.tools{display:flex;align-items:baseline;gap:4px 20px;flex-wrap:wrap;margin-top:16px}
+.tools button{all:unset;cursor:pointer;font:400 20px/1 var(--hand);letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tools button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.tools .timer{font:500 14px/1 var(--label);color:var(--soft);font-variant-numeric:tabular-nums;margin-right:auto}
+#pause,#checkw,#rev{display:none}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px}
+.clues h2{font:400 40px/1 var(--script);color:var(--plum);margin-bottom:10px}
+.clues ol{list-style:none}
+.clues li{display:flex;gap:10px;padding:5px 8px;font:400 17px/1.35 var(--serif);cursor:pointer}
+.clues li b{min-width:22px;text-align:right;font:400 19px/1.3 var(--hand);color:var(--soft)}
+.clues li.cur{background:linear-gradient(transparent 8%,var(--hi) 8%,var(--hi) 92%,transparent 92%)}
+.clues li.other{box-shadow:inset 3px 0 0 var(--pink)}
+.clues li.done{color:#9a948c;text-decoration:line-through;text-decoration-thickness:1px}
+.solved{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(220,220,218,.75)}
 .solved.on{display:grid}
-.solved div{background:#fff;border:1px solid var(--ink);padding:34px 40px 30px;text-align:center;max-width:380px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
-.solved h2{font:italic 400 44px/1 var(--didone);margin-bottom:10px}
-.solved p{font:400 16px/1.4 var(--franklin)}
-.solved button{margin-top:18px;font:700 15px var(--franklin);background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
-
-@media (max-width:980px){.play{grid-template-columns:1fr}.clues ol{max-height:none}}
-@media (max-width:640px){header,main{padding-left:16px;padding-right:16px}.amp,.across,.down,.rule-thin{opacity:.08}.clues{grid-template-columns:1fr}}
+.solved>div{position:relative;background:#fffdf8;padding:34px 40px 30px;text-align:center;max-width:380px;transform:rotate(-1.5deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.5)}
+.solved h2{font:400 54px/1 var(--script);color:var(--plum);margin-bottom:10px}
+.solved p{font:400 20px/1.3 var(--hand);letter-spacing:-.02em}
+.solved button{all:unset;cursor:pointer;margin-top:18px;font:400 22px/1 var(--hand);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1000px){.sheet{grid-template-columns:1fr}.paper-card{transform:none}}
+@media (max-width:560px){.clues{grid-template-columns:1fr}.paper-card{padding:12px 10px 16px}}
 </style>
 </head>
 <body>
-<div class="deco amp" aria-hidden="true">&amp;</div>
-<div class="deco across" aria-hidden="true">Across</div>
-<div class="deco down" aria-hidden="true">Down</div>
-
-<header>
-  <a class="home" href="/">Sofia Grimm</a>
-  <nav aria-label="Site"><ul><li><a href="/research">research</a></li><li><a href="/projects">projects</a></li><li><a href="/crossword" aria-current="page">crossword</a></li><li><a href="/about">about</a></li><li><a href="/lab/">the lab</a></li><li><a href="/contact">contact</a></li></ul></nav>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="name" href="/" aria-label="Sofia Grimm, back to the title page">SOFIA<i>Grimm</i></a>
+  <nav aria-label="Site"><ul class="trk">
+    <li><a href="/research" data-sfx-hover="paper"><b>01</b>research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper"><b>02</b>projects</a></li>
+    <li><a href="/crossword" aria-current="page" data-sfx-hover="paper"><b>03</b>crossword</a></li>
+    <li><a href="/about" data-sfx-hover="paper"><b>04</b>about</a></li>
+    <li><a href="/lab/" data-sfx-hover="paper"><b>05</b>the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper"><b>06</b>contact</a></li>
+  </ul></nav>
 </header>
-
 <main id="main">
-  <div class="mast">
-    <h1>The Grimm <i>Crossword</i></h1>
-    <p><b>December 2026.</b> By Sofia Grimm. Every answer is somewhere on this site.</p>
+<div class="sheet">
+  <div class="head">
+    <h1 class="ttl">CROSSWORD<i>the Grimm one</i></h1>
+    <p class="note">every answer is somewhere on this site. tap a square, tap again to turn, and type.</p>
   </div>
-  <div class="toolbar">
-    <span class="timer" id="timer" aria-label="Time">0:00</span>
-    <button type="button" id="pause">Pause</button>
-    <span class="grow"></span>
-    <button type="button" id="clear">Clear</button>
-    <button type="button" id="checkw">Check word</button>
-    <button type="button" id="check">Check puzzle</button>
-    <button type="button" id="revw">Reveal word</button>
-    <button type="button" id="rev">Reveal puzzle</button>
-  </div>
-  <div class="play">
-    <div>
-      <div class="cluebar" id="cluebar" aria-live="polite"></div>
-      <div class="board">
-        <div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div>
-        <input id="kbd" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type answers here">
-      </div>
+  <div class="paper-card">
+    <span class="tape" aria-hidden="true"></span>
+    <div class="cluebar" id="cluebar" aria-live="polite"></div>
+    <div class="board">
+      <div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div>
+      <input id="kbd" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type answers here">
     </div>
-    <div class="clues">
-      <section><h2>Across</h2><ol id="ca"></ol></section>
-      <section><h2>Down</h2><ol id="cd"></ol></section>
+    <div class="tools">
+      <span class="timer" id="timer" aria-label="Time">0:00</span>
+      <button type="button" id="pause">pause</button>
+      <button type="button" id="check">check</button>
+      <button type="button" id="checkw">check word</button>
+      <button type="button" id="revw">reveal a word</button>
+      <button type="button" id="rev">reveal all</button>
+      <button type="button" id="clear">clear</button>
     </div>
   </div>
-  <p class="colophon">Set in Bodoni and Franklin. Giambattista Bodoni cut his types in Parma, with strokes that swing from hairline to heavy; this page borrows the swing. Click a square to start, click again to turn, and type. Tab moves to the next word.</p>
+  <div class="clues">
+    <section><h2>across</h2><ol id="ca"></ol></section>
+    <section><h2>down</h2><ol id="cd"></ol></section>
+  </div>
+</div>
 </main>
 
-<div class="solved" id="solved" role="dialog" aria-modal="true" aria-labelledby="sv"><div><h2 id="sv">You solved it!</h2><p id="svp"></p><button type="button" id="svb">Admire the grid</button></div></div>
+<div class="solved" id="solved" role="dialog" aria-modal="true" aria-labelledby="sv"><div><span class="tape" aria-hidden="true" style="left:42%;top:-14px"></span><h2 id="sv">you solved it!</h2><p id="svp"></p><button type="button" id="svb">admire the grid</button></div></div>
 
-<script src="sfx.js"></script>
+<script src="/sfx.js"></script>
 <script>
-var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", "", ""], ["P", "Y", "T", "O", "R", "C", "H", "", "", "", "", "", "P", "", "", "V"], ["", "", "", "N", "", "", "", "", "", "S", "E", "V", "I", "L", "L", "A"], ["", "H", "I", "G", "L", "E", "Y", "", "", "", "", "", "P", "", "", "N"], ["", "", "", "K", "", "", "", "", "", "Y", "A", "L", "E", "", "", "T"], ["L", "E", "G", "O", "", "", "D", "", "", "", "", "", "T", "", "", "A"], ["A", "", "", "N", "E", "U", "R", "O", "P", "R", "I", "N", "T", "", "", "G"], ["T", "", "", "G", "", "", "O", "", "", "", "", "", "E", "", "", "E"], ["I", "", "J", "", "C", "U", "S", "H", "I", "N", "G", "", "", "C", "", ""], ["N", "", "U", "", "", "", "O", "", "", "", "", "B", "", "H", "", ""], ["", "", "L", "", "", "", "P", "R", "O", "T", "E", "O", "M", "I", "C", "S"], ["", "", "I", "", "", "", "H", "", "", "", "", "D", "", "C", "", ""], ["", "", "A", "R", "C", "H", "I", "V", "E", "S", "", "O", "", "A", "", ""], ["", "", "", "", "", "", "L", "", "", "", "", "N", "", "G", "", ""], ["F", "E", "R", "M", "I", "L", "A", "B", "", "", "", "I", "", "O", "", ""]], "words": [["CUSHING", 8, 4, "A", "Harvey ___, whose brain tumor registry I transcribed, all 420 case files"], ["DROSOPHILA", 5, 6, "D", "Fly behind my enhancer trap line at Stan-X"], ["PROTEOMICS", 10, 6, "A", "Top-down ___, my work in the Sun Lab"], ["NEUROPRINT", 6, 3, "A", "Parkinson's tracker that took 3rd at HackDartmouth"], ["ARCHIVES", 12, 2, "A", "Where I spend a lot of time with the Cushing registry"], ["HONGKONG", 0, 3, "D", "Where I grew up"], ["FERMILAB", 14, 0, "A", "Where I trained CNNs to sort gravitational lenses"], ["PIPETTE", 1, 12, "D", "What I'm holding in most of my lab photos"], ["SEVILLA", 2, 9, "A", "Spanish city where I shadowed doctors, all in Spanish"], ["PYTORCH", 1, 0, "A", "Framework behind my lens classifiers"], ["VANTAGE", 1, 15, "D", "My Polymarket terminal, Best Solo Hack at YHack"], ["CHICAGO", 8, 13, "D", "Where I moved at fourteen for high school"], ["HIGLEY", 3, 1, "A", "Yale School of Medicine lab where I study locus coeruleus axons"], ["BODONI", 9, 11, "D", "Typeface on this very page"], ["JULIA", 8, 2, "D", "Language of my green vehicle routing model"], ["YALE", 4, 9, "A", "Where I study, class of 2029"], ["LEGO", 5, 0, "A", "A House Like Yours is 724 pieces of this"], ["LATIN", 5, 0, "D", "One of my four languages, rated working"]]};
+var PUZ = {"grid": [["", "", "", "H", "", "", "", "", "", "", "", "", "", "", "", ""], ["P", "Y", "T", "O", "R", "C", "H", "", "", "", "", "", "P", "", "", "V"], ["", "", "", "N", "", "", "", "", "", "S", "E", "V", "I", "L", "L", "A"], ["", "H", "I", "G", "L", "E", "Y", "", "", "", "", "", "P", "", "", "N"], ["", "", "", "K", "", "", "", "", "", "Y", "A", "L", "E", "", "", "T"], ["L", "E", "G", "O", "", "", "D", "", "", "", "", "", "T", "", "", "A"], ["A", "", "", "N", "E", "U", "R", "O", "P", "R", "I", "N", "T", "", "", "G"], ["T", "", "", "G", "", "", "O", "", "", "", "", "", "E", "", "", "E"], ["I", "", "J", "", "C", "U", "S", "H", "I", "N", "G", "", "", "C", "", ""], ["N", "", "U", "", "", "", "O", "", "", "", "", "B", "", "H", "", ""], ["", "", "L", "", "", "", "P", "R", "O", "T", "E", "O", "M", "I", "C", "S"], ["", "", "I", "", "", "", "H", "", "", "", "", "D", "", "C", "", ""], ["", "", "A", "R", "C", "H", "I", "V", "E", "S", "", "O", "", "A", "", ""], ["", "", "", "", "", "", "L", "", "", "", "", "N", "", "G", "", ""], ["F", "E", "R", "M", "I", "L", "A", "B", "", "", "", "I", "", "O", "", ""]], "words": [["CUSHING", 8, 4, "A", "Harvey ___, whose brain tumor registry I transcribed, all 420 case files"], ["DROSOPHILA", 5, 6, "D", "Fly behind my enhancer trap line at Stan-X"], ["PROTEOMICS", 10, 6, "A", "Top-down ___, my work in the Sun Lab"], ["NEUROPRINT", 6, 3, "A", "Parkinson's tracker that took 3rd at HackDartmouth"], ["ARCHIVES", 12, 2, "A", "Where I spend a lot of time with the Cushing registry"], ["HONGKONG", 0, 3, "D", "Where I grew up"], ["FERMILAB", 14, 0, "A", "Where I trained CNNs to sort gravitational lenses"], ["PIPETTE", 1, 12, "D", "What I'm holding in most of my lab photos"], ["SEVILLA", 2, 9, "A", "Spanish city where I shadowed doctors, all in Spanish"], ["PYTORCH", 1, 0, "A", "Framework behind my lens classifiers"], ["VANTAGE", 1, 15, "D", "My Polymarket terminal, Best Solo Hack at YHack"], ["CHICAGO", 8, 13, "D", "Where I moved at fourteen for high school"], ["HIGLEY", 3, 1, "A", "Yale School of Medicine lab where I study locus coeruleus axons"], ["BODONI", 9, 11, "D", "Italian typeface with hairline strokes, cut in Parma"], ["JULIA", 8, 2, "D", "Language of my green vehicle routing model"], ["YALE", 4, 9, "A", "Where I study, class of 2029"], ["LEGO", 5, 0, "A", "A House Like Yours is 724 pieces of this"], ["LATIN", 5, 0, "D", "One of my four languages, rated working"]]};
 (function () {
   var G = PUZ.grid, H = G.length, W = G[0].length, gridEl = document.getElementById('grid'), kbd = document.getElementById('kbd');
   gridEl.style.gridTemplateColumns = 'repeat(' + W + ',1fr)';
