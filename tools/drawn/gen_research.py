@@ -8,7 +8,7 @@ P = '/home/claude/sofia-portfolio-orbit/research.html'
 
 DRAWERS = [
   ('yale', 'now, at Yale', ['higley', 'cushing', 'pcdd']),
-  ('summers', 'the summers before', ['fermi', 'sun', 'stanx']),
+  ('summers', 'summers', ['fermi', 'sun', 'stanx']),
   ('abroad', 'abroad', ['ccir', 'sevilla']),
 ]
 # folder colour (measured from the folder-tab UI pins, softened to sit with the riso covers), tab name, place line, margin note
@@ -28,19 +28,20 @@ def cabinet():
     # a mint steel cabinet in the riso recipe: ink lines, flat mint, a faint second pass off register.
     # each drawer is its own group so the open one can slide out.
     d = []
+    import random; random.seed(5)
     for k, (key, label, _) in enumerate(DRAWERS):
-        y = 40 + k * 108
+        y = 40 + k * 108 + random.uniform(-1.5, 1.5); j = lambda: round(random.uniform(-2.2, 2.2), 1)
         d.append(f'''<g class="dr" data-d="{key}" transform="translate(0 0)">
-  <path d="M26 {y} L234 {y} L234 {y+96} L26 {y+96} Z" fill="#cfe5d6"/>
+  <path d="M{26+j()} {y+j()} L{234+j()} {y+j()} L{234+j()} {y+96+j()} L{26+j()} {y+96+j()} Z" fill="#cfe5d6"/>
   <path d="M34 {y+8} L226 {y+8} L226 {y+88} L34 {y+88} Z" fill="none" stroke="{INK}" stroke-width="1.6" opacity=".55"/>
-  <path d="M26 {y} L234 {y} L234 {y+96} L26 {y+96} Z" fill="none" stroke="{INK}" stroke-width="2.6"/>
+  <path d="M{26+j()} {y+j()} L{234+j()} {y+j()} L{234+j()} {y+96+j()} L{26+j()} {y+96+j()} Z" fill="none" stroke="{INK}" stroke-width="2.6"/><path d="M{40+j()} {y+90} l{30+j()} 0 M{170+j()} {y+12} l{24+j()} 0" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
   <rect x="78" y="{y+18}" width="104" height="32" rx="3" fill="#f6efe0" stroke="#a07a2c" stroke-width="2.4"/>
-  <text x="130" y="{y+41}" text-anchor="middle" font-family="'Sofia Hand',cursive" font-size="{17 if len(label) < 14 else 14}" fill="{INK}">{html.escape(label)}</text>
+  <text x="130" y="{y+41}" text-anchor="middle" font-family="'Sofia Hand',cursive" font-size="17" fill="{INK}">{html.escape(label)}</text>
   <path d="M104 {y+66} Q104 {y+60} 112 {y+60} L148 {y+60} Q156 {y+60} 156 {y+66}" fill="none" stroke="#a07a2c" stroke-width="4" stroke-linecap="round"/>
   <path d="M104 {y+66} Q104 {y+60} 112 {y+60} L148 {y+60} Q156 {y+60} 156 {y+66}" fill="none" stroke="{INK}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
 </g>''')
     body = f'''<svg class="cab" viewBox="0 0 260 420" role="group" aria-label="A filing cabinet with three drawers">
-  <g filter="url(#rwob)">
+  <g filter="url(#cwob)">
   <path d="M14 26 Q14 18 22 18 L238 18 Q246 18 246 26 L246 402 L14 402 Z" fill="#b9d6c2" stroke="{INK}" stroke-width="2.8"/>
   <path d="M20 404 L20 414 M240 404 L240 414" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
   {''.join(d)}
@@ -79,7 +80,7 @@ for m in re.finditer(r"(\w+): \['(.*?)', '(.*?)', '(.*?)'\]", s[s.index('var R =
 assert len(R) == 8, R.keys()
 
 main = f'''<main id="main" class="file">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="side">
   <h1 class="ttl" id="t">RESEARCH<i>where I've been</i></h1>
   <div class="cabwrap">{cabinet()}
@@ -120,7 +121,7 @@ main.file{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px 56
 .folder.front{z-index:3}
 .folder.front.flip{animation:pull .45s cubic-bezier(.34,1.3,.64,1)}
 @keyframes pull{0%{transform:translateY(-46px) rotate(-1.5deg)}100%{transform:none}}
-.in{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:22px 34px;padding:clamp(22px,3vw,40px) clamp(22px,3vw,44px);height:100%;box-sizing:border-box;position:relative}
+.in{display:grid;grid-template-columns:minmax(170px,40%) 1fr;gap:22px 34px;padding:clamp(22px,3vw,40px) clamp(22px,3vw,44px);height:100%;box-sizing:border-box;position:relative}
 .pic{position:relative;margin:0;transform:rotate(-3deg);align-self:start}
 .pic{width:100%}.pic .cv{display:block;aspect-ratio:3/4;border:2.5px solid #1d1b1a;box-shadow:5px 6px 0 rgba(29,27,26,.16);background:#fff;overflow:hidden}
 .pic .cv svg{display:block;width:100%;height:100%}

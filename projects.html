@@ -359,7 +359,8 @@ html.list-mode body > nav .nav-name{color:#f6ead2!important}html.list-mode body 
 .card-back{box-shadow:6px 8px 0 rgba(40,8,6,.4)!important}
 .card-scene:not(.flipped):hover .card-back,.card-scene.revealed:hover .card-back{box-shadow:10px 13px 0 rgba(243,201,105,.55)!important}
 .card-scene.drawn .card-back{box-shadow:0 0 0 3px #f3c969,10px 12px 0 rgba(40,8,6,.4)!important}
-#cornerSpill{filter:drop-shadow(-6px 8px 0 rgba(40,8,6,.4))!important}
+#cornerSpill{filter:url(#propWob) drop-shadow(-6px 8px 0 rgba(40,8,6,.4))!important}
+#roulette svg{filter:url(#propWob)}
 .deck .b5{box-shadow:5px 7px 0 rgba(40,8,6,.38)!important}
 /* the card close-up sits on a pale wash of the page instead of a dark navy blur */
 #cardPopupOverlay.visible{background:rgba(253,246,238,.82)!important;backdrop-filter:blur(3px)}
@@ -1487,7 +1488,7 @@ html.list-mode body > nav .nav-name{color:#f6ead2!important}html.list-mode body 
     let old=document.getElementById('cornerSpill');if(old)old.remove();
     if(innerWidth<760)return;
     // black and red stacks spilling in from the corner, some tall, some short, a couple knocked over
-    const stacks=[[112,30,6,3],[90,44,3,3],[128,58,4,2],[104,70,7,2],[78,26,2,2],[126,92,5,3],[96,98,2,3],[64,56,1,2],[118,8,3,3],[82,82,4,3]];
+    const stacks=[[112,30,5,3],[90,46,3,2],[126,62,4,0],[100,74,2,3],[120,90,3,2]];
     const el=document.createElement('div');el.id='cornerSpill';
     el.innerHTML=chips(stacks)+`<div class="spill-dice">${dice([[20,20,-14,5],[46,44,10,6],[70,22,-8,3]])}</div>`;
     document.body.appendChild(el);

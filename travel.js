@@ -33,7 +33,7 @@
   const landG = el('g', {}, g);
   const routeG = el('g', {}, g);
   const rim = el('path', { fill: 'none', stroke: '#1d1b1a', 'stroke-width': 3.2 }, g);
-  const gloss = el('path', { d: 'M120 140 Q150 92 210 70', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .55 }, svg);
+  // no glare streak: light comes from the paper, not a gloss
   const plane = el('g', { class: 'plane' }, svg);
   plane.innerHTML = '<path d="M-14 0 L12 -2 Q18 0 12 2 Z M-2 -1 L-8 -13 L-3 -13 L6 -1 Z M-2 1 L-8 13 L-3 13 L6 1 Z M-12 -1 L-15 -6 L-12 -6 L-8 -1Z M-12 1 L-15 6 L-12 6 L-8 1Z" fill="#fffaf3" stroke="#1d1b1a" stroke-width="1.6" stroke-linejoin="round"/>';
   plane.style.display = 'none';
@@ -45,7 +45,7 @@
     countries = fc.features;
     countries.forEach((f) => {
       const v = VISITED.includes(f.properties.name);
-      f._p = el('path', { fill: v ? '#f4b3c9' : '#fffaf3', stroke: '#1d1b1a', 'stroke-width': v ? 1.5 : 1.1, 'stroke-linejoin': 'round' }, landG);
+      f._p = el('path', { fill: v ? '#f4b3c9' : '#fffaf3', stroke: '#1d1b1a', 'stroke-width': v ? 2.2 : 1.7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, landG);
     });
     draw();
   });

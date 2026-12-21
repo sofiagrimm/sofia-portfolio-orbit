@@ -15,7 +15,7 @@ html[data-page="about"] body{background-color:#fde9f1!important;background-image
 /* lab: lilac graph paper (glitter eyeshadow pins) */
 html[data-page="lab"] body{background-color:#efe9fa!important;background-image:linear-gradient(rgba(108,82,176,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(108,82,176,.18) 1px,transparent 1px)!important;background-size:30px 30px!important}
 /* contact: the pink wall she keeps pinning */
-html[data-page="contact"] body{background-color:#f592bd!important;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px)!important;background-size:7px 7px!important}
+html[data-page="contact"] body{background-color:#f592bd!important;background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px)!important;background-size:30px 30px!important}
 html[data-page="contact"] .foot,html[data-page="contact"] .foot a{color:#1d1b1a}
 /* projects: the card room. One big hand-inked felt (img/felt-red.webp, drawn by work/felt.py): a wobbling
    printed lattice and a suit in every diamond, after the suit-pattern fabric pin. No glow. */

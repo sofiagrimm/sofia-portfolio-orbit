@@ -82,7 +82,7 @@
     '<circle cx="200" cy="200" r="146" fill="#5a3a1c"/>' + pockets + frets +
     '<circle cx="200" cy="200" r="146" fill="none" stroke="url(#rlGold)" stroke-width="3"/>' +
     '<circle cx="200" cy="200" r="111" fill="url(#rlCone)"/><circle cx="200" cy="200" r="111" fill="none" stroke="#1d1b1a" stroke-width="3.5"/>' +
-    '<ellipse cx="176" cy="172" rx="58" ry="40" fill="#fff" opacity=".22" transform="rotate(-30 176 172)"/>' +
+    
     arms + '<circle cx="200" cy="200" r="28" fill="url(#rlHub)"/>' +
     '<circle cx="200" cy="200" r="19" fill="url(#rlHub)" stroke="#1d1b1a" stroke-width="2.5"/><circle cx="200" cy="200" r="10" fill="url(#rlKnob)"/><circle cx="196" cy="195" r="3.5" fill="#fffbe8" opacity=".9"/></g>' +
     '<circle id="rlBallEl" cx="200" cy="18" r="8" fill="url(#rlBall)" stroke="#1d1b1a" stroke-width="2.5"/>' +
