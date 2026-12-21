@@ -128,3 +128,15 @@ The cards are the subject and are never restyled; everything else is the table t
 
 **Motion.** Only when touched: a drink sloshes, the ice clinks, the matchbook flips open on a lit match.
 Nothing loops on its own.
+
+## Direction: the research file (research), Dec 21 2026
+
+**Purpose.** Eight pieces of research, grouped by where they happened, opened one at a time.
+**Idea.** Sofia's filing cabinet. A mint steel cabinet with three drawers (now at Yale, the summers before,
+abroad); the open drawer's folders stand in a stack with staggered tabs, the front one open.
+**References** (her Pinterest, measured): the folder-tab website pins (salmon #d0997a, stone #d4d0c9, pale aqua
+#c8e3e9, mauve-grey #bfb0ae, manila #f1e6d6, green #88c985, periwinkle #8f95ca, butter #e9d48d, rose #e1cbcd),
+the mint line-art filing cabinet pin, and her own saved red-marker quote cards for the margin notes.
+**Covers.** No photos. Each project's cover is redrawn in the title page's riso recipe: one ink colour of line
+art, a flat tint shape, a pastel ground, a faint second pass off register, the same wobble filter.
+**Motion.** Only on touch: a drawer slides, a folder lifts out and drops to the front.

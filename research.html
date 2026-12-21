@@ -15,112 +15,65 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/paper.css">
 <style>
-/* the board: covers pinned to paper, joined in order by one purple string */
-.board{position:relative;aspect-ratio:1320/1620;margin-top:-10px}
-.board>.ttl{position:absolute;left:0;top:10px;width:46%;font-size:clamp(54px,6.6vw,96px)}
-.board .lede{position:absolute;left:1%;top:calc(300/1620*100%);width:30%}
-.str{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.str path{fill:none;stroke:var(--string);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.str circle{fill:var(--string)}
-
-.bk{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);width:calc(200/1320*100%);
-  transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.2,1);z-index:2}
-.bk button{all:unset;display:block;width:100%;cursor:pointer;background:#fbfaf6;padding:6% 6% 0;
-  box-shadow:0 1px 2px rgba(0,0,0,.22),0 18px 26px -14px rgba(0,0,0,.55)}
-.bk:hover,.bk:focus-within{transform:rotate(0deg) translateY(-8px);z-index:4}
-.bk button:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
-.bk .cap{display:block;text-align:center;font:400 clamp(13px,1.35vw,19px)/1 var(--hand);letter-spacing:-.02em;color:var(--soft);padding:.7em 0 .75em}
-
-/* each cover is its own little book jacket */
-.cv{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;container-type:inline-size}
-.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv .t{position:absolute;z-index:2}
-
-.c-higley img{object-position:62% 50%;filter:saturate(.85)}
-.c-higley::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,34,74,.1) 40%,rgba(26,34,74,.78))}
-.c-higley .t{left:7%;right:7%;bottom:6%;font:400 17cqi/.95 var(--script);color:#fff}
-.c-higley .t small{display:block;font:500 6.5cqi/1 var(--label);letter-spacing:.14em;margin-top:6%;color:#c9d2f4}
-
-.c-cushing{background:#6c1b2b}
-.c-cushing img{inset:auto 8% 6% 8%;width:84%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
-.c-cushing .t{left:0;right:0;top:8%;text-align:center;font:italic 400 13cqi/1 var(--serif);color:#e9cf9b}
-.c-cushing .t small{display:block;font:400 8cqi/1.2 var(--hand);color:#f3dfb6;margin-top:5%;font-style:normal}
-
-.c-pcdd img{object-position:58% 30%}
-.c-pcdd .t{left:0;right:0;bottom:9%;background:#f4c3d6;padding:4% 7% 5%;font:700 10.5cqi/1 var(--label);letter-spacing:-.01em;color:#1d1b1a;transform:rotate(-3deg) scale(1.06)}
-.c-pcdd .t small{display:block;font:400 6.5cqi/1.1 var(--serif);font-style:italic;margin-top:3%}
-
-.c-fermi img{filter:grayscale(1) contrast(1.1) brightness(.55)}
-.c-fermi .ring{position:absolute;z-index:1;left:22%;top:20%;width:56%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,#fff6d6 0 6%,rgba(255,246,214,0) 13%,rgba(255,246,214,0) 56%,rgba(255,214,150,.95) 61%,rgba(255,246,214,.55) 66%,rgba(255,246,214,0) 72%)}
-.c-fermi .t{left:0;right:0;bottom:7%;text-align:center;font:400 12cqi/1 var(--serif);color:#fff;letter-spacing:.02em}
-.c-fermi .t small{display:block;font:500 6cqi/1 var(--label);letter-spacing:.16em;margin-top:5%;color:#ffd9a0}
-
-.c-sun img{filter:contrast(1.05) brightness(.8)}
-.c-sun::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,20,.82) 0 34%,rgba(20,24,20,0) 60%)}
-.c-sun .t{z-index:3;left:8%;right:8%;top:8%;font:400 13cqi/1.02 var(--hand);color:#f5f3ea;letter-spacing:-.02em;text-shadow:0 0 1px rgba(255,255,255,.4)}
-.c-sun .t small{display:block;font-size:.6em;margin-top:6%;color:#e6f0dc}
-
-.c-stanx{background:#f2d64b}
-.c-stanx .gfp{position:absolute;left:18%;top:30%;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b9ff7a 0 18%,#3fcf4a 36%,rgba(30,140,40,.25) 62%,rgba(30,140,40,0) 72%)}
-.c-stanx .t{left:8%;right:8%;top:7%;font:500 16cqi/.92 var(--serif);color:#1d1b1a}
-.c-stanx .t small{display:block;font:italic 400 9cqi/1 var(--serif);margin-top:4%}
-.c-stanx .b{position:absolute;left:8%;bottom:7%;font:500 6cqi/1 var(--label);letter-spacing:.12em;color:#1d1b1a}
-
-.c-ccir{background:#f3ede0}
-.c-ccir svg{position:absolute;left:0;top:22%;width:100%;height:62%}
-.c-ccir .t{left:8%;right:8%;top:6%;font:700 10cqi/1 var(--label);color:#1d1b1a}
-.c-ccir .t small{display:block;font:400 7.5cqi/1.1 var(--serif);font-style:italic;color:#5d5852;margin-top:3%}
-.c-ccir .b{position:absolute;left:8%;bottom:6%;font:400 9cqi/1 var(--hand);color:#b23a48}
-
-.c-sev{background:
-  radial-gradient(circle at 50% 50%,#f6f1e2 0 18%,transparent 19%) 0 0/25% 18.75%,
-  conic-gradient(from 45deg,#1f4f9c 0 25%,#f6f1e2 0 50%,#1f4f9c 0 75%,#f6f1e2 0) 0 0/25% 18.75%}
-.c-sev .t{left:12%;right:12%;top:34%;background:#fbf7ec;padding:9% 6%;text-align:center;font:400 11cqi/1.02 var(--serif);color:#1f4f9c;box-shadow:0 0 0 2px #1f4f9c inset,0 0 0 5px #fbf7ec inset}
-.c-sev .t small{display:block;font:400 8cqi/1 var(--hand);color:#b23a48;margin-top:6%}
-
-/* the handwritten notes around the covers */
-.hn{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);transform:rotate(var(--r,0deg));
-  font:400 clamp(14px,1.6vw,22px)/1.15 var(--hand);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.hn.big{font-size:clamp(20px,2.6vw,36px);color:var(--plum)}
-.fl{position:absolute;left:calc(var(--x)/1320*100%);top:calc(var(--y)/1620*100%);width:calc(var(--w)/1320*100%);transform:rotate(var(--r,0deg));mix-blend-mode:multiply;opacity:.9}
-.board .tape{z-index:5}
-.globe{position:absolute;left:calc(860/1320*100%);top:calc(1660/1620*100%)}
-.globe a{text-decoration-thickness:1px;text-underline-offset:4px}
-
-/* the index card that opens from a cover */
-dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(560px,92vw);overflow:visible}
-dialog::backdrop{background:rgba(29,27,26,.35)}
-.card{position:relative;background:#fffdf8;padding:40px 36px 50px;transform:rotate(-1deg);
-  background-image:linear-gradient(transparent 0 66px,#e7a0a8 66px 67.5px,transparent 67.5px),repeating-linear-gradient(transparent 0 29px,#c9d8ee 29px 30px);
-  background-position:0 0,0 8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.card .tape{left:42%;top:-14px}
-.card h2{font:500 30px/36px var(--serif);margin-bottom:8px}
-.card .where{font:400 21px/30px var(--hand);letter-spacing:-.02em;color:var(--soft)}
-.card p:not(.where){font-size:18px;line-height:30px;margin-top:0}
-.card .thumb{position:absolute;right:-34px;top:-40px;width:110px;transform:rotate(8deg);background:#fbfaf6;padding:6px;box-shadow:0 10px 18px -8px rgba(0,0,0,.5);pointer-events:none}
-.card .thumb .cv{width:100%}
-.card h2{padding-right:70px}
-.card .x{all:unset;cursor:pointer;position:absolute;left:30px;bottom:10px;font:400 20px/1 var(--hand);color:var(--plum);padding:4px 6px}
-.card .x:focus-visible{outline:2px solid var(--plum)}
-
-@media (max-width:760px){
-  .board{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;padding-bottom:20px}
-  .board>.ttl,.board .lede{position:static;width:auto;grid-column:1/-1}
-  .str,.hn,.fl,.board>.tape{display:none}
-  .bk{position:relative;left:auto;top:auto;width:auto}
-  .bk .cap{font-size:16px}
-  .hn.keep{display:block;position:static;grid-column:1/-1;white-space:normal;transform:none;font-size:24px;margin-top:10px}
-  .globe{position:static;grid-column:1/-1}
+/* the research file: a mint cabinet, folders with staggered tabs (folder-tab UI pins), the front one open */
+main.file{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px 56px;align-items:start;padding-bottom:40px}
+.side .ttl{font-size:clamp(50px,5.6vw,86px);margin-bottom:22px}
+.side .ttl i{white-space:nowrap}
+.cabwrap{position:relative;max-width:300px}
+.cab{display:block;width:100%;height:auto;overflow:visible}
+.cab .dr{transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+.cab .dr.open{transform:translate(0,10px)}
+.cab .dr.open rect{fill:#f4b3c9}
+.drs{position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,1fr);padding:4.3% 5.4% 4.6%}
+.drb{all:unset;cursor:pointer;border-radius:4px;color:transparent;font-size:1px;overflow:hidden}
+.drb:hover~.x{}
+.drb:focus-visible{outline:2px solid var(--plum);outline-offset:-6px}
+.files{position:relative;margin-top:clamp(40px,7vw,120px)}
+.drawer[hidden]{display:none}
+.tabs{position:relative;height:44px;z-index:20}
+.tab{all:unset;position:absolute;bottom:-2px;left:calc(4% + var(--i) * 31%);width:27%;height:40px;box-sizing:border-box;padding:9px 16px 0;cursor:pointer;
+  background:var(--c);border:2.5px solid #1d1b1a;border-bottom:0;border-radius:12px 12px 0 0;font:400 clamp(17px,1.5vw,22px)/1 var(--hand);letter-spacing:-.02em;color:#1d1b1a;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .25s cubic-bezier(.34,1.56,.64,1);transform:translateY(calc(var(--back,0) * -1px))}
+.tab:hover{transform:translateY(calc(var(--back,0) * -1px - 5px))}
+.tab:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.tab[aria-selected="true"]{z-index:4}
+.stack{position:relative;z-index:1;min-height:clamp(420px,40vw,520px)}
+.folder{position:absolute;inset:0;background:var(--c);border:2.5px solid #1d1b1a;border-radius:0 14px 14px 14px;box-shadow:7px 8px 0 rgba(29,27,26,.14);
+  transform:translateY(calc(var(--back,0) * -1px)) rotate(calc(var(--tilt,0) * 1deg));transition:transform .4s cubic-bezier(.34,1.3,.64,1)}
+.folder:not(.front) .in{visibility:hidden}
+.folder.front{z-index:3}
+.folder.front.flip{animation:pull .45s cubic-bezier(.34,1.3,.64,1)}
+@keyframes pull{0%{transform:translateY(-46px) rotate(-1.5deg)}100%{transform:none}}
+.in{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:22px 34px;padding:clamp(22px,3vw,40px) clamp(22px,3vw,44px);height:100%;box-sizing:border-box;position:relative}
+.pic{position:relative;margin:0;transform:rotate(-3deg);align-self:start}
+.pic{width:100%}.pic .cv{display:block;aspect-ratio:3/4;border:2.5px solid #1d1b1a;box-shadow:5px 6px 0 rgba(29,27,26,.16);background:#fff;overflow:hidden}
+.pic .cv svg{display:block;width:100%;height:100%}
+.pic .clip{position:absolute;left:18%;top:-26px;width:22px;height:60px;z-index:2;transform:rotate(6deg)}
+.idx{background:#fbfaf6;border:2px solid #1d1b1a;padding:20px 24px 22px;align-self:start;transform:rotate(.8deg);
+  background-image:repeating-linear-gradient(transparent 0 27px,#cfe0f1 27px 28px);border-left:6px double #e7a0a8}
+.idx h2{font:500 clamp(22px,2vw,30px)/1.1 var(--serif);margin:0 0 4px}
+.idx .where{font:400 clamp(16px,1.35vw,19px)/1.2 var(--hand);letter-spacing:-.02em;color:#4a1631;margin:0 0 14px}
+.idx .sum{font:400 clamp(16px,1.25vw,18px)/1.55 var(--serif);margin:0;max-width:52ch}
+.note{position:absolute;right:clamp(18px,3vw,40px);bottom:clamp(14px,2vw,26px);margin:0;max-width:16ch;text-align:right;
+  font:400 clamp(20px,1.9vw,28px)/1.05 var(--hand);letter-spacing:-.02em;color:#c23a35;transform:rotate(-4deg)}
+.globe{grid-column:2;font:400 18px/1.3 var(--hand);letter-spacing:-.02em;color:var(--soft);text-align:right;margin:8px 0 0}
+@media (max-width:860px){
+  main.file{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr 120px;align-items:end;gap:12px}
+  .side .ttl{font-size:clamp(36px,11vw,46px);margin:0;min-width:0}
+  .side{min-width:0}
+  .cabwrap{max-width:120px}
+  .files{margin-top:10px}
+  .tab{width:31%;left:calc(1% + var(--i) * 33%);padding:10px 8px 0;font-size:16px}
+  .in{grid-template-columns:1fr;padding:20px}
+  .pic{max-width:180px}
+  .stack{min-height:0}
+  .folder{position:relative;inset:auto}
+  .folder:not(.front){display:none}
+  .note{position:static;text-align:left;margin-top:6px}
+  .globe{grid-column:1}
 }
-
-/* clipart: ink outlines, flat pink offset shadows */
-.bk button{border:2.5px solid #1d1b1a;box-shadow:5px 6px 0 var(--pop)}
-.bk:hover button,.bk:focus-within button{box-shadow:7px 9px 0 var(--pop)}
-.cv{border:2px solid #1d1b1a}
-.card{border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop);background-image:linear-gradient(transparent 0 66px,#e7a0a8 66px 67.5px,transparent 67.5px),repeating-linear-gradient(transparent 0 29px,#cfe0f1 29px 30px)}
-.card .thumb{border:2px solid #1d1b1a;box-shadow:4px 4px 0 var(--pop2)}
-.str path{stroke-width:3}
+@media (prefers-reduced-motion:reduce){.folder,.tab,.cab .dr{transition:none}.folder.front.flip{animation:none}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 </head>
@@ -139,100 +92,102 @@ dialog::backdrop{background:rgba(29,27,26,.35)}
     <li><a href="/world" data-sfx-hover="paper"><b>08</b>the world</a></li>
   </ul></nav>
 </header>
-<main id="main">
-<section class="board" aria-labelledby="t">
+<main id="main" class="file">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rwob" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="side">
   <h1 class="ttl" id="t">RESEARCH<i>where I've been</i></h1>
-
-  <svg class="str" viewBox="0 0 1320 1620" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M790 52 C 880 120, 960 150, 1030 202 S 760 400, 660 442 S 330 520, 260 572 S 560 760, 620 832 S 960 700, 1060 772 S 480 1080, 360 1142 S 780 1180, 860 1232"/>
-    <circle cx="790" cy="52" r="8"/><circle cx="1030" cy="202" r="8"/><circle cx="660" cy="442" r="8"/><circle cx="260" cy="572" r="8"/>
-    <circle cx="620" cy="832" r="8"/><circle cx="1060" cy="772" r="8"/><circle cx="360" cy="1142" r="8"/><circle cx="860" cy="1232" r="8"/>
-  </svg>
-
-  <p class="hn big keep" style="--x:330;--y:372;--r:-4deg">now, at Yale</p>
-
-  <div class="bk" style="--x:690;--y:40;--r:-3deg">
-    <button type="button" data-open="higley" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-higley"><img src="/img/photos/lab-desk.webp" alt="" width="1200" height="900" loading="lazy"><span class="t">Locus Coeruleus<small>HIGLEY LAB</small></span></span>
-      <span class="cap">New Haven, now</span>
-    </button>
+  <div class="cabwrap"><svg class="cab" viewBox="0 0 260 420" role="group" aria-label="A filing cabinet with three drawers">
+  <g filter="url(#rwob)">
+  <path d="M14 26 Q14 18 22 18 L238 18 Q246 18 246 26 L246 402 L14 402 Z" fill="#b9d6c2" stroke="#1d1b1a" stroke-width="2.8"/>
+  <path d="M20 404 L20 414 M240 404 L240 414" stroke="#1d1b1a" stroke-width="5" stroke-linecap="round"/>
+  <g class="dr" data-d="yale" transform="translate(0 0)">
+  <path d="M26 40 L234 40 L234 136 L26 136 Z" fill="#cfe5d6"/>
+  <path d="M34 48 L226 48 L226 128 L34 128 Z" fill="none" stroke="#1d1b1a" stroke-width="1.6" opacity=".55"/>
+  <path d="M26 40 L234 40 L234 136 L26 136 Z" fill="none" stroke="#1d1b1a" stroke-width="2.6"/>
+  <rect x="78" y="58" width="104" height="32" rx="3" fill="#f6efe0" stroke="#a07a2c" stroke-width="2.4"/>
+  <text x="130" y="81" text-anchor="middle" font-family="'Sofia Hand',cursive" font-size="17" fill="#1d1b1a">now, at Yale</text>
+  <path d="M104 106 Q104 100 112 100 L148 100 Q156 100 156 106" fill="none" stroke="#a07a2c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M104 106 Q104 100 112 100 L148 100 Q156 100 156 106" fill="none" stroke="#1d1b1a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</g><g class="dr" data-d="summers" transform="translate(0 0)">
+  <path d="M26 148 L234 148 L234 244 L26 244 Z" fill="#cfe5d6"/>
+  <path d="M34 156 L226 156 L226 236 L34 236 Z" fill="none" stroke="#1d1b1a" stroke-width="1.6" opacity=".55"/>
+  <path d="M26 148 L234 148 L234 244 L26 244 Z" fill="none" stroke="#1d1b1a" stroke-width="2.6"/>
+  <rect x="78" y="166" width="104" height="32" rx="3" fill="#f6efe0" stroke="#a07a2c" stroke-width="2.4"/>
+  <text x="130" y="189" text-anchor="middle" font-family="'Sofia Hand',cursive" font-size="14" fill="#1d1b1a">the summers before</text>
+  <path d="M104 214 Q104 208 112 208 L148 208 Q156 208 156 214" fill="none" stroke="#a07a2c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M104 214 Q104 208 112 208 L148 208 Q156 208 156 214" fill="none" stroke="#1d1b1a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</g><g class="dr" data-d="abroad" transform="translate(0 0)">
+  <path d="M26 256 L234 256 L234 352 L26 352 Z" fill="#cfe5d6"/>
+  <path d="M34 264 L226 264 L226 344 L34 344 Z" fill="none" stroke="#1d1b1a" stroke-width="1.6" opacity=".55"/>
+  <path d="M26 256 L234 256 L234 352 L26 352 Z" fill="none" stroke="#1d1b1a" stroke-width="2.6"/>
+  <rect x="78" y="274" width="104" height="32" rx="3" fill="#f6efe0" stroke="#a07a2c" stroke-width="2.4"/>
+  <text x="130" y="297" text-anchor="middle" font-family="'Sofia Hand',cursive" font-size="17" fill="#1d1b1a">abroad</text>
+  <path d="M104 322 Q104 316 112 316 L148 316 Q156 316 156 322" fill="none" stroke="#a07a2c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M104 322 Q104 316 112 316 L148 316 Q156 316 156 322" fill="none" stroke="#1d1b1a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</g>
+  </g></svg>
+    <div class="drs" role="group" aria-label="Drawers"><button type="button" class="drb" data-d="yale" aria-pressed="true" aria-controls="d-yale" data-sfx-click="slide">now, at Yale</button><button type="button" class="drb" data-d="summers" aria-pressed="false" aria-controls="d-summers" data-sfx-click="slide">the summers before</button><button type="button" class="drb" data-d="abroad" aria-pressed="false" aria-controls="d-abroad" data-sfx-click="slide">abroad</button></div>
   </div>
-  <p class="hn" style="--x:930;--y:96;--r:5deg">confocal, IHC,<br>a lot of mice</p>
-
-  <div class="bk" style="--x:930;--y:190;--r:4deg">
-    <button type="button" data-open="cushing" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-cushing"><img src="/img/desk/case-files.webp" alt="" width="541" height="418" loading="lazy"><span class="t">The Cushing<br>Registry<small>420 case files</small></span></span>
-      <span class="cap">New Haven, now</span>
-    </button>
+</div>
+<section class="files" aria-labelledby="t"><div class="drawer" id="d-yale" data-d="yale" >
+  <div class="tabs" role="tablist" aria-label="now, at Yale"><button type="button" role="tab" class="tab" id="t-higley" aria-controls="f-higley" aria-selected="true" data-k="higley" style="--c:#c8e3e9;--i:0" data-sfx-click="paper">Higley Lab</button><button type="button" role="tab" class="tab" id="t-cushing" aria-controls="f-cushing" aria-selected="false" data-k="cushing" style="--c:#e8cfd2;--i:1" data-sfx-click="paper">Cushing Registry</button><button type="button" role="tab" class="tab" id="t-pcdd" aria-controls="f-pcdd" aria-selected="false" data-k="pcdd" style="--c:#ecd896;--i:2" data-sfx-click="paper">Activated Carbon</button></div>
+  <div class="stack"><article class="folder" id="f-higley" role="tabpanel" aria-labelledby="t-higley" data-k="higley" style="--c:#c8e3e9;--i:0">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#eef2fb"/><g filter="url(#rwob)"><g transform="translate(45 58) scale(1.1) translate(-45 -58)"><circle cx="46" cy="46" r="30" fill="#cddcf5"/></g><g transform="translate(45 58) scale(1.1) translate(-45 -58)" fill="none" stroke="#2346a8" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 44 q4 -6 10 -2 q5 5 0 10 q-6 4 -10 -2 q-2 -3 0 -6z"/><circle cx="45" cy="46" r="1.6"/><path d="M50 50 Q60 58 64 70 Q67 79 75 84 M64 70 q6 -2 9 2 M69 78 q-1 5 3 8"/><path d="M41 42 Q34 32 24 30 M34 33 q-2 -6 -8 -8 M40 51 Q32 58 26 56 M32 56 q-4 4 -2 9 M48 41 Q50 30 58 24 M53 31 q6 -2 8 2"/><path d="M18 92 Q20 84 30 84 Q40 84 42 90 Q43 94 38 95 L22 95 Q17 95 18 92z"/><circle cx="21" cy="84" r="3.2"/><circle cx="25" cy="83" r="2.6"/><path d="M42 92 q8 2 10 -4"/><circle cx="20.5" cy="88" r=".5"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(45 58) scale(1.1) translate(-45 -58)" fill="none" stroke="#2346a8" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 44 q4 -6 10 -2 q5 5 0 10 q-6 4 -10 -2 q-2 -3 0 -6z"/><circle cx="45" cy="46" r="1.6"/><path d="M50 50 Q60 58 64 70 Q67 79 75 84 M64 70 q6 -2 9 2 M69 78 q-1 5 3 8"/><path d="M41 42 Q34 32 24 30 M34 33 q-2 -6 -8 -8 M40 51 Q32 58 26 56 M32 56 q-4 4 -2 9 M48 41 Q50 30 58 24 M53 31 q6 -2 8 2"/><path d="M18 92 Q20 84 30 84 Q40 84 42 90 Q43 94 38 95 L22 95 Q17 95 18 92z"/><circle cx="21" cy="84" r="3.2"/><circle cx="25" cy="83" r="2.6"/><path d="M42 92 q8 2 10 -4"/><circle cx="20.5" cy="88" r=".5"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Higley Lab, Locus Coeruleus</h2><p class="where">Neuroscience, Yale School of Medicine. New Haven, CT.</p><p class="sum">Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</p></div>
+    <p class="note" aria-hidden="true">confocal, IHC, a lot of mice</p>
   </div>
-  <p class="hn" style="--x:1000;--y:530;--r:-3deg">I read every one.</p>
-
-  <div class="bk" style="--x:560;--y:430;--r:-2deg">
-    <button type="button" data-open="pcdd" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-pcdd"><img src="/img/photos/pipette.webp" alt="" width="900" height="1200" loading="lazy"><span class="t">Activated Carbon<small>a drug deactivation device</small></span></span>
-      <span class="cap">Yale SEAS, now</span>
-    </button>
+</article><article class="folder" id="f-cushing" role="tabpanel" aria-labelledby="t-cushing" data-k="cushing" style="--c:#e8cfd2;--i:1">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#fbeaea"/><g filter="url(#rwob)"><g><path d="M12 108 L12 44 Q12 16 45 16 Q78 16 78 44 L78 108Z" fill="#f1c4cc"/></g><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g><g transform="translate(.6 .45)" opacity=".42"><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Harvey Cushing Brain Tumor Registry</h2><p class="where">History of Medicine, Yale. New Haven, CT.</p><p class="sum">Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p></div>
+    <p class="note" aria-hidden="true">I read every one.</p>
   </div>
-  <p class="hn" style="--x:370;--y:470;--r:-6deg">14 carbons,<br>5 suppliers</p>
-  <p class="hn big keep" style="--x:840;--y:560;--r:3deg">earlier</p>
-
-  <div class="bk" style="--x:160;--y:560;--r:3deg">
-    <button type="button" data-open="fermi" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-fermi"><img src="/img/photos/atrium.webp" alt="" width="900" height="1200" loading="lazy"><span class="ring"></span><span class="t">Einstein Rings<small>FERMILAB</small></span></span>
-      <span class="cap">Batavia, IL, 2023</span>
-    </button>
+</article><article class="folder" id="f-pcdd" role="tabpanel" aria-labelledby="t-pcdd" data-k="pcdd" style="--c:#ecd896;--i:2">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#e8f3ef"/><g filter="url(#rwob)"><g transform="translate(45 60) scale(1.1) translate(-45 -60)"><rect x="16" y="22" width="58" height="72" rx="29" fill="#c3e3d8"/></g><g transform="translate(45 60) scale(1.1) translate(-45 -60)" fill="none" stroke="#1d6458" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M34 40 L34 84 Q34 92 42 92 L48 92 Q56 92 56 84 L56 40 M31 40 L59 40"/><path d="M36 64 q2 -2 4 0 q2 -2 4 0 q2 -2 4 0 q2 -2 4 0 q2 -2 3 0"/><circle cx="39" cy="72" r="1.8"/><circle cx="45" cy="70" r="2"/><circle cx="51" cy="73" r="1.7"/><circle cx="41" cy="79" r="2.1"/><circle cx="48" cy="80" r="1.9"/><circle cx="53" cy="84" r="1.6"/><circle cx="43" cy="86" r="1.8"/><path d="M60 10 L60 26 Q60 30 57 33 L54 36 M64 10 L64 26 Q64 30 61 33 L56 38 M58 10 L66 10 L66 6 L58 6 Z"/><path d="M54 41 q-1 3 1 4 q2 -1 1 -4z"/><path d="M14 100 q0 -6 6 -6 l10 0 q6 0 6 6 q0 6 -6 6 l-10 0 q-6 0 -6 -6z M25 94 L25 106"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(45 60) scale(1.1) translate(-45 -60)" fill="none" stroke="#1d6458" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"><path d="M34 40 L34 84 Q34 92 42 92 L48 92 Q56 92 56 84 L56 40 M31 40 L59 40"/><path d="M36 64 q2 -2 4 0 q2 -2 4 0 q2 -2 4 0 q2 -2 4 0 q2 -2 3 0"/><circle cx="39" cy="72" r="1.8"/><circle cx="45" cy="70" r="2"/><circle cx="51" cy="73" r="1.7"/><circle cx="41" cy="79" r="2.1"/><circle cx="48" cy="80" r="1.9"/><circle cx="53" cy="84" r="1.6"/><circle cx="43" cy="86" r="1.8"/><path d="M60 10 L60 26 Q60 30 57 33 L54 36 M64 10 L64 26 Q64 30 61 33 L56 38 M58 10 L66 10 L66 6 L58 6 Z"/><path d="M54 41 q-1 3 1 4 q2 -1 1 -4z"/><path d="M14 100 q0 -6 6 -6 l10 0 q6 0 6 6 q0 6 -6 6 l-10 0 q-6 0 -6 -6z M25 94 L25 106"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>PCDD, Activated-Carbon Screening</h2><p class="where">Biomedical Engineering, Yale SEAS. New Haven, CT.</p><p class="sum">Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p></div>
+    <p class="note" aria-hidden="true">14 carbons, 5 suppliers</p>
   </div>
-  <p class="hn" style="--x:40;--y:900;--r:-4deg">40,000 lenses,<br>zero telescopes</p>
-
-  <div class="bk" style="--x:520;--y:820;--r:-4deg">
-    <button type="button" data-open="sun" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-sun"><img src="/img/photos/chalkboard.webp" alt="" width="1200" height="900" loading="lazy"><span class="t">top-down proteomics<small>Sun Lab</small></span></span>
-      <span class="cap">East Lansing, MI</span>
-    </button>
+</article></div>
+</div><div class="drawer" id="d-summers" data-d="summers" hidden>
+  <div class="tabs" role="tablist" aria-label="the summers before"><button type="button" role="tab" class="tab" id="t-fermi" aria-controls="f-fermi" aria-selected="true" data-k="fermi" style="--c:#cfd0ec;--i:0" data-sfx-click="paper">Fermilab</button><button type="button" role="tab" class="tab" id="t-sun" aria-controls="f-sun" aria-selected="false" data-k="sun" style="--c:#c4dfb0;--i:1" data-sfx-click="paper">Sun Lab</button><button type="button" role="tab" class="tab" id="t-stanx" aria-controls="f-stanx" aria-selected="false" data-k="stanx" style="--c:#f1e6d6;--i:2" data-sfx-click="paper">Stan-X</button></div>
+  <div class="stack"><article class="folder" id="f-fermi" role="tabpanel" aria-labelledby="t-fermi" data-k="fermi" style="--c:#cfd0ec;--i:0">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#efecfa"/><g filter="url(#rwob)"><g transform="translate(45 52) scale(1.15) translate(-45 -52)"><circle cx="45" cy="50" r="31" fill="#d8d0f3"/></g><g transform="translate(45 52) scale(1.15) translate(-45 -52)" fill="none" stroke="#3b2b8f" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="50" rx="7" ry="4.5" transform="rotate(-25 45 50)"/><path d="M38 50 q7 -3 14 0" transform="rotate(-25 45 50)"/><path d="M45 30 A20 20 0 0 1 65 50" stroke-width="2.6"/><path d="M65 54 A20 20 0 0 1 49 70" stroke-width="2"/><path d="M42 70 A20 20 0 0 1 25 52" stroke-width="2.4"/><path d="M25 46 A20 20 0 0 1 39 31" stroke-width="1.8"/><path d="M14 16 l1 2.2 2.4 .3 -1.8 1.6 .5 2.3 -2.1 -1.2 -2.1 1.2 .5 -2.3 -1.8 -1.6 2.4 -.3z M74 88 l.8 1.8 2 .3 -1.5 1.3 .4 1.9 -1.7 -1 -1.7 1 .4 -1.9 -1.5 -1.3 2 -.3z"/><circle cx="72" cy="22" r=".8"/><circle cx="18" cy="84" r=".8"/><circle cx="62" cy="100" r=".8"/><circle cx="24" cy="104" r=".8"/><circle cx="78" cy="64" r=".8"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(45 52) scale(1.15) translate(-45 -52)" fill="none" stroke="#3b2b8f" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="50" rx="7" ry="4.5" transform="rotate(-25 45 50)"/><path d="M38 50 q7 -3 14 0" transform="rotate(-25 45 50)"/><path d="M45 30 A20 20 0 0 1 65 50" stroke-width="2.6"/><path d="M65 54 A20 20 0 0 1 49 70" stroke-width="2"/><path d="M42 70 A20 20 0 0 1 25 52" stroke-width="2.4"/><path d="M25 46 A20 20 0 0 1 39 31" stroke-width="1.8"/><path d="M14 16 l1 2.2 2.4 .3 -1.8 1.6 .5 2.3 -2.1 -1.2 -2.1 1.2 .5 -2.3 -1.8 -1.6 2.4 -.3z M74 88 l.8 1.8 2 .3 -1.5 1.3 .4 1.9 -1.7 -1 -1.7 1 .4 -1.9 -1.5 -1.3 2 -.3z"/><circle cx="72" cy="22" r=".8"/><circle cx="18" cy="84" r=".8"/><circle cx="62" cy="100" r=".8"/><circle cx="24" cy="104" r=".8"/><circle cx="78" cy="64" r=".8"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Gravitational Lens CNN</h2><p class="where">Astrophysics, Fermilab. Batavia, IL.</p><p class="sum">Generated 40,000-image benchmark datasets of double-source plane gravitational lenses and Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.</p></div>
+    <p class="note" aria-hidden="true">40,000 lenses, zero telescopes</p>
   </div>
-  <p class="hn" style="--x:760;--y:1010;--r:4deg">30x more<br>sample in</p>
-
-  <div class="bk" style="--x:960;--y:760;--r:2deg">
-    <button type="button" data-open="stanx" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-stanx"><span class="gfp"></span><span class="t">Enhancer Trap<small>in Drosophila</small></span><span class="b">STAN-X</span></span>
-      <span class="cap">Palo Alto, CA</span>
-    </button>
+</article><article class="folder" id="f-sun" role="tabpanel" aria-labelledby="t-sun" data-k="sun" style="--c:#c4dfb0;--i:1">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#e9f2e6"/><g filter="url(#rwob)"><g transform="translate(46 60) scale(1.12) translate(-46 -60)"><path d="M10 96 Q10 24 45 24 Q80 24 80 96Z" fill="#c9e2c3"/></g><g transform="translate(46 60) scale(1.12) translate(-46 -60)" fill="none" stroke="#28603a" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round"><path d="M14 92 L78 92 M16 92 L16 28"/><path d="M14 40 l4 0 M14 56 l4 0 M14 72 l4 0"/><path d="M22 92 L23 86 L24 92 M28 92 L29.5 74 L31 92 M35 92 L36 64 L37 92 M41 92 L42.4 40 L44 92 M48 92 L49 58 L50 92 M54 92 L55 78 L56 92 M60 92 L61 52 L62 92 M66 92 L67 84 L68 92 M72 92 L72.6 88 L73 92"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(46 60) scale(1.12) translate(-46 -60)" fill="none" stroke="#28603a" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round"><path d="M14 92 L78 92 M16 92 L16 28"/><path d="M14 40 l4 0 M14 56 l4 0 M14 72 l4 0"/><path d="M22 92 L23 86 L24 92 M28 92 L29.5 74 L31 92 M35 92 L36 64 L37 92 M41 92 L42.4 40 L44 92 M48 92 L49 58 L50 92 M54 92 L55 78 L56 92 M60 92 L61 52 L62 92 M66 92 L67 84 L68 92 M72 92 L72.6 88 L73 92"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Sun Lab, Top-Down Proteomics</h2><p class="where">Proteomics, Michigan State. East Lansing, MI.</p><p class="sum">Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.</p></div>
+    <p class="note" aria-hidden="true">30x more sample in</p>
   </div>
-  <p class="hn" style="--x:1010;--y:1100;--r:-3deg">now living in<br>Bloomington</p>
-
-  <div class="bk" style="--x:260;--y:1130;--r:-3deg">
-    <button type="button" data-open="ccir" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-ccir">
-        <span class="t">Low-Emission Routes<small>a model in Julia</small></span>
-        <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M14 132 L 58 132 L 58 84 L 110 84 L 110 40 L 186 40" fill="none" stroke="#b23a48" stroke-width="5" stroke-linejoin="round"/><path d="M14 60 L 80 60 L 80 120 L 186 120" fill="none" stroke="#1f4f9c" stroke-width="5" stroke-linejoin="round" stroke-dasharray="1 0"/><g fill="#fff" stroke="#1d1b1a" stroke-width="3"><circle cx="14" cy="132" r="6"/><circle cx="58" cy="108" r="6"/><circle cx="110" cy="62" r="6"/><circle cx="186" cy="40" r="6"/><circle cx="80" cy="84" r="7"/><circle cx="186" cy="120" r="6"/><circle cx="14" cy="60" r="6"/></g></svg>
-        <span class="b">CCIR</span>
-      </span>
-      <span class="cap">Cambridge, UK, 2023</span>
-    </button>
+</article><article class="folder" id="f-stanx" role="tabpanel" aria-labelledby="t-stanx" data-k="stanx" style="--c:#f1e6d6;--i:2">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#fbf3cf"/><g filter="url(#rwob)"><g transform="translate(45 54) scale(1.55) translate(-45 -54)"><circle cx="45" cy="54" r="16" fill="#a8dc85"/><circle cx="45" cy="54" r="26" fill="#a8dc85" opacity=".45"/></g><g transform="translate(45 54) scale(1.55) translate(-45 -54)" fill="none" stroke="#1d1b1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="58" rx="7" ry="11"/><circle cx="45" cy="44" r="5"/><circle cx="41.5" cy="42.5" r="2" fill="#c23a35" stroke="none"/><circle cx="48.5" cy="42.5" r="2" fill="#c23a35" stroke="none"/><path d="M38 52 Q24 40 22 50 Q22 60 38 58 M52 52 Q66 40 68 50 Q68 60 52 58"/><path d="M41 56 l8 0 M40 61 l10 0 M41 66 l8 0"/><path d="M39 52 l-8 -4 -4 2 M39 58 l-9 2 -3 4 M40 64 l-7 6 -1 4 M51 52 l8 -4 4 2 M51 58 l9 2 3 4 M50 64 l7 6 1 4"/><path d="M43 39 q-3 -6 -7 -7 M47 39 q3 -6 7 -7"/></g><g transform="translate(.6 .45)" opacity=".42"><g transform="translate(45 54) scale(1.55) translate(-45 -54)" fill="none" stroke="#1d1b1a" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="58" rx="7" ry="11"/><circle cx="45" cy="44" r="5"/><circle cx="41.5" cy="42.5" r="2" fill="#c23a35" stroke="none"/><circle cx="48.5" cy="42.5" r="2" fill="#c23a35" stroke="none"/><path d="M38 52 Q24 40 22 50 Q22 60 38 58 M52 52 Q66 40 68 50 Q68 60 52 58"/><path d="M41 56 l8 0 M40 61 l10 0 M41 66 l8 0"/><path d="M39 52 l-8 -4 -4 2 M39 58 l-9 2 -3 4 M40 64 l-7 6 -1 4 M51 52 l8 -4 4 2 M51 58 l9 2 3 4 M50 64 l7 6 1 4"/><path d="M43 39 q-3 -6 -7 -7 M47 39 q3 -6 7 -7"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Stan-X, Enhancer Trap Line</h2><p class="where">Genetics, Stanford. Palo Alto, CA.</p><p class="sum">Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.</p></div>
+    <p class="note" aria-hidden="true">now living in Bloomington</p>
   </div>
-
-  <div class="bk" style="--x:760;--y:1220;--r:4deg">
-    <button type="button" data-open="sevilla" data-sfx-hover="slide" data-sfx-click="paper" aria-haspopup="dialog">
-      <span class="cv c-sev"><span class="t">Clínica Santa Isabel<small>shadowing</small></span></span>
-      <span class="cap">Sevilla, Spain</span>
-    </button>
+</article></div>
+</div><div class="drawer" id="d-abroad" data-d="abroad" hidden>
+  <div class="tabs" role="tablist" aria-label="abroad"><button type="button" role="tab" class="tab" id="t-ccir" aria-controls="f-ccir" aria-selected="true" data-k="ccir" style="--c:#e9bea8;--i:0" data-sfx-click="paper">CCIR</button><button type="button" role="tab" class="tab" id="t-sevilla" aria-controls="f-sevilla" aria-selected="false" data-k="sevilla" style="--c:#dcd8d1;--i:1" data-sfx-click="paper">Sevilla</button></div>
+  <div class="stack"><article class="folder" id="f-ccir" role="tabpanel" aria-labelledby="t-ccir" data-k="ccir" style="--c:#e9bea8;--i:0">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#f6f1e6"/><g filter="url(#rwob)"><g><rect x="12" y="26" width="66" height="58" rx="6" fill="#f2d9d0"/></g><g fill="none" stroke="#b23a48" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M16 76 L32 76 L32 56 L54 56 L54 36 L74 36" stroke-width="2.4"/><path d="M16 46 L40 46 L40 68 L74 68" stroke-dasharray="3 3"/><circle cx="16" cy="76" r="2.6" fill="#f6f1e6"/><circle cx="74" cy="36" r="2.6" fill="#f6f1e6"/><circle cx="16" cy="46" r="2.6" fill="#f6f1e6"/><circle cx="74" cy="68" r="2.6" fill="#f6f1e6"/><path d="M24 96 L64 96 Q68 96 68 100 L68 106 L22 106 L22 100 Q22 96 24 96z M26 100 l8 0 0 3 -8 0z M38 100 l8 0 0 3 -8 0z M50 100 l8 0 0 3 -8 0z"/><circle cx="30" cy="107" r="2.2" fill="#f6f1e6"/><circle cx="60" cy="107" r="2.2" fill="#f6f1e6"/><path d="M14 104 q-4 -1 -6 1 M12 100 q-5 -1 -6 0"/></g><g transform="translate(.6 .45)" opacity=".42"><g fill="none" stroke="#b23a48" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M16 76 L32 76 L32 56 L54 56 L54 36 L74 36" stroke-width="2.4"/><path d="M16 46 L40 46 L40 68 L74 68" stroke-dasharray="3 3"/><circle cx="16" cy="76" r="2.6" fill="#f6f1e6"/><circle cx="74" cy="36" r="2.6" fill="#f6f1e6"/><circle cx="16" cy="46" r="2.6" fill="#f6f1e6"/><circle cx="74" cy="68" r="2.6" fill="#f6f1e6"/><path d="M24 96 L64 96 Q68 96 68 100 L68 106 L22 106 L22 100 Q22 96 24 96z M26 100 l8 0 0 3 -8 0z M38 100 l8 0 0 3 -8 0z M50 100 l8 0 0 3 -8 0z"/><circle cx="30" cy="107" r="2.2" fill="#f6f1e6"/><circle cx="60" cy="107" r="2.2" fill="#f6f1e6"/><path d="M14 104 q-4 -1 -6 1 M12 100 q-5 -1 -6 0"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Cambridge Centre for International Research</h2><p class="where">STEM Research, CCIR. Cambridge, UK.</p><p class="sum">Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.</p></div>
+    <p class="note" aria-hidden="true">written in Julia</p>
   </div>
-  <p class="hn" style="--x:1000;--y:1340;--r:6deg">todo en español</p>
-  <span class="tape" style="left:62%;top:20%;--r:38deg" aria-hidden="true"></span>
-
-  <p class="hn globe keep" style="--x:860;--y:1560">the spinning globe version is in <a href="/research-globe">the lab</a></p>
-</section>
-
-<dialog id="card" aria-labelledby="card-h">
-  <div class="card"><span class="tape" aria-hidden="true"></span>
-    <button class="x" type="button" data-sfx-click="paperdown">close</button>
-    <span class="thumb" aria-hidden="true"></span><h2 id="card-h"></h2><p class="where"></p><p class="body"></p>
+</article><article class="folder" id="f-sevilla" role="tabpanel" aria-labelledby="t-sevilla" data-k="sevilla" style="--c:#dcd8d1;--i:1">
+  <div class="in">
+    <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#eef3fb"/><g filter="url(#rwob)"><g><rect x="14" y="16" width="62" height="52" fill="#cfdcf3"/></g><g fill="none" stroke="#1f4f9c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 L76 16 L76 68 L14 68 Z M35 16 L35 68 M55 16 L55 68 M14 42 L76 42"/><path d="M24.5 22 l5 7 -5 7 -5 -7z M45 22 l5 7 -5 7 -5 -7z M65.5 22 l5 7 -5 7 -5 -7z M24.5 48 l5 7 -5 7 -5 -7z M45 48 l5 7 -5 7 -5 -7z M65.5 48 l5 7 -5 7 -5 -7z"/><circle cx="24.5" cy="29" r="1.2"/><circle cx="45" cy="29" r="1.2"/><circle cx="65.5" cy="29" r="1.2"/><circle cx="24.5" cy="55" r="1.2"/><circle cx="45" cy="55" r="1.2"/><circle cx="65.5" cy="55" r="1.2"/><path d="M30 76 Q28 92 42 96 Q56 98 58 84 Q60 76 66 76 M30 76 l-4 -2 M30 76 l3 -3 M42 96 Q44 106 54 106 Q62 106 62 98"/><circle cx="62" cy="96" r="3.5"/></g><g transform="translate(.6 .45)" opacity=".42"><g fill="none" stroke="#1f4f9c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 L76 16 L76 68 L14 68 Z M35 16 L35 68 M55 16 L55 68 M14 42 L76 42"/><path d="M24.5 22 l5 7 -5 7 -5 -7z M45 22 l5 7 -5 7 -5 -7z M65.5 22 l5 7 -5 7 -5 -7z M24.5 48 l5 7 -5 7 -5 -7z M45 48 l5 7 -5 7 -5 -7z M65.5 48 l5 7 -5 7 -5 -7z"/><circle cx="24.5" cy="29" r="1.2"/><circle cx="45" cy="29" r="1.2"/><circle cx="65.5" cy="29" r="1.2"/><circle cx="24.5" cy="55" r="1.2"/><circle cx="45" cy="55" r="1.2"/><circle cx="65.5" cy="55" r="1.2"/><path d="M30 76 Q28 92 42 96 Q56 98 58 84 Q60 76 66 76 M30 76 l-4 -2 M30 76 l3 -3 M42 96 Q44 106 54 106 Q62 106 62 98"/><circle cx="62" cy="96" r="3.5"/></g></g></g></svg></span></figure>
+    <div class="idx"><h2>Clínica Santa Isabel, Medical Shadowing</h2><p class="where">Medical Shadowing. Sevilla, Spain.</p><p class="sum">Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.</p></div>
+    <p class="note" aria-hidden="true">todo en español</p>
   </div>
-</dialog>
-
-<noscript>
-  <section class="card" style="margin-top:30px"><h2>Higley Lab, Locus Coeruleus</h2><p class="where">Neuroscience, Yale School of Medicine</p><p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson's disease.</p></section>
-</noscript>
+</article></div>
+</div></section>
+<p class="globe">the spinning globe version is in <a href="/research-globe">the lab</a></p>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
@@ -241,28 +196,42 @@ dialog::backdrop{background:rgba(29,27,26,.35)}
   <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script>
+// the cabinet: a drawer opens to its folders; a tab brings its folder to the front
 (function () {
-  var R = {
-    higley: ['Higley Lab, Locus Coeruleus', 'Neuroscience, Yale School of Medicine. New Haven, CT.', 'Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.'],
-    cushing: ['Harvey Cushing Brain Tumor Registry', 'History of Medicine, Yale. New Haven, CT.', 'Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.'],
-    pcdd: ['PCDD, Activated-Carbon Screening', 'Biomedical Engineering, Yale SEAS. New Haven, CT.', 'Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.'],
-    fermi: ['Gravitational Lens CNN', 'Astrophysics, Fermilab. Batavia, IL.', 'Generated 40,000-image benchmark datasets of double-source plane gravitational lenses and Einstein rings. Trained PyTorch CNNs for automated morphological classification. Published at AGU Annual Meeting 2023.'],
-    sun: ['Sun Lab, Top-Down Proteomics', 'Proteomics, Michigan State. East Lansing, MI.', 'Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples. It raised injection capacity about 30-fold over standard CZE-MS and resolved 0.05 mg/mL ubiquitin at an intensity of 3.8E6, where the standard method gave no detectable signal.'],
-    stanx: ['Stan-X, Enhancer Trap Line', 'Genetics, Stanford. Palo Alto, CA.', 'Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center. Ran the ligation and PCR protocols, dissected offspring brains to screen 40 lines by GFP fluorescence, and mapped the P element insertion to CG11050 by inverse PCR and FlyBase BLAST.'],
-    ccir: ['Cambridge Centre for International Research', 'STEM Research, CCIR. Cambridge, UK.', 'Built a mixed-integer programming model in Julia for routing low-emission public transit. Received the CCIR STEM Scholarship and was named a Spotlight Scholar. 2023.'],
-    sevilla: ['Clínica Santa Isabel, Medical Shadowing', 'Medical Shadowing. Sevilla, Spain.', 'Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.']
-  };
-  var d = document.getElementById('card'), h = d.querySelector('h2'), w = d.querySelector('.where'), b = d.querySelector('.body'), th = d.querySelector('.thumb'), last;
-  document.querySelectorAll('[data-open]').forEach(function (btn) {
-    var r = R[btn.getAttribute('data-open')]; btn.setAttribute('aria-label', 'Open: ' + r[0]);
-    btn.addEventListener('click', function () {
-      last = btn; th.innerHTML = ''; th.appendChild(btn.querySelector('.cv').cloneNode(true)); h.textContent = r[0]; w.textContent = r[1]; b.textContent = r[2];
-      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  var drs = document.querySelectorAll('.drb'), cab = document.querySelectorAll('.cab .dr');
+  function order(dw, k) {
+    var tabs = dw.querySelectorAll('.tab'), fs = dw.querySelectorAll('.folder'), n = fs.length, ai = 0;
+    tabs.forEach(function (t, i) { if (t.dataset.k === k) ai = i; });
+    fs.forEach(function (f, i) {
+      // folders behind the front one sit a little higher, so their tabs show, each at its own angle
+      var back = (i - ai + n) % n;
+      f.classList.toggle('front', back === 0); f.style.zIndex = 10 - back;
+      f.style.setProperty('--back', back * 16); f.style.setProperty('--tilt', back ? (i % 2 ? .6 : -.5) : 0);
+      tabs[i].style.setProperty('--back', back * 16); tabs[i].style.zIndex = 10 - back;
+      tabs[i].setAttribute('aria-selected', String(back === 0)); tabs[i].tabIndex = back === 0 ? 0 : -1;
+    });
+  }
+  document.querySelectorAll('.drawer').forEach(function (dw) {
+    var tabs = [].slice.call(dw.querySelectorAll('.tab'));
+    order(dw, tabs[0].dataset.k);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        if (t.getAttribute('aria-selected') === 'true') return;
+        order(dw, t.dataset.k); var f = dw.querySelector('#f-' + t.dataset.k); f.classList.remove('flip'); void f.offsetWidth; f.classList.add('flip');
+      });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); var nt = tabs[(i + d + tabs.length) % tabs.length]; nt.click(); nt.focus();
+      });
     });
   });
-  d.querySelector('.x').addEventListener('click', function () { d.close(); });
-  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-  d.addEventListener('close', function () { if (last) last.focus(); });
+  function openDrawer(key) {
+    drs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === key)); });
+    cab.forEach(function (g) { g.classList.toggle('open', g.dataset.d === key); });
+    document.querySelectorAll('.drawer').forEach(function (dw) { dw.hidden = dw.dataset.d !== key; });
+  }
+  drs.forEach(function (b) { b.addEventListener('click', function () { openDrawer(b.dataset.d); }); });
+  openDrawer('yale');
 })();
 </script>
 <script src="/sfx.js"></script>
