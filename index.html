@@ -6,109 +6,256 @@
 <title>Sofia Grimm</title>
 <meta name="description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-<meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Sofia Grimm studies Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. Research in neurodegeneration, the history of medicine and biomedical engineering.">
+<meta property="og:title" content="Sofia Grimm"><meta property="og:description" content="Research in neurodegeneration, the history of medicine and biomedical engineering, at Yale.">
 <meta property="og:url" content="https://www.sofiagrimm.com/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e6eaee">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a3b26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Gochi+Hand&family=Courier+Prime:wght@700&family=Libre+Caslon+Display&display=swap">
 <style>
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center;margin-top:56px}
-  .hero-card{padding:26px 34px 46px}
-  .hero-card .art{width:96px;top:18px;right:22px}
-  .hero-card.has-art .callno,.hero-card.has-art h1{padding-right:110px}
-  .hero-card .callno{font-size:16px}
-  .hero-card::before{top:94px}
-  .hero-card h1{font:400 clamp(48px,7.2vw,92px)/1 var(--display);letter-spacing:-.015em;margin:26px 0 10px}
-  .typed{font:400 17px/34px var(--typed);--lh:34px}
-  .subjects{margin-top:6px}
-  .hero-photo{max-width:300px}
-  .intro{margin-top:56px;font-size:22px}
-  .see-also{padding-bottom:44px}
-  .see-list{list-style:none;margin-top:20px}
-  .see-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;--lh:34px}
-  .see-list a{font:400 24px/34px var(--display)}
-  .see-list .pencil{font-size:24px}
-  @media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px}.hero-photo{max-width:260px;margin:0 auto}}
-  @media (max-width:520px){.hero-card{padding:22px 20px 44px}.hero-card .art{width:70px}.hero-card.has-art .callno{padding-right:80px}.hero-card.has-art h1{padding-right:0}.typed{font-size:15.5px}}
+/* Sofia's desk. Everything on it is a real object you can pick up: drag it around, or click it
+   to open that part of the site. The desk is drawn at 1440x900 and scaled to the window. */
+:root{
+  --wood:#6e4a31; --ink:#2a2420; --pencil:#4b4640; --navy:#24306b; --pink:#f3b6c8;
+  --hand:'Reenie Beanie','Bradley Hand',cursive; --hand2:'Gochi Hand','Reenie Beanie',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow:hidden;color:var(--ink);font-family:var(--hand2);
+  background-color:var(--wood);
+  background-image:
+    radial-gradient(ellipse 60% 55% at 28% 24%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%,rgba(0,0,0,0) 55%,rgba(20,10,4,.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.20 0 0 0 0 0.11 0 0 0 0 0.05 0 0 0 0.9 -0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.desk{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:0 0}
+.obj{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r,0deg));text-decoration:none;color:inherit;
+  filter:drop-shadow(0 6px 6px rgba(20,10,4,.35)) drop-shadow(0 18px 22px rgba(20,10,4,.25));
+  transition:filter .2s, transform .25s cubic-bezier(.2,.8,.2,1);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.obj img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.obj:hover,.obj:focus-visible{transform:rotate(var(--r,0deg)) translateY(-4px) scale(1.015);
+  filter:drop-shadow(0 12px 10px rgba(20,10,4,.3)) drop-shadow(0 34px 34px rgba(20,10,4,.3));outline:none}
+.obj.lifted{cursor:grabbing;transition:filter .2s;filter:drop-shadow(0 22px 14px rgba(20,10,4,.28)) drop-shadow(0 54px 44px rgba(20,10,4,.3))}
+.obj:focus-visible .tag{background:#fff3a8;outline:2px solid var(--navy);outline-offset:2px}
+
+/* the label on each object: a strip of masking tape with her handwriting */
+.tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%) rotate(var(--tr,-2deg));white-space:nowrap;
+  font:400 30px/1 var(--hand);color:var(--ink);background:rgba(240,228,196,.94);padding:7px 16px 4px;
+  clip-path:polygon(2% 8%,10% 0,22% 6%,36% 1%,52% 7%,66% 0,80% 6%,92% 1%,100% 9%,98% 92%,88% 100%,74% 94%,60% 100%,46% 93%,30% 100%,16% 94%,3% 100%,0 90%)}
+
+/* name, on label-maker tape */
+.dymo{position:absolute;left:96px;top:46px;transform:rotate(-2.5deg);background:#141414;color:#f4f4f0;
+  font:700 46px/1 'Courier Prime',monospace;letter-spacing:.14em;padding:14px 26px 12px;border-radius:4px;
+  text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.8);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px);
+  box-shadow:0 6px 10px rgba(20,10,4,.45)}
+
+/* sticky note */
+.sticky{position:absolute;left:96px;top:150px;width:310px;height:300px;transform:rotate(-4deg);background:#f6e27a;padding:30px 26px;
+  box-shadow:0 14px 18px -8px rgba(20,10,4,.5);background-image:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,0) 22%)}
+.sticky p{font:400 25px/1.2 var(--hand2);color:#2d2a40}
+.sticky p+p{margin-top:12px}
+.sticky .hi{font:400 44px/1 var(--hand);color:var(--navy)}
+.sticky mark{background:linear-gradient(transparent 55%,var(--pink) 55%,var(--pink) 92%,transparent 92%);color:inherit}
+
+/* the lab notebook: marbled composition book */
+.notebook{--x:470px;--y:140px;--r:5deg;width:340px;height:440px}
+.notebook .cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:#111;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='440'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.034' numOctaves='3' seed='5'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1 0 0 1 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1 0 0 1 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1 0 0 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  transform-origin:left center;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:2}
+.notebook .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38px;background:#151515;box-shadow:inset -3px 0 4px rgba(255,255,255,.08)}
+.notebook .label{position:absolute;left:84px;top:70px;width:210px;background:#fbfaf6;border:2px solid #111;border-radius:6px;padding:12px 14px 10px;text-align:center}
+.notebook .label b{display:block;font:400 15px/1 'Courier Prime',monospace;letter-spacing:.08em;color:#111}
+.notebook .label span{display:block;font:400 40px/1 var(--hand);color:var(--navy);margin-top:6px}
+.notebook .page{position:absolute;inset:4px 6px 4px 30px;background:#fdfcf7;border-radius:2px 8px 8px 2px;padding:26px 22px 0 30px;
+  background-image:linear-gradient(90deg,transparent 22px,#e7a0a8 22px 23.5px,transparent 23.5px),repeating-linear-gradient(transparent 0 29px,#c4d6ee 29px 30px)}
+.notebook .page p{font:400 25px/30px var(--hand);color:var(--navy)}
+.notebook:hover .cover,.notebook:focus-visible .cover{transform:perspective(1200px) rotateY(-34deg)}
+
+/* the deck of cat cards */
+.deck{--x:880px;--y:96px;--r:-3deg;width:210px;height:296px}
+.deck img{position:absolute;left:0;top:0;width:210px;height:auto;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);
+  transform-origin:50% 115%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.deck img:nth-child(1){transform:rotate(-14deg) translateX(-26px)}
+.deck img:nth-child(2){transform:rotate(-7deg) translateX(-12px)}
+.deck img:nth-child(3){transform:rotate(0deg)}
+.deck img:nth-child(4){transform:rotate(7deg) translateX(12px)}
+.deck img:nth-child(5){transform:rotate(14deg) translateX(26px)}
+.deck:hover img:nth-child(1),.deck:focus-visible img:nth-child(1){transform:rotate(-30deg) translateX(-60px)}
+.deck:hover img:nth-child(2),.deck:focus-visible img:nth-child(2){transform:rotate(-15deg) translateX(-28px)}
+.deck:hover img:nth-child(4),.deck:focus-visible img:nth-child(4){transform:rotate(15deg) translateX(28px)}
+.deck:hover img:nth-child(5),.deck:focus-visible img:nth-child(5){transform:rotate(30deg) translateX(60px)}
+.deck .tag{bottom:-74px}
+
+/* polaroid of her at the bench */
+.polaroid{--x:1150px;--y:330px;--r:7deg;width:236px;background:#fbfbf8;padding:14px 14px 50px;border-radius:2px}
+.polaroid img{width:208px;height:250px;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.9) contrast(1.03)}
+.polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 28px/1 var(--hand);color:var(--pencil)}
+.polaroid .hello{position:absolute;right:-34px;top:-24px;width:132px;transform:rotate(14deg);background:#e64b6f;border-radius:10px;padding:6px 6px 8px;text-align:center;
+  color:#fff;font:700 15px/1.05 Arial,Helvetica,sans-serif;box-shadow:0 4px 8px rgba(0,0,0,.25)}
+.polaroid .hello i{display:block;font:400 10px/1 Arial,sans-serif;font-style:normal}
+.polaroid .hello span{display:block;margin-top:5px;background:#fff;border-radius:4px;color:var(--navy);font:400 30px/1.15 var(--hand)}
+.polaroid .tag{--tr:3deg}
+
+/* envelope with a wax seal and a cherub stamp */
+.envelope{--x:820px;--y:560px;--r:-6deg;width:400px;height:236px;background:#d8b98a;border-radius:4px;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.06)),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.envelope::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);background:rgba(120,82,40,.16)}
+.envelope .seal{position:absolute;left:50%;top:44%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:47% 53% 50% 50%;
+  background:radial-gradient(circle at 38% 34%,#d2565c,#9e2330 62%,#7d1824);box-shadow:0 3px 5px rgba(60,10,10,.45),inset 0 -3px 6px rgba(0,0,0,.3);
+  display:grid;place-items:center;font:400 26px/1 'Libre Caslon Display',serif;color:#6e121c;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.envelope .stamp{position:absolute;right:18px;top:16px;width:72px;height:88px;padding:6px;background:#f4ead6;transform:rotate(4deg);
+  -webkit-mask:radial-gradient(circle 3px,transparent 97%,#000) -3px -3px/9px 9px;mask:radial-gradient(circle 3px,transparent 97%,#000) -3px -3px/9px 9px}
+.envelope .stamp img{width:100%;height:58px;object-fit:cover;background:#b9c6d8}
+.envelope .stamp b{display:block;text-align:center;font:700 10px/1.4 'Courier Prime',monospace;color:#7d1824}
+.envelope .addr{position:absolute;left:34px;bottom:26px;font:400 26px/1.1 var(--hand);color:var(--navy)}
+
+/* toys: an 8-ball and two dice */
+.toys{--x:500px;--y:650px;--r:0deg;width:250px;height:130px}
+.eight{position:absolute;left:0;top:10px;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#5a5a5a,#141414 55%,#000 100%);box-shadow:inset -6px -10px 18px rgba(0,0,0,.6)}
+.eight::after{content:"8";position:absolute;left:30px;top:24px;width:44px;height:44px;border-radius:50%;background:#f7f5ee;
+  display:grid;place-items:center;font:700 26px/1 Arial,sans-serif;color:#111}
+.die{position:absolute;width:62px;height:62px;border-radius:12px;background:#c9232e;box-shadow:inset -4px -5px 8px rgba(0,0,0,.28),inset 3px 3px 6px rgba(255,255,255,.18);
+  background-image:radial-gradient(circle,#fff 5.5px,transparent 6.5px);background-repeat:no-repeat}
+.die.a{left:128px;top:4px;transform:rotate(18deg);background-size:62px 62px;background-position:0 0}
+.die.b{left:172px;top:62px;transform:rotate(-12deg);
+  background-image:radial-gradient(circle at 25% 25%,#fff 5.5px,transparent 6.5px),radial-gradient(circle at 50% 50%,#fff 5.5px,transparent 6.5px),radial-gradient(circle at 75% 75%,#fff 5.5px,transparent 6.5px)}
+.toys .tag{bottom:-30px;--tr:2deg}
+
+/* props that are just on the desk: a mug, a coffee ring, a pencil, a paperclip */
+.prop{position:absolute;pointer-events:none}
+.mug{left:150px;top:560px;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle,#3b2416 0 44%,#5b3a26 46% 52%,#eee9de 53% 66%,#d9d2c4 67% 100%);
+  box-shadow:0 18px 26px rgba(20,10,4,.45)}
+.mug::after{content:"";position:absolute;right:-50px;top:62px;width:66px;height:52px;border:14px solid #e6e0d3;border-left:0;border-radius:0 30px 30px 0}
+.ring{left:420px;top:540px;width:150px;height:150px;border-radius:50%;border:5px solid rgba(70,38,16,.30);filter:blur(.6px);transform:rotate(20deg) scale(1,.96);
+  box-shadow:0 0 0 2px rgba(70,38,16,.08)}
+.pencil{left:90px;top:800px;width:330px;height:18px;transform:rotate(-8deg);border-radius:3px;
+  background:linear-gradient(90deg,#f2c6c9 0 22px,#b9b9b9 22px 40px,#f3c43c 40px 88%,#e8c9a0 88%);clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.pencil::after{content:"";position:absolute;right:0;top:6px;width:11px;height:6px;background:#2b2b2b;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* a plain menu too, typed on an index card, for anyone who would rather not play */
+.index-card{position:absolute;left:1180px;top:70px;width:200px;background:#fffefa;padding:12px 18px 16px;transform:rotate(3deg);
+  box-shadow:0 10px 14px -6px rgba(20,10,4,.5);background-image:linear-gradient(#fffefa 0 34px,transparent 34px),repeating-linear-gradient(transparent 0 25px,#bfd0ea 25px 26px)}
+.index-card::before{content:"";position:absolute;left:0;right:0;top:33px;height:1.5px;background:#c9473d;opacity:.7}
+.index-card h2{font:700 13px/1 'Courier Prime',monospace;letter-spacing:.04em;margin-bottom:14px}
+.index-card ul{list-style:none}
+.index-card a{font:700 15px/26px 'Courier Prime',monospace;color:var(--ink);text-decoration:none}
+.index-card a:hover,.index-card a:focus-visible{color:var(--navy);text-decoration:underline;outline:none}
+
+.hint{position:absolute;left:96px;top:470px;font:400 27px/1 var(--hand);color:rgba(255,236,200,.88);transform:rotate(-3deg)}
+
+/* phones: no dragging; the objects line up down the page */
+@media (max-width:760px),(max-height:520px){
+  body{overflow:auto}
+  .desk{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none !important;padding:28px 20px 90px;display:flex;flex-direction:column;align-items:center;gap:70px}
+  .dymo,.sticky,.index-card,.obj,.hint{position:relative;left:auto;top:auto}
+  .dymo{font-size:30px;align-self:flex-start}
+  .sticky{width:100%;max-width:340px;height:auto;margin-top:-30px}
+  .prop,.hint{display:none}
+  .index-card{align-self:flex-end}
+  .notebook{transform:rotate(3deg)}
+}
+@media (prefers-reduced-motion:reduce){.obj,.deck img,.notebook .cover{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="site-head">
-  <a class="site-name" href="index.html">Sofia Grimm</a>
-  <nav class="site-nav" aria-label="Site"><ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul></nav>
-</header>
-<main id="main">
-<div class="hero">
-  <article class="card hero-card has-art" aria-labelledby="who">
-    <img class="art" src="img/cards/card-joker.webp" alt="Sofia's joker card: a cat juggling planets" width="148" height="208">
-    <p class="callno">Q 143
-.G75
-2029</p>
-    <h1 id="who">Grimm, Sofia.</h1>
-    <p class="typed">Yale College, class of 2029.</p>
-    <p class="typed">Molecular Biophysics &amp; Biochemistry, with a second major in Ethics, Politics &amp; Economics.</p>
-    <p class="typed">Hong Kong, then Chicago, now New Haven.</p>
-    <p class="typed subjects">1. Neurodegeneration. 2. Medicine, History of. 3. Biomedical engineering. 4. Health care, consulting. I. Title: Sofia's world.</p>
-  </article>
-  <figure class="photo hero-photo" style="--tilt:3deg">
-    <img src="img/photos/pipette.webp" alt="Sofia pipetting at a lab bench in purple gloves" width="480" height="640">
-    <figcaption>at the bench</figcaption>
-  </figure>
-</div>
+<main class="desk" id="desk" aria-label="Sofia's desk">
+  <h1 class="dymo">SOFIA GRIMM</h1>
 
-<p class="lede intro">I like problems that are <mark>half science and half policy</mark>. I've done research in both computational and wet labs, on things as far apart as neurodegeneration, fruit fly genetics, gravitational lenses, and proteomics. Outside the lab I consult, build, and write.</p>
+  <div class="prop ring" aria-hidden="true"></div>
+  <div class="prop mug" aria-hidden="true"></div>
+  <div class="prop pencil" aria-hidden="true"></div>
 
-<section aria-labelledby="now">
-  <h2 id="now">On my desk right now</h2>
-  <p class="section-note">three things I'm in the middle of</p>
-  <div class="drawer">
-<article class="card has-art"><img class="art" src="img/table/cKspade.webp" alt="King of spades from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">QP 360
-.G75</p>
-  <h3>Higley Lab, Locus Coeruleus</h3>
-  <p class="where">Neuroscience, Yale SOM. New Haven, CT.</p>
-  <p>Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease. Confocal microscopy, IHC, perfusion protocols.</p><span class="stamp">current</span>
-</article>
-<article class="card has-art"><img class="art" src="img/table/cJclub.webp" alt="Jack of clubs from Sofia&#x27;s hand-drawn deck" width="148" height="208" loading="lazy">
-  <p class="callno">R 489
-.C9 G75</p>
-  <h3>Harvey Cushing Brain Tumor Registry</h3>
-  <p class="where">History of Medicine, Yale. New Haven, CT.</p>
-  <p>Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p><span class="stamp">current</span>
-</article>
-<article class="card has-art"><img class="art" src="img/cards/card-3-diamonds.webp" alt="A cat mixing chemicals at a lab bench" width="148" height="208" loading="lazy">
-  <p class="callno">RS 199
-.G75</p>
-  <h3>PCDD, Activated-Carbon Screening</h3>
-  <p class="where">Biomedical Engineering, Yale SEAS. New Haven, CT.</p>
-  <p>Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia. I sourced a 14-carbon panel from five suppliers and wrote the characterization and adsorption-screening protocols. I lead the HPLC work, validating HPLC and UV-Vis methods against the DEA non-retrievable standard.</p><span class="stamp">current</span>
-</article>
+  <div class="sticky">
+    <p class="hi">hi! i'm Sofia.</p>
+    <p>I study Molecular Biophysics &amp; Biochemistry and Ethics, Politics &amp; Economics at Yale. I like problems that are <mark>half science and half policy</mark>.</p>
   </div>
-</section>
+  <p class="hint" aria-hidden="true">pick anything up. it all opens.</p>
 
-<section aria-labelledby="see">
-  <h2 id="see" class="sr-only">Elsewhere on this site</h2>
-  <div class="card see-also">
-    <p class="callno">See also</p>
-    <ul class="see-list">
-      <li><a href="research.html">Research</a><span class="pencil">from Fermilab to the archives</span></li>
-      <li><a href="projects.html">Projects</a><span class="pencil">hackathons, consulting, things I built</span></li>
-      <li><a href="about.html">About</a><span class="pencil">the longer version</span></li>
-      <li><a href="lab/index.html">The Lab</a><span class="pencil">toys, games, and the old 3D site</span></li>
-    </ul>
-  </div>
-</section>
+  <a class="obj notebook" href="research.html" data-drag>
+    <div class="page" aria-hidden="true"><p>Higley Lab</p><p>Cushing registry</p><p>PCDD</p><p>Fermilab</p><p>Sun Lab</p><p>Stan-X</p></div>
+    <div class="cover"><div class="label"><b>LAB NOTEBOOK</b><span>research</span></div></div>
+    <span class="tag">research</span>
+  </a>
+
+  <a class="obj deck" href="projects.html" data-drag>
+    <img src="img/cards/card-5-spades.webp" alt="" width="370" height="520">
+    <img src="img/cards/card-9-hearts.webp" alt="" width="370" height="520">
+    <img src="img/cards/card-4-hearts.webp" alt="" width="370" height="520">
+    <img src="img/cards/card-6-clubs.webp" alt="" width="370" height="520">
+    <img src="img/cards/card-joker.webp" alt="" width="370" height="520">
+    <span class="tag">projects</span>
+  </a>
+
+  <a class="obj polaroid" href="about.html" data-drag>
+    <img src="img/photos/pipette.webp" alt="Sofia pipetting at a lab bench" width="480" height="640">
+    <span class="cap">me, at the bench</span>
+    <span class="hello" aria-hidden="true">HELLO<i>my name is</i><span>sofia</span></span>
+    <span class="tag">about me</span>
+  </a>
+
+  <a class="obj envelope" href="contact.html" data-drag>
+    <span class="stamp" aria-hidden="true"><img src="img/letter/cherub.webp" alt=""><b>2¢</b></span>
+    <span class="seal" aria-hidden="true">SG</span>
+    <span class="addr">to: you</span>
+    <span class="tag">write to me</span>
+  </a>
+
+  <a class="obj toys" href="lab/index.html" data-drag>
+    <span class="eight" aria-hidden="true"></span><span class="die a" aria-hidden="true"></span><span class="die b" aria-hidden="true"></span>
+    <span class="tag">the lab: toys &amp; experiments</span>
+  </a>
+
+  <nav class="index-card" aria-label="Site">
+    <h2>or, the plain way:</h2>
+    <ul><li><a href="about.html">about</a></li><li><a href="research.html">research</a></li><li><a href="projects.html">projects</a></li><li><a href="lab/index.html">lab</a></li><li><a href="contact.html">contact</a></li></ul>
+  </nav>
 </main>
-<footer class="site-foot">
-  <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
-  <a href="https://www.linkedin.com/in/sofia-grimm/">LinkedIn</a>
-  <a href="https://github.com/sofiagrimm">GitHub</a>
-  <span class="coords">41.3083° N, 72.9279° W</span>
-</footer>
+
+<script>
+// fit the 1440x900 desk to the window
+(function () {
+  var desk = document.getElementById('desk');
+  var phone = matchMedia('(max-width:760px),(max-height:520px)');
+  function fit() {
+    if (phone.matches) { desk.style.transform = ''; return; }
+    var s = Math.min(innerWidth / 1440, innerHeight / 900);
+    desk.style.transform = 'scale(' + s + ') translate(-720px,-450px)';
+    desk.dataset.scale = s;
+  }
+  addEventListener('resize', fit); fit();
+
+  // pick things up: drag to move, a click without moving opens the object
+  var top = 10;
+  document.querySelectorAll('[data-drag]').forEach(function (el) {
+    var sx, sy, ox, oy, moved = false, down = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (phone.matches || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(getComputedStyle(el).left); oy = parseFloat(getComputedStyle(el).top);
+      el.setPointerCapture(e.pointerId); el.style.zIndex = ++top;
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var s = parseFloat(desk.dataset.scale) || 1, dx = (e.clientX - sx) / s, dy = (e.clientY - sy) / s;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; el.classList.add('lifted');
+      el.style.left = (ox + dx) + 'px'; el.style.top = (oy + dy) + 'px';
+    });
+    function drop() { if (!down) return; down = false; el.classList.remove('lifted'); }
+    el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+})();
+</script>
 <script src="gh.js"></script>
 </body>
 </html>
