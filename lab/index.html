@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the lab | Sofia Grimm</title>
+  <meta name="description" content="Sofia Grimm's lab: side quests, toys and experiments built alongside her research at Yale.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+  <meta property="og:title" content="the lab | Sofia Grimm"><meta property="og:description" content="Side quests, toys and experiments built alongside her research at Yale.">
+  <meta property="og:url" content="https://www.sofiagrimm.com/lab/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300;400;500;600&family=Reenie+Beanie&display=swap">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;color:#dfe7ff;font-family:'Inter',system-ui,sans-serif;overflow-x:clip}
+  header,main,footer{position:relative;z-index:10}
+  header{max-width:1200px;margin:0 auto;padding:36px 28px 0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .brand{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:300;font-size:28px;letter-spacing:.06em;color:#f1ecdc;text-decoration:none;white-space:nowrap}
+  nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+  .coords{font-size:12px;color:#8e9cc4;width:100%}
+
+  main{max-width:1200px;margin:0 auto;padding:clamp(36px,6vh,72px) 28px 120px}
+  .intro{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:clamp(36px,6vh,64px)}
+  h1{font-size:clamp(64px,10vw,128px)}
+  .intro p{font-family:'Reenie Beanie',cursive;font-size:clamp(26px,2.6vw,34px);line-height:1.1;color:#fff4c9;max-width:24em;transform:rotate(-1deg)}
+  .intro p a{color:#f3b6c8;text-underline-offset:4px}
+  .intro p a:hover,.intro p a:focus-visible{color:#fff}
+
+  /* each experiment is a polaroid taped to the sky */
+  .board{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(30px,4vw,52px) clamp(24px,3vw,40px)}
+  .board li:nth-child(3n+1){--r:-1.6deg}.board li:nth-child(3n+2){--r:1.2deg}.board li:nth-child(3n){--r:-.6deg}
+  .shot{position:relative;display:block;background:#fbf6ee;color:#2b2620;text-decoration:none;padding:12px 12px 18px;border-radius:2px;
+    transform:rotate(var(--r,0deg));box-shadow:0 14px 28px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .shot::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(236,226,198,.78);transform:rotate(-3deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .shot:hover,.shot:focus-visible{transform:rotate(0deg) translateY(-6px);box-shadow:0 22px 36px rgba(0,0,0,.5);outline:none}
+  .shot:focus-visible{box-shadow:0 0 0 3px #9cc0ff,0 22px 36px rgba(0,0,0,.5)}
+  .shot img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:top;background:#16203f}
+  .shot h2{font-family:'Reenie Beanie',cursive;font-weight:400;font-size:34px;line-height:1;margin:14px 4px 6px;color:#24306b}
+  .shot p{font-size:15px;line-height:1.5;color:#4a4239;margin:0 4px}
+  .shot .go{display:inline-block;margin:10px 4px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a3d55;transition:transform .25s}
+  .shot:hover .go,.shot:focus-visible .go{transform:translateX(4px)}
+
+  footer{text-align:center;padding:0 0 110px;color:#8e9cc4;font-size:14px}
+  footer{display:flex;justify-content:center;gap:28px}
+  footer a{color:#c9d6ff;text-underline-offset:3px}
+  @media (max-width:640px){header{padding-top:24px}.board{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.shot,.shot .go{transition:none}.shot:hover,.shot:focus-visible{transform:rotate(var(--r,0deg))}}
+</style>
+</head>
+<body data-stickers="h1">
+<header>
+  <a class="brand" href="../index.html">Sofia Grimm</a>
+  <nav aria-label="Site"><a href="../index.html">./home</a><a href="../about.html">./about</a><a href="../research.html">./research</a><a href="../projects.html">./projects</a><a href="index.html" aria-current="page">./lab</a><a href="../contact.html">./contact</a></nav>
+  <span class="coords">41.3083° N 72.9279° W</span>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>the lab</h1>
+    <p>side quests, toys and experiments. the serious work lives in <a href="../research.html">research</a> and <a href="../projects.html">projects</a>.</p>
+  </div>
+
+  <ul class="board">
+    <li><a class="shot" href="cards.html"><img src="../img/lab/cards.webp" alt="Hand-drawn playing cards on a dark table, one for each project" width="640" height="384" loading="lazy">
+      <h2>the card catalog</h2><p>Everything I've worked on, one playing card each. Tap a card to turn it over.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="notes.html"><img src="../img/lab/notes.webp" alt="A pink sticker reading sofia grimm under a blue sky with a paper plane" width="640" height="384" loading="lazy">
+      <h2>notes</h2><p>A scrapbook hello: a name tag, a paper plane and a sky to look up at.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="skills.html"><img src="../img/lab/skills.webp" alt="Planets labeled with spoken and programming languages orbiting a golden sun" width="640" height="384" loading="lazy">
+      <h2>my orbit of languages</h2><p>The languages I speak and the ones I code in, as planets you can spin.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="wonderland.html"><img src="../img/lab/wonderland.webp" alt="A golden keyhole with playing cards spiraling around it" width="640" height="384" loading="lazy">
+      <h2>down the rabbit hole</h2><p>Turn the key and fall to where the works ended up.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="flipbook.html"><img src="../img/lab/flipbook.webp" alt="A cream flip book reading turn it any which way" width="640" height="384" loading="lazy">
+      <h2>flip book</h2><p>A six-page book that turns from every side: top, bottom, left and right.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="sofia-is.html"><img src="../img/lab/sofia-is.webp" alt="Sunset sky with the words sofia is an artist and labels to pick from" width="640" height="384" loading="lazy">
+      <h2>sofia is…</h2><p>Researcher, artist, writer, builder, archivist, editor, consultant, explorer. Pick one and I'll show you.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="arts.html"><img src="../img/lab/arts.webp" alt="A LEGO model of a red-brick colonial house in a heart-shaped frame" width="640" height="384" loading="lazy">
+      <h2>arts</h2><p>A House Like Yours, my custom LEGO Architecture set, and paintings reimagined in 3D.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="lace.html"><img src="../img/lab/lace.webp" alt="A cream and pink version of the site with framed lab photos and ribbons" width="640" height="384" loading="lazy">
+      <h2>tilt</h2><p>The whole site again, in lace, ribbons and pink.</p><span class="go">open</span></a></li>
+    <li><a class="shot" href="globe.html"><img src="../img/lab/globe.webp" alt="An earlier version of the research globe with pinned project cards" width="640" height="384" loading="lazy">
+      <h2>globe, first draft</h2><p>The first version of the research globe, kept for the airplane.</p><span class="go">open</span></a></li>
+  </ul>
+</main>
+
+<footer><a href="mailto:sofia.grimm@yale.edu">email me</a><a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a><a href="https://github.com/sofiagrimm">github</a></footer>
+
+<script src="../night.js"></script>
+<script src="../gh.js"></script>
+<script src="../nav.js" defer></script>
+</body>
+</html>
