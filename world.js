@@ -20,7 +20,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
 const scene = new THREE.Scene();
-const BG = 0xd9d8d5;
+const BG = 0xf3e7e1;
 scene.background = new THREE.Color(BG);
 scene.fog = new THREE.Fog(BG, 42, 85);
 
@@ -97,7 +97,7 @@ function flatPic(src, w, x, z, rot = 0, y = 0.02) {
 
 // ---------- the paper ground ----------
 const paperT = tex('/img/favs/paper.webp', 7);
-const ground = mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: paperT, color: 0xf2f1ee, roughness: 1 }), false, true);
+const ground = mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: paperT, color: 0xfff1ea, roughness: 1, emissive: 0x3a2a26, emissiveIntensity: 0.35 }), false, true);
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
 
 // ---------- physics ----------

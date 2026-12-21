@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;font-optical-sizing:auto}
-body{min-height:100vh;color:var(--ink);font:18px/1.55 var(--serif);background:#dcdcda url(/img/favs/paper.webp) center/cover fixed}
+body{min-height:100vh;color:var(--ink);font:18px/1.55 var(--serif);background:#f6ece6 linear-gradient(rgba(255,244,238,.62),rgba(255,244,238,.62)),url(/img/favs/paper.webp) center/cover fixed}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--plum);outline-offset:4px}

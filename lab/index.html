@@ -9,7 +9,7 @@
 <meta property="og:title" content="the lab | Sofia Grimm"><meta property="og:description" content="Side quests, toys and experiments built alongside her research at Yale.">
 <meta property="og:url" content="https://www.sofiagrimm.com/lab/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcdcda">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f6ece6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
@@ -38,6 +38,25 @@
 .pol .cap{display:block;font:400 22px/1 var(--hand);letter-spacing:-.02em;margin-top:12px;text-align:center}
 .pol .d{display:block;font:400 14px/1.35 var(--serif);color:var(--soft);margin-top:6px;text-align:center}
 .fl{position:absolute;z-index:4;mix-blend-mode:multiply;pointer-events:none}
+
+/* the bench: a distillation you can run, right under the title */
+.bench{position:relative;margin:0 0 50px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px 30px;align-items:end}
+.bench .art svg{display:block;width:100%;height:auto;overflow:visible}
+.bench .callout{position:absolute;font:400 clamp(15px,1.5vw,20px)/1.15 var(--hand);letter-spacing:-.02em;color:var(--ink);pointer-events:none;white-space:nowrap}
+.bench .panel{position:relative;margin-bottom:30px;background:#fffdf8;padding:16px 20px 14px;transform:rotate(-1deg);box-shadow:0 2px 3px rgba(0,0,0,.18),0 24px 34px -18px rgba(0,0,0,.55);max-width:min(360px,calc(100% - 64px))}
+.bench .panel .tape{left:40%;top:-13px}
+.bench h2{font:400 34px/1 var(--script);color:var(--plum);margin-bottom:6px}
+.bench .note{font-size:19px;min-height:2.4em}
+.bench label{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--hand);letter-spacing:-.02em;margin-top:10px}
+.bench input[type=range]{flex:1;accent-color:#d9467a}
+.bench .reads{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin-top:10px;font:400 15px/1.35 var(--serif)}
+.bench .reads b{font:500 12px/1.6 var(--label);color:var(--soft);letter-spacing:.04em}
+.bench .btns{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.bench .btns button[hidden]{display:none}
+.bench .btns button{all:unset;cursor:pointer;font:400 19px/1 var(--hand);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.bench .btns button:disabled{text-decoration:none;color:var(--soft);cursor:default}
+.bench .btns button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+@media (max-width:900px){.bench{grid-template-columns:1fr}.bench .panel{max-width:none}.bench .callout{display:none}}
 @media (max-width:640px){.table{padding:24px 0}.cloth{display:none}.box{transform:none;padding:14px}.box::before{inset:10px}.items{gap:20px 14px;padding:30px 12px 34px}.pol{flex-basis:calc(50% - 8px);min-width:0}.pol{--dx:0px!important;--dy:0px!important}.pol .cap{font-size:18px}.pol .d{display:none}}
 </style>
 </head>
@@ -59,6 +78,25 @@
   <h1 class="ttl">THE LAB<i>side quests</i></h1>
   <p>Toys and experiments, including the first versions of this site. The serious work lives in <a href="/research">research</a> and <a href="/projects">projects</a>.</p>
 </div>
+<section class="bench" id="bench" aria-labelledby="bench-h">
+  <div class="art"></div>
+  <div class="panel">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="bench-h">run a distillation</h2>
+    <p class="note" id="bench-note" aria-live="polite">turn the heat up and watch the thermometer.</p>
+    <label>heat <input type="range" id="heat" min="0" max="10" step="1" value="5"><span id="heat-v">5</span></label>
+    <dl class="reads">
+      <b>POT</b><span id="t-pot">22 °C</span>
+      <b>HEAD</b><span id="t-head">22.0 °C</span>
+      <b>COLLECTED</b><span><span id="got">0.0 mL</span> <span id="pure"></span></span>
+    </dl>
+    <div class="btns">
+      <button type="button" id="chip">add a boiling chip</button>
+      <button type="button" id="stir" aria-pressed="true">stirring</button>
+      <button type="button" id="again" hidden>run it again</button>
+    </div>
+  </div>
+</section>
 <div class="table">
   <div class="cloth" aria-hidden="true"></div>
   <section class="box" aria-label="Lab experiments">
@@ -104,5 +142,6 @@
   <span>41.3083° N, 72.9279° W</span>
 </footer>
 <script src="/sfx.js"></script>
+<script src="/lab/bench.js" defer></script>
 </body>
 </html>
