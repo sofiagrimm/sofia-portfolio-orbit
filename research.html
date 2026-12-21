@@ -72,6 +72,7 @@
       color:rgba(170,195,255,0.7);margin-bottom:16px;margin-top:40px;
       display:flex;align-items:center;gap:10px;
     }
+    .left-panel>*{flex-shrink:0}
     .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(100,130,200,0.18),transparent);}
     .section-label:first-of-type{margin-top:0;}
 
@@ -85,6 +86,7 @@
       transition:border-color .28s, transform .28s, box-shadow .28s, background .28s;
       cursor:pointer;
       margin-bottom:10px;
+      flex-shrink:0;
     }
     .entry::before{
       content:'';
