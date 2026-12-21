@@ -357,6 +357,12 @@ html.js.list-mode .plist{background-color:#fdf6ee;background-image:linear-gradie
 html.list-mode body > nav .nav-name,html.list-mode body > nav .sgm-btn{color:#1d1b1a!important}
 .pv-toggle button{white-space:nowrap}
 @media (max-width:760px){nav .nav-name{font-size:26px}nav .nav-name i{font-size:23px}}
+
+/* cohesion: the felt goes flat like the rest of the site's paper, chips and dice get an ink edge */
+html::before{background:#6e1f22 linear-gradient(rgba(255,214,224,.07) 1px,transparent 1px) 0 0/30px 30px!important}
+html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,214,224,.07) 1px,transparent 1px) 0 0/30px 30px}
+.chipset .stack,.dice,#cornerSpill .stack{filter:drop-shadow(1.4px 0 0 #1d1b1a) drop-shadow(-1.4px 0 0 #1d1b1a) drop-shadow(0 1.4px 0 #1d1b1a) drop-shadow(0 -1.4px 0 #1d1b1a)}
+.chipset .cshadow{display:none}
 </style>
 </head>
 <body data-menu="compact" data-own-sky>
