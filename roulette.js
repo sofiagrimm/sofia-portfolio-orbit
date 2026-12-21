@@ -17,17 +17,17 @@
 
   var css = `
   #roulette{position:fixed;right:clamp(-120px,-7vw,-60px);bottom:clamp(-120px,-7vw,-60px);width:clamp(220px,22vw,330px);aspect-ratio:1;z-index:40;cursor:pointer;border:0;padding:0;background:none;
-    filter:drop-shadow(-14px -6px 30px rgba(0,0,0,.6));will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    filter:drop-shadow(-8px -6px 0 rgba(29,27,26,.18));will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   #roulette{transform:none !important}
-  #roulette:hover,#roulette:focus-visible{outline:none;filter:drop-shadow(-14px -6px 30px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,214,140,.45))}
+  #roulette:hover,#roulette:focus-visible{outline:none;filter:drop-shadow(-8px -6px 0 #f6c3d6)}
   #roulette svg{width:100%;height:100%;display:block;overflow:visible;transform:perspective(900px) rotateX(28deg) rotateZ(-8deg);transform-origin:50% 60%}
-  #roulette .hint{position:absolute;left:4%;top:-6%;font:400 26px/1 'Reenie Beanie',cursive;letter-spacing:0;text-transform:none;color:rgba(255,236,214,.85);
-    white-space:nowrap;text-shadow:none;background:rgba(24,12,10,.6);padding:4px 10px;border-radius:999px;transform:rotate(-8deg);pointer-events:none;transition:opacity .3s}
-  #rouletteResult{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(170px,17vw,260px);z-index:41;background:#0f0f12;color:#f3eee4;border:1px solid #c9a45a;
-    padding:12px 18px;font:400 22px/1.15 'Reenie Beanie',cursive;letter-spacing:0;text-transform:none;box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);
+  #roulette .hint{position:absolute;left:4%;top:-6%;font:400 22px/1 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;color:#1d1b1a;
+    white-space:nowrap;text-shadow:none;background:#fffdf8;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;padding:4px 10px;border-radius:0;transform:rotate(-8deg);pointer-events:none;transition:opacity .3s}
+  #rouletteResult{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(170px,17vw,260px);z-index:41;background:#fffdf8;color:#1d1b1a;border:2.5px solid #1d1b1a;
+    padding:12px 18px;font:400 21px/1.15 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;box-shadow:6px 7px 0 #f6c3d6;opacity:0;transform:translateY(10px);
     transition:opacity .3s,transform .3s;pointer-events:none}
   #rouletteResult.on{opacity:1;transform:none}
-  #rouletteResult b{display:block;font:italic 400 32px/1 'DM Serif Display',Georgia,serif;letter-spacing:.02em;text-transform:none;margin-bottom:4px}
+  #rouletteResult b{display:block;font:400 34px/1 'Pinyon Script',cursive;color:#4a1631;letter-spacing:.02em;text-transform:none;margin-bottom:4px}
   @media (max-width:760px){#roulette{width:220px;right:-80px;bottom:-80px}#rouletteResult{bottom:160px}}
   `;
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -64,28 +64,28 @@
       '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="9" fill="url(#rlKnob)"/><circle cx="' + (e[0] - 2.5) + '" cy="' + (e[1] - 3) + '" r="2.6" fill="#fffbe8" opacity=".9"/>';
   });
   btn.innerHTML = '<span class="hint">spin me</span><svg viewBox="0 0 400 400" aria-hidden="true"><defs>' +
-    '<radialGradient id="rlRim" cx="40%" cy="35%" r="70%"><stop offset=".8" stop-color="#f6efdf"/><stop offset=".93" stop-color="#e2d5b8"/><stop offset="1" stop-color="#b9a988"/></radialGradient>' +
-    '<linearGradient id="rlRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0473f"/><stop offset="1" stop-color="#93231f"/></linearGradient>' +
-    '<linearGradient id="rlDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3428"/><stop offset="1" stop-color="#2c1711"/></linearGradient>' +
-    '<linearGradient id="rlGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc25a"/><stop offset="1" stop-color="#4f8a2e"/></linearGradient>' +
-    '<linearGradient id="rlPocketA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a58"/><stop offset="1" stop-color="#7a5528"/></linearGradient>' +
-    '<linearGradient id="rlPocketB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5874a"/><stop offset="1" stop-color="#6a4a22"/></linearGradient>' +
-    '<linearGradient id="rlGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a0"/><stop offset=".5" stop-color="#c9973e"/><stop offset="1" stop-color="#f2d58a"/></linearGradient>' +
-    '<linearGradient id="rlGoldArm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".35" stop-color="#e5b955"/><stop offset=".7" stop-color="#a87a26"/><stop offset="1" stop-color="#f0d07c"/></linearGradient>' +
-    '<radialGradient id="rlKnob" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff6d2"/><stop offset=".45" stop-color="#e2b350"/><stop offset="1" stop-color="#8a6018"/></radialGradient>' +
-    '<radialGradient id="rlCone" cx="42%" cy="36%" r="68%"><stop offset="0" stop-color="#fff8dc"/><stop offset=".35" stop-color="#f3dfa6"/><stop offset=".75" stop-color="#d4ab5c"/><stop offset="1" stop-color="#9c742e"/></radialGradient>' +
-    '<radialGradient id="rlHub" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6d2"/><stop offset=".4" stop-color="#e8bd5c"/><stop offset=".8" stop-color="#a7781f"/><stop offset="1" stop-color="#6e4c12"/></radialGradient>' +
-    '<radialGradient id="rlBall" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#efebe2"/><stop offset="1" stop-color="#b8b2a6"/></radialGradient>' +
-    '<radialGradient id="rlSheen" cx="35%" cy="25%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
-    '<circle cx="200" cy="200" r="199" fill="url(#rlRim)"/><circle cx="200" cy="200" r="187" fill="none" stroke="#c9a45a" stroke-width="2.5"/>' +
+    '<linearGradient id="rlRim"><stop offset="0" stop-color="#fffaf3"/></linearGradient>' +
+    '<linearGradient id="rlRed"><stop offset="0" stop-color="#e0525a"/></linearGradient>' +
+    '<linearGradient id="rlDark"><stop offset="0" stop-color="#1d1b1a"/></linearGradient>' +
+    '<linearGradient id="rlGreen"><stop offset="0" stop-color="#7fbf8a"/></linearGradient>' +
+    '<linearGradient id="rlPocketA"><stop offset="0" stop-color="#f3dfb6"/></linearGradient>' +
+    '<linearGradient id="rlPocketB"><stop offset="0" stop-color="#e9cf9b"/></linearGradient>' +
+    '<linearGradient id="rlGold"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
+    '<linearGradient id="rlGoldArm"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
+    '<linearGradient id="rlKnob"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
+    '<linearGradient id="rlCone"><stop offset="0" stop-color="#fff3d6"/></linearGradient>' +
+    '<linearGradient id="rlHub"><stop offset="0" stop-color="#f6d36b"/></linearGradient>' +
+    '<linearGradient id="rlBall"><stop offset="0" stop-color="#fffaf3"/></linearGradient>' +
+    '<linearGradient id="rlSheen"><stop offset="0" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' +
+    '<circle cx="200" cy="200" r="197" fill="url(#rlRim)" stroke="#1d1b1a" stroke-width="5"/><circle cx="200" cy="200" r="187" fill="none" stroke="#1d1b1a" stroke-width="2.5"/>' +
     '<g id="rlWheel">' + ring + '<circle cx="200" cy="200" r="184" fill="none" stroke="#e6c98a" stroke-width="2"/>' +
     '<circle cx="200" cy="200" r="146" fill="#5a3a1c"/>' + pockets + frets +
     '<circle cx="200" cy="200" r="146" fill="none" stroke="url(#rlGold)" stroke-width="3"/>' +
-    '<circle cx="200" cy="200" r="111" fill="url(#rlCone)"/><circle cx="200" cy="200" r="111" fill="none" stroke="#8a6424" stroke-width="2.5"/>' +
+    '<circle cx="200" cy="200" r="111" fill="url(#rlCone)"/><circle cx="200" cy="200" r="111" fill="none" stroke="#1d1b1a" stroke-width="3.5"/>' +
     '<ellipse cx="176" cy="172" rx="58" ry="40" fill="#fff" opacity=".22" transform="rotate(-30 176 172)"/>' +
-    arms + '<circle cx="203" cy="204" r="30" fill="#6e4c12" opacity=".4"/><circle cx="200" cy="200" r="28" fill="url(#rlHub)"/>' +
-    '<circle cx="200" cy="200" r="19" fill="url(#rlHub)" stroke="#8a6018" stroke-width="1.2"/><circle cx="200" cy="200" r="10" fill="url(#rlKnob)"/><circle cx="196" cy="195" r="3.5" fill="#fffbe8" opacity=".9"/></g>' +
-    '<circle id="rlBallEl" cx="200" cy="18" r="8" fill="url(#rlBall)"/>' +
+    arms + '<circle cx="200" cy="200" r="28" fill="url(#rlHub)"/>' +
+    '<circle cx="200" cy="200" r="19" fill="url(#rlHub)" stroke="#1d1b1a" stroke-width="2.5"/><circle cx="200" cy="200" r="10" fill="url(#rlKnob)"/><circle cx="196" cy="195" r="3.5" fill="#fffbe8" opacity=".9"/></g>' +
+    '<circle id="rlBallEl" cx="200" cy="18" r="8" fill="url(#rlBall)" stroke="#1d1b1a" stroke-width="2.5"/>' +
     '<circle cx="200" cy="200" r="199" fill="url(#rlSheen)"/></svg>';
   document.body.appendChild(btn); document.body.appendChild(result);
   var wheel = btn.querySelector('#rlWheel'), ball = btn.querySelector('#rlBallEl'), hint = btn.querySelector('.hint');
