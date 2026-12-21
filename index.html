@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .t-isa{font:400 var(--fs)/1 var(--script);white-space:nowrap}
 .blank{height:var(--h)}
 .blank img.line{position:absolute;left:0;right:0;bottom:0;width:100%;height:28px}
-.blank .w{position:absolute;left:3%;bottom:14px;font:400 calc(var(--fs)*.6)/1 var(--hand);letter-spacing:-.02em;color:var(--plum);white-space:nowrap}
+.blank .w{position:absolute;left:0;bottom:14px;font:400 calc(var(--fs)*.6)/1 var(--hand);letter-spacing:-.02em;color:var(--plum);white-space:nowrap}
 .blank .w.in{animation:wordin .32s cubic-bezier(.2,.9,.2,1)}
 @keyframes wordin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.blank .w.in{animation:none}}
@@ -115,20 +115,20 @@ a{color:inherit;text-decoration:none}
   var covers = [].slice.call(document.querySelectorAll('.cover')), tracks = [].slice.call(document.querySelectorAll('.tracks a'));
   // placed by hand, not on a curve: x, y, size, rotation, shadow depth
   var L = { W: 1600, H: 1000,
-    sofia: [96, 92, 200], isa: [260, 236, 190], blank: [96, 470, 420, 150, 104],
+    sofia: [40, 92, 200], isa: [44, 236, 190], blank: [44, 470, 440, 150, 104],
     arrow: [330, 650, 54, -8], hrt: [640, 40, 64], st1: [40, 330, 58], nums: null,
     disc: [1060, 748, 820, 40], numR: 290,
     cv: [[546, 426, 188, -11, 1], [684, 176, 198, 5, 2], [878, 106, 176, -3, 1.4], [1040, 152, 192, 8, 2.2], [1262, 392, 182, -6, 1.2]],
     sleeve: [560, 702, 1000, 420], tracks: [72, 30, 29], tag: [1300, 66, 26] };
   var P = { W: 1000, H: 1500,
-    sofia: [118, 70, 236], isa: [330, 250, 190], blank: [120, 455, 760, 130, 120],
+    sofia: [44, 70, 236], isa: [48, 250, 190], blank: [48, 455, 760, 130, 120],
     arrow: [0, 0, 0], hrt: [120, 300, 60], st1: [870, 70, 56], nums: null,
     disc: [500, 1110, 860, 42], numR: 282,
     cv: [[30, 812, 162, -9, 1], [170, 630, 176, 6, 2], [392, 566, 158, -4, 1.4], [596, 614, 172, 7, 2.2], [790, 800, 164, -7, 1.2]],
     sleeve: [30, 1082, 940, 560], tracks: [44, 34, 31], tag: [600, 1370, 28] };
   // tall phones: everything bigger, stacked a little looser
   var T = { W: 820, H: 1700,
-    sofia: [64, 170, 214], isa: [250, 345, 168], blank: [64, 560, 690, 108, 100],
+    sofia: [30, 170, 214], isa: [34, 345, 168], blank: [34, 560, 690, 108, 100],
     arrow: [0, 0, 0], hrt: [650, 120, 70], st1: [24, 400, 60], nums: null,
     disc: [410, 1090, 760, 40], numR: 262,
     cv: [[6, 900, 170, -9, 1], [150, 700, 182, 6, 2], [380, 640, 160, -4, 1.4], [578, 694, 176, 7, 2.2], [640, 905, 166, -7, 1.2]],
