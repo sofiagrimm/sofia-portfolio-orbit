@@ -24,21 +24,21 @@
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
   @keyframes film{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
   #pool .flash{position:absolute;inset:0;pointer-events:none;background:#fff8e6;opacity:0}
-  #pool .prompt{position:absolute;font:400 clamp(22px,2vw,28px)/1.05 'Nunito',system-ui,sans-serif;color:#1f2d6b;pointer-events:none;transition:opacity .4s;z-index:2;transform:rotate(-2deg)}
-  #pool .prompt b{font-family:'Nunito',system-ui,sans-serif;font-weight:400;display:block;font-size:1.9em;color:#c0243b;margin-bottom:6px}
+  #pool .prompt{position:absolute;font:400 clamp(22px,2vw,28px)/1.05 'EB Garamond',Georgia,serif;color:#1f2d6b;pointer-events:none;transition:opacity .4s;z-index:2;transform:rotate(-2deg)}
+  #pool .prompt b{font-family:'EB Garamond',Georgia,serif;font-weight:400;display:block;font-size:1.9em;color:#c0243b;margin-bottom:6px}
   #pool .banner{position:absolute;left:clamp(18px,3.4vw,48px);top:clamp(64px,10vh,96px);font:italic 400 clamp(30px,3.4vw,52px)/1 'DM Serif Display',Georgia,serif;color:#16101f;
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);white-space:nowrap;transform:rotate(-3deg);transition:opacity .5s,transform .5s;z-index:4;padding:0 .12em}
-  #pool .banner span{position:absolute;right:-.4em;bottom:-.62em;font:400 .5em/1 'Nunito',system-ui,sans-serif;color:#6b5420;text-shadow:none;background:rgba(232,214,160,.86);padding:.18em .8em .1em;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-5deg)}
+  #pool .banner span{position:absolute;right:-.4em;bottom:-.62em;font:400 .5em/1 'EB Garamond',Georgia,serif;color:#6b5420;text-shadow:none;background:rgba(232,214,160,.86);padding:.18em .8em .1em;box-shadow:0 1px 2px rgba(0,0,0,.25);transform:rotate(-5deg)}
   #pool .motes{position:absolute;inset:0;pointer-events:none;transition:opacity 1.2s}
   #pool .motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6dc;opacity:.0;animation:mote var(--d) linear var(--dl) infinite}
   @keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.5}85%{opacity:.35}100%{transform:translate(var(--mx),var(--my));opacity:0}}
   #pool .meter{position:absolute;width:12px;height:clamp(90px,16vh,140px);border:2px solid #f1e6cf;border-radius:8px;overflow:hidden;opacity:0;transition:opacity .2s;background:rgba(120,40,60,.4)}
   #pool .meter b{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#f3d38a,#cf4a3c)}
-  #pool .meter small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:12px 'Nunito',system-ui,sans-serif;color:#f1e6cf;white-space:nowrap}
-  #pool .tag{position:absolute;font:400 clamp(24px,2.2vw,32px) 'Nunito',system-ui,sans-serif;color:#f3eee4;pointer-events:none;text-shadow:0 0 18px rgba(159,216,214,.5)}
-  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,36px);font:400 22px/1 'Nunito',system-ui,sans-serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .meter small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:12px 'EB Garamond',Georgia,serif;color:#f1e6cf;white-space:nowrap}
+  #pool .tag{position:absolute;font:400 clamp(24px,2.2vw,32px) 'EB Garamond',Georgia,serif;color:#f3eee4;pointer-events:none;text-shadow:0 0 18px rgba(159,216,214,.5)}
+  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,36px);font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
   #pool .skip:hover,#pool .skip:focus-visible{background:#f4c3d1;outline:none}
-  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(clamp(18px,3vw,36px) + 38px);font:400 22px/1 'Nunito',system-ui,sans-serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(clamp(18px,3vw,36px) + 38px);font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
   #pool .shade{position:absolute;left:50%;top:0;width:min(46vw,560px);transform:translate(-50%,-42%);pointer-events:none;z-index:1;transform-origin:50% -200px;animation:sway 6s ease-in-out infinite alternate;transition:top 1.4s cubic-bezier(.6,0,.3,1),opacity 1s}
   #pool .shade.gone{top:-40vh;opacity:0}
   @keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
