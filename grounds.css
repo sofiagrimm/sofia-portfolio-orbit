@@ -1,0 +1,23 @@
+/* grounds.css: each track gets its own paper instead of one beige sheet.
+   Colours measured from her saved Pinterest pins (Dec 2026): the blush Yale pin, the gingham frame,
+   the striped "welcome to my journal" wallpaper, the pink walls, the olive playlist site, Capri lemons. */
+html[data-page] body{background-attachment:fixed!important}
+/* home: blush, pink grid (the Yale pin #fdedf2) */
+html[data-page="home"] body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
+/* research: blue lab-notebook graph paper, a darker line every fifth square */
+html[data-page="research"] body{background-color:#e9f1fb!important;background-image:linear-gradient(rgba(37,88,146,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(37,88,146,.22) 1px,transparent 1px),linear-gradient(rgba(37,88,146,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(37,88,146,.09) 1px,transparent 1px)!important;background-size:150px 150px,150px 150px,30px 30px,30px 30px!important}
+/* projects: pink gingham picnic cloth under the card table */
+html[data-page="projects"]{background:#fde6ee!important}html[data-page="projects"] body{background:transparent!important}
+html[data-page="projects"]::before{background:#fde6ee linear-gradient(90deg,rgba(239,127,180,.26) 50%,transparent 50%) 0 0/44px 44px!important}
+html[data-page="projects"]::after{background:linear-gradient(rgba(239,127,180,.26) 50%,transparent 50%) 0 0/44px 44px!important}
+/* travel: Capri lemon paper with cobalt ruling */
+html[data-page="travel"] body{background-color:#fcf1c4!important;background-image:linear-gradient(rgba(42,79,168,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(42,79,168,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
+/* crossword: sage, from the olive playlist site */
+html[data-page="crossword"] body{background-color:#e7edda!important;background-image:linear-gradient(rgba(86,94,74,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(86,94,74,.2) 1px,transparent 1px)!important;background-size:30px 30px!important}
+/* about: the striped journal wallpaper */
+html[data-page="about"] body{background-color:#fde9f1!important;background-image:repeating-linear-gradient(90deg,#fde9f1 0 22px,#f8d3e1 22px 44px)!important;background-size:auto!important}
+/* lab: lilac graph paper (glitter eyeshadow pins) */
+html[data-page="lab"] body{background-color:#efe9fa!important;background-image:linear-gradient(rgba(108,82,176,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(108,82,176,.18) 1px,transparent 1px)!important;background-size:30px 30px!important}
+/* contact: the pink wall she keeps pinning */
+html[data-page="contact"] body{background-color:#f592bd!important;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px)!important;background-size:7px 7px!important}
+html[data-page="contact"] .foot,html[data-page="contact"] .foot a{color:#1d1b1a}
