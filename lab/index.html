@@ -4,104 +4,105 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>the lab | Sofia Grimm</title>
-  <meta name="description" content="Sofia Grimm's lab: side quests, toys and experiments built alongside her research at Yale.">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-  <meta property="og:title" content="the lab | Sofia Grimm"><meta property="og:description" content="Side quests, toys and experiments built alongside her research at Yale.">
-  <meta property="og:url" content="https://www.sofiagrimm.com/lab/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
-  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1633">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<meta name="description" content="Sofia Grimm's lab: side quests, toys and experiments built alongside her research at Yale.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
+<meta property="og:title" content="the lab | Sofia Grimm"><meta property="og:description" content="Side quests, toys and experiments built alongside her research at Yale.">
+<meta property="og:url" content="https://www.sofiagrimm.com/lab/"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcdcda">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="/paper.css">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;color:#dfe7ff;font-family:'Jost',system-ui,sans-serif;overflow-x:clip}
-  header,main,footer{position:relative;z-index:10}
-  header{max-width:1200px;margin:0 auto;padding:36px 28px 0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
-  .brand{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:28px;letter-spacing:.06em;color:#f1ecdc;text-decoration:none;white-space:nowrap}
-  nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-  nav a{text-decoration:none}
-  nav a[aria-current],nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  .coords{font-size:12px;color:#8e9cc4;width:100%}
-
-  main{max-width:1200px;margin:0 auto;padding:clamp(36px,6vh,72px) 28px 120px}
-  .intro{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:clamp(36px,6vh,64px)}
-  h1{font-size:clamp(64px,10vw,128px)}
-  .intro p{font-family:'EB Garamond',Georgia,serif;font-size:clamp(26px,2.6vw,34px);line-height:1.1;color:#fff4c9;max-width:24em;transform:rotate(-1deg)}
-  .intro p a{color:#f3b6c8;text-underline-offset:4px}
-  .intro p a:hover,.intro p a:focus-visible{color:#fff}
-
-  /* each experiment is a polaroid taped to the sky */
-  .board{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(30px,4vw,52px) clamp(24px,3vw,40px)}
-  .board li:nth-child(3n+1){--r:-1.6deg}.board li:nth-child(3n+2){--r:1.2deg}.board li:nth-child(3n){--r:-.6deg}
-  .shot{position:relative;display:block;background:#fbf6ee;color:#2b2620;text-decoration:none;padding:12px 12px 18px;border-radius:2px;
-    transform:rotate(var(--r,0deg));box-shadow:0 14px 28px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-  .shot::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(236,226,198,.78);transform:rotate(-3deg);
-    box-shadow:0 1px 2px rgba(0,0,0,.15)}
-  .shot:hover,.shot:focus-visible{transform:rotate(0deg) translateY(-6px);box-shadow:0 22px 36px rgba(0,0,0,.5);outline:none}
-  .shot:focus-visible{box-shadow:0 0 0 3px #9cc0ff,0 22px 36px rgba(0,0,0,.5)}
-  .shot img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:top;background:#16203f}
-  .shot h2{font-family:'EB Garamond',Georgia,serif;font-weight:400;font-size:34px;line-height:1;margin:14px 4px 6px;color:#24306b}
-  .shot p{font-size:15px;line-height:1.5;color:#4a4239;margin:0 4px}
-  .shot .go{display:inline-block;margin:10px 4px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a3d55;transition:transform .25s}
-  .shot:hover .go,.shot:focus-visible .go{transform:translateX(4px)}
-
-  footer{text-align:center;padding:0 0 110px;color:#8e9cc4;font-size:14px}
-  footer{display:flex;justify-content:center;gap:28px}
-  footer a{color:#c9d6ff;text-underline-offset:3px}
-  @media (max-width:640px){header{padding-top:24px}.board{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){.shot,.shot .go{transition:none}.shot:hover,.shot:focus-visible{transform:rotate(var(--r,0deg))}}
+/* the shoebox pin on her grokathon board: a kraft box of keepsakes on a gingham cloth */
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 50px;margin-bottom:34px}
+.intro p{max-width:44ch;font-size:20px;line-height:1.5;padding-bottom:12px}
+.intro p a{text-underline-offset:3px}
+.table{position:relative;padding:40px 2%}
+.cloth{position:absolute;inset:0 -3% 0 3%;transform:rotate(-2.5deg);
+  background:repeating-linear-gradient(0deg,rgba(43,84,170,.5) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,rgba(43,84,170,.5) 0 26px,#f6f4ee 26px 52px);
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.box{position:relative;background:#b8875a;padding:26px;transform:rotate(1deg);
+  box-shadow:0 34px 50px -24px rgba(40,20,5,.7),inset 0 0 0 1px rgba(0,0,0,.15)}
+.box::before{content:"";position:absolute;inset:18px;background:#a8794d;box-shadow:inset 0 18px 26px rgba(50,25,5,.55),inset 0 -6px 14px rgba(50,25,5,.35),inset 16px 0 20px rgba(50,25,5,.35),inset -16px 0 20px rgba(50,25,5,.35)}
+.box .lid{position:absolute;left:5%;top:-22px;z-index:3;background:#fbfaf3;padding:.2em .7em .3em;font:400 clamp(30px,3.4vw,46px)/1 var(--script);transform:rotate(-3deg);box-shadow:0 6px 12px -4px rgba(0,0,0,.35)}
+.box .happy{position:absolute;right:4%;bottom:-18px;z-index:3;background:#f4c3d6;padding:.25em .7em .35em;font:400 clamp(17px,1.8vw,24px)/1 var(--hand);letter-spacing:-.02em;transform:rotate(3deg);box-shadow:0 6px 12px -4px rgba(0,0,0,.35)}
+.items{position:relative;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:30px 24px;padding:34px 24px 44px}
+.pol{flex:0 0 calc(20% - 20px);min-width:170px}
+.pol{transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .3s cubic-bezier(.2,.9,.2,1)}
+.pol:hover,.pol:focus-within{transform:translate(var(--dx),calc(var(--dy) - 10px)) rotate(0deg) scale(1.04);z-index:5;position:relative}
+.pol a{display:block;background:#fbfbf8;padding:9px 9px 14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.25),0 16px 22px -12px rgba(0,0,0,.6)}
+.pol a:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+.pol img{aspect-ratio:5/3;object-fit:cover;width:100%}
+.pol .cap{display:block;font:400 22px/1 var(--hand);letter-spacing:-.02em;margin-top:12px;text-align:center}
+.pol .d{display:block;font:400 14px/1.35 var(--serif);color:var(--soft);margin-top:6px;text-align:center}
+.fl{position:absolute;z-index:4;mix-blend-mode:multiply;pointer-events:none}
+@media (max-width:640px){.table{padding:24px 0}.cloth{display:none}.box{transform:none;padding:14px}.box::before{inset:10px}.items{gap:20px 14px;padding:30px 12px 34px}.pol{flex-basis:calc(50% - 8px);min-width:0}.pol{--dx:0px!important;--dy:0px!important}.pol .cap{font-size:18px}.pol .d{display:none}}
 </style>
 </head>
-<body data-stickers="h1">
-<header>
-  <a class="brand" href="../index.html">Sofia Grimm</a>
-  <nav aria-label="Site"><a href="../about.html">./about</a><a href="../research.html">./research</a><a href="../projects.html">./projects</a><a href="index.html" aria-current="page">./lab</a><a href="../contact.html">./contact</a></nav>
-  <span class="coords">41.3083° N 72.9279° W</span>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="name" href="/" aria-label="Sofia Grimm, back to the title page">SOFIA<i>Grimm</i></a>
+  <nav aria-label="Site"><ul class="trk">
+    <li><a href="/research" data-sfx-hover="paper"><b>01</b>research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper"><b>02</b>projects</a></li>
+    <li><a href="/crossword" data-sfx-hover="paper"><b>03</b>crossword</a></li>
+    <li><a href="/about" data-sfx-hover="paper"><b>04</b>about</a></li>
+    <li><a href="/lab/" aria-current="page" data-sfx-hover="paper"><b>05</b>the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper"><b>06</b>contact</a></li>
+  </ul></nav>
 </header>
-
-<main>
-  <div class="intro">
-    <h1>the lab</h1>
-    <p>side quests, toys and experiments, including the first version of this site. the serious work lives in <a href="../research.html">research</a> and <a href="../projects.html">projects</a>.</p>
-  </div>
-
-  <ul class="board">
-    <li><a class="shot" data-sfx-hover="paper" href="../orbit.html"><img src="../img/lab/orbit.webp" alt="The first homepage: glossy planets orbiting a welcome card" width="640" height="384" loading="lazy">
-      <h2>sofia's world</h2><p>The first homepage: five planets in orbit, one for each lab. Tap a planet to open it.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="../research-globe.html"><img src="../img/lab/research-globe.webp" alt="A 3D globe with pins where Sofia has done research" width="640" height="384" loading="lazy">
-      <h2>the research globe</h2><p>Everywhere I've done research, pinned on a globe you can spin.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="../projects.html"><img src="../img/lab/pool-hall.webp" alt="A pool table with a racked set of lettered balls" width="640" height="384" loading="lazy">
-      <h2>the pool hall</h2><p>Break the rack and the projects come out as cards. There's a list view if you'd rather not play.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="../letter.html"><img src="../img/lab/letter.webp" alt="An envelope with a wax seal in a garden" width="640" height="384" loading="lazy">
-      <h2>a letter for you</h2><p>A sealed letter in a garden. Break the seal to read it.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="cards.html"><img src="../img/lab/cards.webp" alt="Hand-drawn playing cards on a dark table, one for each project" width="640" height="384" loading="lazy">
-      <h2>the card catalog</h2><p>Everything I've worked on, one playing card each. Tap a card to turn it over.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="notes.html"><img src="../img/lab/notes.webp" alt="A pink sticker reading sofia grimm under a blue sky with a paper plane" width="640" height="384" loading="lazy">
-      <h2>notes</h2><p>A scrapbook hello: a name tag, a paper plane and a sky to look up at.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="skills.html"><img src="../img/lab/skills.webp" alt="Planets labeled with spoken and programming languages orbiting a golden sun" width="640" height="384" loading="lazy">
-      <h2>my orbit of languages</h2><p>The languages I speak and the ones I code in, as planets you can spin.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="wonderland.html"><img src="../img/lab/wonderland.webp" alt="A golden keyhole with playing cards spiraling around it" width="640" height="384" loading="lazy">
-      <h2>down the rabbit hole</h2><p>Turn the key and fall to where the works ended up.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="flipbook.html"><img src="../img/lab/flipbook.webp" alt="A cream flip book reading turn it any which way" width="640" height="384" loading="lazy">
-      <h2>flip book</h2><p>A six-page book that turns from every side: top, bottom, left and right.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="sofia-is.html"><img src="../img/lab/sofia-is.webp" alt="Sunset sky with the words sofia is an artist and labels to pick from" width="640" height="384" loading="lazy">
-      <h2>sofia is…</h2><p>Researcher, artist, writer, builder, archivist, editor, consultant, explorer. Pick one and I'll show you.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="arts.html"><img src="../img/lab/arts.webp" alt="A LEGO model of a red-brick colonial house in a heart-shaped frame" width="640" height="384" loading="lazy">
-      <h2>arts</h2><p>A House Like Yours, my custom LEGO Architecture set, and paintings reimagined in 3D.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="lace.html"><img src="../img/lab/lace.webp" alt="A cream and pink version of the site with framed lab photos and ribbons" width="640" height="384" loading="lazy">
-      <h2>tilt</h2><p>The whole site again, in lace, ribbons and pink.</p><span class="go">open</span></a></li>
-    <li><a class="shot" data-sfx-hover="paper" href="globe.html"><img src="../img/lab/globe.webp" alt="An earlier version of the research globe with pinned project cards" width="640" height="384" loading="lazy">
-      <h2>globe, first draft</h2><p>An even earlier research globe, kept for the airplane.</p><span class="go">open</span></a></li>
-  </ul>
+<main id="main">
+<div class="intro">
+  <h1 class="ttl">THE LAB<i>side quests</i></h1>
+  <p>Toys and experiments, including the first versions of this site. The serious work lives in <a href="/research">research</a> and <a href="/projects">projects</a>.</p>
+</div>
+<div class="table">
+  <div class="cloth" aria-hidden="true"></div>
+  <section class="box" aria-label="Lab experiments">
+    <span class="lid" aria-hidden="true">the lab</span>
+    <img class="fl" src="/img/hand/flower3.webp" alt="" style="right:2%;top:-40px;width:64px;transform:rotate(12deg)">
+    <img class="fl" src="/img/hand/flower1.webp" alt="" style="left:-30px;bottom:18%;width:52px;transform:rotate(-14deg)">
+    <ul class="items">
+    <li class="pol" style="--r:-4deg;--dx:0px;--dy:6px"><a href="/orbit" data-sfx-hover="paper">
+      <img src="/img/lab/orbit.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia's world</span><span class="d">The first homepage: five planets in orbit, one for each lab.</span></a></li>
+    <li class="pol" style="--r:3deg;--dx:-10px;--dy:-8px"><a href="/research-globe" data-sfx-hover="paper">
+      <img src="/img/lab/research-globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the research globe</span><span class="d">Everywhere I've done research, pinned on a globe you can spin.</span></a></li>
+    <li class="pol" style="--r:-2deg;--dx:8px;--dy:10px"><a href="/projects" data-sfx-hover="paper">
+      <img src="/img/lab/pool-hall.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the pool hall</span><span class="d">Break the rack and the projects come out as cards.</span></a></li>
+    <li class="pol" style="--r:5deg;--dx:-6px;--dy:-4px"><a href="/letter" data-sfx-hover="paper">
+      <img src="/img/lab/letter.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">a letter for you</span><span class="d">A sealed letter in a garden. Break the seal to read it.</span></a></li>
+    <li class="pol" style="--r:-3deg;--dx:12px;--dy:0px"><a href="/lab/cards" data-sfx-hover="paper">
+      <img src="/img/lab/cards.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">the card catalog</span><span class="d">Everything I've worked on, one playing card each.</span></a></li>
+    <li class="pol" style="--r:2deg;--dx:-8px;--dy:12px"><a href="/lab/notes" data-sfx-hover="paper">
+      <img src="/img/lab/notes.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">notes</span><span class="d">A scrapbook hello: a name tag, a paper plane and a sky.</span></a></li>
+    <li class="pol" style="--r:-5deg;--dx:6px;--dy:-6px"><a href="/lab/skills" data-sfx-hover="paper">
+      <img src="/img/lab/skills.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">my orbit of languages</span><span class="d">The languages I speak and the ones I code in, as planets.</span></a></li>
+    <li class="pol" style="--r:4deg;--dx:-12px;--dy:4px"><a href="/lab/wonderland" data-sfx-hover="paper">
+      <img src="/img/lab/wonderland.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">down the rabbit hole</span><span class="d">Turn the key and fall to where the works ended up.</span></a></li>
+    <li class="pol" style="--r:-1deg;--dx:4px;--dy:-10px"><a href="/lab/flipbook" data-sfx-hover="paper">
+      <img src="/img/lab/flipbook.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">flip book</span><span class="d">A six-page book that turns from every side.</span></a></li>
+    <li class="pol" style="--r:3deg;--dx:-4px;--dy:8px"><a href="/lab/sofia-is" data-sfx-hover="paper">
+      <img src="/img/lab/sofia-is.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">sofia is…</span><span class="d">Pick a word and I'll show you.</span></a></li>
+    <li class="pol" style="--r:-4deg;--dx:10px;--dy:-4px"><a href="/lab/arts" data-sfx-hover="paper">
+      <img src="/img/lab/arts.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">arts</span><span class="d">A House Like Yours, my custom LEGO set, and paintings in 3D.</span></a></li>
+    <li class="pol" style="--r:2deg;--dx:-8px;--dy:6px"><a href="/lab/lace" data-sfx-hover="paper">
+      <img src="/img/lab/lace.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">tilt</span><span class="d">The whole site again, in lace, ribbons and pink.</span></a></li>
+    <li class="pol" style="--r:-3deg;--dx:0px;--dy:-8px"><a href="/lab/globe" data-sfx-hover="paper">
+      <img src="/img/lab/globe.webp" alt="" width="640" height="384" loading="lazy"><span class="cap">globe, first draft</span><span class="d">An even earlier research globe, kept for the airplane.</span></a></li>
+    </ul>
+    <span class="happy" aria-hidden="true">handle with care</span>
+  </section>
+</div>
 </main>
-
-<footer><a href="mailto:sofia.grimm@yale.edu">email me</a><a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a><a href="https://github.com/sofiagrimm">github</a></footer>
-
-<script src="../night.js"></script>
-<script src="../sfx.js"></script>
-<script src="../gh.js"></script>
-<script src="../nav.js" defer></script>
+<footer class="foot">
+  <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
+  <a href="https://www.linkedin.com/in/sofia-grimm/">linkedin</a>
+  <a href="https://github.com/sofiagrimm">github</a>
+  <span>41.3083° N, 72.9279° W</span>
+</footer>
+<script src="/sfx.js"></script>
 </body>
 </html>
