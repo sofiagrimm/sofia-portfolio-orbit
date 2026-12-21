@@ -12,7 +12,7 @@
   var play = function (n) { if (window.sfx) window.sfx.play(n); };
   var css = document.createElement('style');
   css.textContent = [
-    '.sg-cat{all:unset;box-sizing:border-box;position:fixed;bottom:-6px;right:26px;width:104px;height:84px;z-index:60;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1);transform:translateY(0);-webkit-tap-highlight-color:transparent}',
+    '.sg-cat{all:unset;box-sizing:border-box;position:fixed;bottom:calc(var(--matb,34px) - 26px);right:26px;width:104px;height:84px;z-index:60;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1);transform:translateY(0);-webkit-tap-highlight-color:transparent}',
     '.sg-cat.left{right:auto;left:110px}',
     '.sg-cat.duck{transform:translateY(62px)}',
     '.sg-cat.hop{animation:sgHop .5s cubic-bezier(.34,1.56,.64,1)}',
@@ -28,7 +28,7 @@
     '.sg-cat .z{opacity:0;font:400 20px/1 "Sofia Hand",cursive;fill:#1d1b1a}',
     '.sg-cat.nap .z{animation:sgZ 2.4s ease-in-out infinite}.sg-cat.nap .z2{animation-delay:1.2s}',
     '@keyframes sgZ{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}',
-    '.sg-bub{position:fixed;bottom:86px;right:22px;max-width:220px;z-index:61;background:#fffdf8;border:2.5px solid #1d1b1a;border-radius:16px;padding:8px 13px 9px;font:400 20px/1.15 "Sofia Hand","EB Garamond",serif;letter-spacing:-.02em;color:#1d1b1a;box-shadow:4px 5px 0 #f4b3c9;transform-origin:85% 120%;transform:scale(.4) rotate(6deg);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s}',
+    '.sg-bub{position:fixed;bottom:calc(var(--matb,34px) + 62px);right:22px;max-width:220px;z-index:61;background:#fffdf8;border:1.5px solid #1d1b1a;border-radius:14px;padding:8px 13px 9px;font:400 20px/1.15 "Sofia Hand","EB Garamond",serif;letter-spacing:-.02em;color:#1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 10px 22px -12px rgba(110,26,36,.45);transform-origin:85% 120%;transform:scale(.4) rotate(6deg);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s}',
     '.sg-bub.left{right:auto;left:92px;transform-origin:15% 120%}',
     '.sg-bub.on{transform:scale(1) rotate(-2deg);opacity:1}',
     '.sg-bub::after{content:"";position:absolute;bottom:-12px;right:40px;width:16px;height:16px;background:#fffdf8;border-right:2.5px solid #1d1b1a;border-bottom:2.5px solid #1d1b1a;transform:rotate(45deg) skew(8deg,8deg)}',

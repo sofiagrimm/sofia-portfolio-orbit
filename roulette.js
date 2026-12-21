@@ -21,10 +21,10 @@
   #roulette{transform:none !important}
   #roulette:hover,#roulette:focus-visible{outline:none;filter:drop-shadow(-8px -6px 0 #ebab15)}
   #roulette svg{width:100%;height:100%;display:block;overflow:visible;transform:perspective(900px) rotateX(28deg) rotateZ(-8deg);transform-origin:50% 60%}
-  #roulette .hint{position:absolute;left:4%;top:-6%;font:400 22px/1 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;color:#1d1b1a;
-    white-space:nowrap;text-shadow:none;background:#fffdf8;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;padding:4px 10px;border-radius:0;transform:rotate(-8deg);pointer-events:none;transition:opacity .3s}
+  #roulette .hint{position:absolute;left:4%;top:-6%;font:400 20px/1 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;color:#1d1b1a;
+    white-space:nowrap;text-shadow:none;background:#fffdf8;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32);padding:4px 10px;border-radius:0;transform:rotate(-8deg);pointer-events:none;transition:opacity .3s}
   #rouletteResult{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(170px,17vw,260px);z-index:41;background:#fffdf8;color:#1d1b1a;border:2.5px solid #1d1b1a;
-    padding:12px 18px;font:400 21px/1.15 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;box-shadow:6px 7px 0 #ebab15;opacity:0;transform:translateY(10px);
+    padding:12px 18px;font:400 20px/1.15 'Sofia Hand',cursive;letter-spacing:-.02em;text-transform:none;box-shadow:0 1px 1px rgba(60,20,30,.12),0 9px 22px -4px rgba(110,26,36,.32);opacity:0;transform:translateY(10px);
     transition:opacity .3s,transform .3s;pointer-events:none}
   #rouletteResult.on{opacity:1;transform:none}
   #rouletteResult b{display:block;font:400 34px/1 'Pinyon Script',cursive;color:#4a1631;letter-spacing:.02em;text-transform:none;margin-bottom:4px}

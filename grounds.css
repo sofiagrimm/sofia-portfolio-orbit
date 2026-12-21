@@ -9,12 +9,13 @@ html[data-page] body{background-attachment:fixed!important}
 html[data-page]:not([data-page="projects"]):not([data-page="world"]) body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
 html[data-page="contact"] .foot,html[data-page="contact"] .foot a{color:#1d1b1a}
 /* the mat: oxblood, from the card backs and the felt, with a wobbly ink line where it meets the sheet */
-html{--mat:#6e1a24;--matw:14px}
-.sg-frame{position:fixed;inset:0;z-index:590;pointer-events:none;border:var(--matw) solid var(--mat)}
+html{--mat:#6e1a24;--matw:14px;--matb:34px}
+/* bottom-weighted, like a real mat: the bottom edge is wider (optical centre sits above true centre), and it carries the site's quiet controls */
+.sg-frame{position:fixed;inset:0;z-index:590;pointer-events:none;border:var(--matw) solid var(--mat);border-bottom-width:var(--matb)}
 .sg-frame::after{content:"";position:absolute;inset:-1px;border:2px solid #1d1b1a;border-radius:3px;filter:url(#sgFrameWob)}
-html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) body{padding:var(--matw)}
+html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) body{padding:var(--matw) var(--matw) var(--matb)}
 html[data-page="world"] .sg-frame{display:none}
-@media (max-width:720px){html{--matw:8px}}
+@media (max-width:720px){html{--matw:8px;--matb:30px}}
 /* projects: the card room. One big hand-inked felt (img/felt-red.webp, drawn by work/felt.py): a wobbling
    printed lattice and a suit in every diamond, after the suit-pattern fabric pin. No glow. */
 html[data-page="projects"]{background:#7a2d27!important}html[data-page="projects"] body{background:transparent!important}

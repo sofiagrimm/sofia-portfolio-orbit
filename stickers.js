@@ -23,37 +23,35 @@
 
   var css = document.createElement('style');
   css.textContent = [
-    '.stk-pill{position:fixed;z-index:50;left:226px;bottom:26px;display:flex;align-items:center;gap:7px;font:400 17px/1 "Sofia Hand",cursive;letter-spacing:-.02em;padding:4px 12px 5px 6px;background:#fffdf8;color:#1d1b1a;border:2px solid #1d1b1a;border-radius:999px;box-shadow:2px 3px 0 #1d1b1a;cursor:pointer;transform:rotate(2deg);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}',
-    '.stk-pill:hover{transform:rotate(2deg) translateY(-2px)}',
-    '.stk-pill:focus-visible{outline:2px solid #6e1a24;outline-offset:3px}',
-    '.stk-pill .ico{position:relative;width:26px;height:22px}',
-    '.stk-pill .ico i{position:absolute;width:17px;height:17px;border:1.5px solid #1d1b1a;border-radius:3px;background:#f4b3c9}',
-    '.stk-pill .ico i:nth-child(1){left:0;top:4px;transform:rotate(-12deg);background:#d3e0f5}.stk-pill .ico i:nth-child(2){left:8px;top:1px;transform:rotate(9deg)}',
+    '.stk-pill{position:fixed;z-index:600;left:120px;bottom:0;height:var(--matb,34px);display:flex;align-items:center;gap:8px;margin:0;padding:0 2px;font:400 15px/1 "EB Garamond",Georgia,serif;letter-spacing:.02em;color:#f6e3d8;background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer}',
+    '.stk-pill:hover b{text-decoration:underline;text-underline-offset:3px}',
+    '.stk-pill:focus-visible{outline:1px solid #f6e3d8;outline-offset:2px}',
+    '.stk-pill .ico{position:relative;width:22px;height:18px}',
+    '.stk-pill .ico i{position:absolute;width:13px;height:13px;border:1.5px solid #f6e3d8;border-radius:2px;background:#f4b3c9}',
+    '.stk-pill .ico i:nth-child(1){left:0;top:4px;transform:rotate(-12deg);background:#d3e0f5}.stk-pill .ico i:nth-child(2){left:7px;top:1px;transform:rotate(9deg)}',
     '.stk-pill b{font:inherit;font-weight:400}',
     '.stk-pill.bump{animation:stkBump .5s cubic-bezier(.34,1.56,.64,1)}',
-    '@keyframes stkBump{0%{transform:rotate(2deg) scale(1)}40%{transform:rotate(-4deg) scale(1.18)}100%{transform:rotate(2deg) scale(1)}}',
-    'html[data-page="projects"] .stk-pill{background:#f6ead2}',
-    '.sfx-song{left:356px!important}',
-    '.stk-fly{position:fixed;z-index:700;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;background:#fff;padding:5px;border:2.5px solid #1d1b1a;border-radius:6px;box-shadow:4px 5px 0 #f4b3c9}',
+    '@keyframes stkBump{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}',
+        '.stk-fly{position:fixed;z-index:700;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;background:#fff;padding:5px;border:2.5px solid #1d1b1a;border-radius:6px;box-shadow:0 1px 1px rgba(60,20,30,.12),0 7px 18px -3px rgba(110,26,36,.32)}',
     '.stk-fly img{display:block;width:100%;height:100%}',
     '.stk-book{margin:auto;border:0;padding:0;background:transparent;max-width:min(760px,calc(100vw - 32px));width:100%;overflow:visible}',
     '.stk-book::backdrop{background:rgba(110,26,36,.38)}',
-    '.stk-sheet{position:relative;background:#fdeaf1 linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px) 0 0/30px 30px;background-color:#fdeaf1;border:2.5px solid #1d1b1a;border-radius:8px;box-shadow:8px 10px 0 #6e1a24;padding:26px 30px 28px;color:#1d1b1a}',
+    '.stk-sheet{position:relative;background:#fdeaf1 linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px) 0 0/30px 30px;background-color:#fdeaf1;border:2.5px solid #1d1b1a;border-radius:8px;box-shadow:0 1px 1px rgba(60,20,30,.12),0 12px 28px -6px rgba(110,26,36,.32);padding:26px 30px 28px;color:#1d1b1a}',
     '.stk-sheet h2{font:400 clamp(40px,6vw,62px)/.9 "EB Garamond",Georgia,serif;letter-spacing:.02em;margin:0}',
     '.stk-sheet h2 i{display:block;font:400 .55em/1.15 "Pinyon Script",cursive;letter-spacing:0;margin-left:1.4em}',
-    '.stk-close{position:absolute;right:18px;top:16px;font:400 19px/1 "Sofia Hand",cursive;background:#fffdf8;border:2px solid #1d1b1a;border-radius:999px;box-shadow:2px 3px 0 #1d1b1a;padding:5px 12px 6px;cursor:pointer;color:#1d1b1a}',
+    '.stk-close{position:absolute;right:18px;top:16px;font:400 20px/1 "Sofia Hand",cursive;background:#fffdf8;border:2px solid #1d1b1a;border-radius:999px;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32);padding:5px 12px 6px;cursor:pointer;color:#1d1b1a}',
     '.stk-grid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px}',
     '.stk-grid li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}',
     '.stk-slot{width:100%;max-width:128px;aspect-ratio:1;border-radius:8px}',
-    '.stk-grid li.got .stk-slot{background:#fff;padding:6px;border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 #f4b3c9;transform:rotate(var(--r))}',
+    '.stk-grid li.got .stk-slot{background:#fff;padding:6px;border:2.5px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 7px 18px -3px rgba(110,26,36,.32);transform:rotate(var(--r))}',
     '.stk-grid li.got .stk-slot img{display:block;width:100%;height:100%}',
     '.stk-grid li.new .stk-slot{animation:stkIn .6s cubic-bezier(.34,1.56,.64,1)}',
     '@keyframes stkIn{from{transform:rotate(-25deg) scale(.3)}to{transform:rotate(var(--r)) scale(1)}}',
     '.stk-grid li.miss .stk-slot{border:2px dashed rgba(29,27,26,.45);background:rgba(255,253,248,.55);display:flex;align-items:center;justify-content:center;font:400 34px/1 "EB Garamond",serif;color:rgba(29,27,26,.35)}',
-    '.stk-grid .lb{font:400 17px/1.15 "Sofia Hand",cursive;letter-spacing:-.02em}',
+    '.stk-grid .lb{font:400 16px/1.15 "Sofia Hand",cursive;letter-spacing:-.02em}',
     '.stk-grid li.miss .lb a{color:#6e1a24;text-decoration:underline;text-underline-offset:3px}',
-    '.stk-done{margin:22px 0 0;font:400 22px/1.2 "Sofia Hand",cursive;letter-spacing:-.02em;color:#6e1a24;text-align:center}',
-    '@media (max-width:640px){.stk-pill{left:130px}.sfx-song{display:none!important}.stk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.stk-sheet{padding:20px 18px 22px;max-height:calc(100vh - 40px);overflow:auto}}',
+    '.stk-done{margin:22px 0 0;font:400 20px/1.2 "Sofia Hand",cursive;letter-spacing:-.02em;color:#6e1a24;text-align:center}',
+    '@media (max-width:640px){.stk-pill{left:104px}.stk-pill .w{display:none}.stk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.stk-sheet{padding:20px 18px 22px;max-height:calc(100vh - 40px);overflow:auto}}',
     '@media (prefers-reduced-motion:reduce){.stk-pill.bump,.stk-grid li.new .stk-slot{animation:none}}'
   ].join('');
   document.head.appendChild(css);
@@ -63,7 +61,7 @@
   pill.innerHTML = '<span class="ico" aria-hidden="true"><i></i><i></i></span><b></b>';
   document.body.appendChild(pill);
   function label() {
-    pill.querySelector('b').textContent = 'stickers ' + got.length + '/' + STK.length;
+    pill.querySelector('b').innerHTML = '<span class="w">stickers </span>' + got.length + ' of ' + STK.length;
     pill.setAttribute('aria-label', 'Sticker book: ' + got.length + ' of ' + STK.length + ' found');
   }
   label();

@@ -156,3 +156,13 @@ Sofia: "not cohesive". A fresh critic and her saved framed-portfolio pins (Yasme
 
 ## Sticker book (Dec 21 2026)
 A reason to visit every track: each page hides one sticker (research has two), earned by doing that page's one thing. Open a folder, find the Cushing files, pick a ticket, flip a card, check the crossword, poke the lunch tray, play a lab game, dial the phone. The sticker art is the home page's album-cover drawings (img/stk/*.svg), plus a new flask and a new phone in the same riso recipe. It peels up where you clicked and flies into the "stickers n/8" pill beside the cat. The book shows what's missing, with a hint and a link. Saved in localStorage sg_stk. Motion only on touch; with reduced motion, the pill just counts.
+
+## Type and layout rules (Dec 21 2026, from the research)
+Sources: hypertype's hierarchy guide, Butterick's Practical Typography (via the practical-typography skill), the ux-skill anti-slop list, NN/g eye-tracking (F-pattern, attention leans left).
+Measured before: 4-5 typefaces and 10-14 font sizes per page, many 1px apart; 9-60 tilted elements; every control a pill with a hard offset shadow.
+- Controls are type, not stickers. Sound, stickers, list/table and the song sit as small cream Garamond on a bottom-weighted mat (34px bottom edge, 14px sides; real mats are bottom-weighted because the optical centre sits above true centre).
+- The nav is set in Garamond 18px, not the hand font. Her handwriting is kept for what a person would write by hand: margin notes, folder tabs, the message slip, the cat.
+- One left edge. The nav, page titles and content all start at the same x (the 1320px column plus 32px padding). Every title has the same size and top position.
+- Paper casts a soft tinted shadow (0 1px 1px plus a long blur in oxblood), not a hard offset block.
+- Hand-font sizes snap to 16 / 20 / 26.
+- No exclamation marks in page copy.

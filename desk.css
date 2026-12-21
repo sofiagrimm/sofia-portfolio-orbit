@@ -25,7 +25,7 @@ a{color:var(--navy)}
   text-decoration:none;transform:rotate(-2deg);text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.8);box-shadow:0 5px 9px rgba(20,10,4,.45);
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
 .tapes ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 12px}
-.tapes a{display:inline-block;font:400 27px/1 var(--hand);color:var(--ink);text-decoration:none;background:var(--tape);padding:7px 14px 4px;
+.tapes a{display:inline-block;font:400 26px/1 var(--hand);color:var(--ink);text-decoration:none;background:var(--tape);padding:7px 14px 4px;
   clip-path:polygon(2% 8%,12% 0,28% 6%,46% 1%,62% 7%,80% 0,92% 6%,100% 9%,98% 92%,86% 100%,70% 94%,52% 100%,34% 93%,18% 100%,3% 100%,0 90%);
   transform:rotate(var(--r,-1.5deg));transition:transform .2s}
 .tapes li:nth-child(2n) a{--r:1.5deg}.tapes li:nth-child(3n) a{--r:-.5deg}

@@ -93,10 +93,10 @@
     set(); sync = set;
     b.addEventListener('click', function () { on = !on; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} set(); unlocked = true; play('toggle'); tune(want); });
     var css = document.createElement('style');
-    css.textContent = '.sfx-toggle{position:fixed;z-index:50;left:26px;bottom:26px;font:400 17px/1 "Sofia Hand",cursive;letter-spacing:-.02em;padding:6px 11px 7px;background:#fffdf8;color:#1d1b1a;border:2px solid #1d1b1a;border-radius:999px;box-shadow:2px 3px 0 #1d1b1a;cursor:pointer;transform:rotate(-2deg);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.sfx-toggle:hover{transform:rotate(-2deg) translateY(-2px)}.sfx-toggle[aria-pressed=false]{opacity:.6}';
+    css.textContent = '.sfx-toggle{position:fixed;z-index:600;left:30px;bottom:0;height:var(--matb,34px);display:flex;align-items:center;margin:0;padding:0 2px;font:400 15px/1 "EB Garamond",Georgia,serif;letter-spacing:.02em;color:#f6e3d8;background:none;border:0;border-radius:0;box-shadow:none;cursor:pointer}.sfx-toggle:hover{text-decoration:underline;text-underline-offset:3px}.sfx-toggle:focus-visible{outline:1px solid #f6e3d8;outline-offset:2px}.sfx-toggle[aria-pressed=false]{color:#d6a9a2}';
     document.head.appendChild(css); document.body.appendChild(b);
     label = document.createElement('span'); label.className = 'sfx-song'; label.setAttribute('aria-live', 'polite'); document.body.appendChild(label);
-    var c2 = document.createElement('style'); c2.textContent = '.sfx-song{position:fixed;z-index:50;left:200px;bottom:18px;font:13px/1 "Sofia Hand",cursive;color:#5d5852;pointer-events:none;white-space:nowrap}.sfx-song:empty{display:none}@media (max-width:560px){.sfx-song{display:none}}'; document.head.appendChild(c2);
+    var c2 = document.createElement('style'); c2.textContent = '.sfx-song{position:fixed;z-index:600;right:30px;bottom:0;height:var(--matb,34px);display:flex;align-items:center;font:italic 400 15px/1 "EB Garamond",Georgia,serif;color:#dcaea6;pointer-events:none;white-space:nowrap}.sfx-song:empty{display:none}@media (max-width:640px){.sfx-song{display:none}}'; document.head.appendChild(c2);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', button); else button();
   window.sfx = { play: play, set: function (v) { on = !!v; try { localStorage.setItem('sg_sound', on ? 'on' : 'off'); } catch (e) {} sync(); tune(want); } };

@@ -35,7 +35,7 @@
 .pol a{display:block;background:#fbfbf8;padding:9px 9px 14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.25),0 16px 22px -12px rgba(0,0,0,.6)}
 .pol a:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
 .pol img{aspect-ratio:5/3;object-fit:cover;width:100%}
-.pol .cap{display:block;font:400 22px/1 var(--hand);letter-spacing:-.02em;margin-top:12px;text-align:center}
+.pol .cap{display:block;font:400 20px/1 var(--hand);letter-spacing:-.02em;margin-top:12px;text-align:center}
 .pol .d{display:block;font:400 14px/1.35 var(--serif);color:var(--soft);margin-top:6px;text-align:center}
 .fl{position:absolute;z-index:4;mix-blend-mode:multiply;pointer-events:none}
 
@@ -53,7 +53,7 @@
 .bench .reads b{font:500 12px/1.6 var(--label);color:var(--soft);letter-spacing:.04em}
 .bench .btns{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
 .bench .btns button[hidden]{display:none}
-.bench .btns button{all:unset;cursor:pointer;font:400 19px/1 var(--hand);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.bench .btns button{all:unset;cursor:pointer;font:400 20px/1 var(--hand);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .bench .btns button:disabled{text-decoration:none;color:var(--soft);cursor:default}
 .bench .btns button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 @media (max-width:900px){.bench{grid-template-columns:1fr}.bench .panel{max-width:none}.bench .callout{display:none}}
@@ -61,17 +61,17 @@
 
 /* clipart: flat kraft box in ink, flat shadows */
 .cloth{border:2.5px solid #1d1b1a;box-shadow:none}
-.box{background:#e3b483;border:3px solid #1d1b1a;box-shadow:9px 10px 0 var(--pop)}
+.box{background:#e3b483;border:3px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 12px 28px -6px rgba(110,26,36,.32)}
 .box::before{background:#d3a070;border:2.5px solid #1d1b1a;box-shadow:inset 0 10px 0 rgba(29,27,26,.12)}
-.box .lid,.box .happy{border:2px solid #1d1b1a;box-shadow:3px 4px 0 var(--pop)}
+.box .lid,.box .happy{border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 6px 16px -3px rgba(110,26,36,.32)}
 .pol a{border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2)}
 .pol img{border:2px solid #1d1b1a}
-.bench .panel{border:2.5px solid #1d1b1a;box-shadow:7px 8px 0 var(--pop)}
+.bench .panel{border:2.5px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 10px 24px -5px rgba(110,26,36,.32)}
 
 /* three experiments, one tab each */
 .games{margin:0 0 50px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{all:unset;cursor:pointer;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2);padding:8px 14px 9px;font:400 22px/1 var(--hand);letter-spacing:-.02em}
+.tabs button{all:unset;cursor:pointer;background:#fffdf8;border:2.5px solid #1d1b1a;box-shadow:4px 5px 0 var(--pop2);padding:8px 14px 9px;font:400 20px/1 var(--hand);letter-spacing:-.02em}
 .tabs{gap:16px}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 16px 8px;border-radius:14px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
 .tabs button svg{width:46px;height:46px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
@@ -81,21 +81,21 @@
 .tabs button[aria-selected="true"] svg{animation:tabwig 1.8s ease-in-out infinite}
 @keyframes tabwig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.tabs button[aria-selected="true"] svg{animation:none}}
-.tabs button[aria-selected="true"]{background:#f4b3c9;box-shadow:4px 5px 0 #1d1b1a}
+.tabs button[aria-selected="true"]{background:#f4b3c9;box-shadow:0 1px 1px rgba(60,20,30,.12),0 7px 18px -3px rgba(110,26,36,.32)}
 .tabs button[aria-selected="true"] i{color:#4a1631}
 .tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
 .games .bench{margin:0}
 .games .bench[hidden]{display:none}
 .bench .goal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.bench .goal span{font:400 19px/1 var(--hand);letter-spacing:-.02em;background:#fbf2c9;border:2px solid #1d1b1a;border-radius:999px;padding:5px 11px 6px;box-shadow:2px 3px 0 #1d1b1a}
+.bench .goal span{font:400 20px/1 var(--hand);letter-spacing:-.02em;background:#fbf2c9;border:2px solid #1d1b1a;border-radius:999px;padding:5px 11px 6px;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32)}
 .bench .goal span:nth-child(2){background:#d8ecf7;transform:rotate(1.5deg)}.bench .goal span:nth-child(3){background:#f6c3d6;transform:rotate(-1.5deg)}
 .bench .goal b{font:inherit}
 .bench h2{font-size:40px!important}
 .bench .note{font:400 20px/1.2 var(--hand)!important;letter-spacing:-.02em;color:#4a1631;min-height:1.3em!important}
 .bench .reads span{white-space:nowrap}
 .intro .tabs{margin:0 0 14px auto}
-.bench .reads{font:400 22px/1.2 var(--hand)!important;letter-spacing:-.02em}
-.bench .btns button{border:2px solid #1d1b1a;border-radius:999px;padding:6px 13px 7px;text-decoration:none!important;background:#fffdf8;box-shadow:2px 3px 0 #1d1b1a;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+.bench .reads{font:400 20px/1.2 var(--hand)!important;letter-spacing:-.02em}
+.bench .btns button{border:2px solid #1d1b1a;border-radius:999px;padding:6px 13px 7px;text-decoration:none!important;background:#fffdf8;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32);transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
 .bench .btns button:hover{transform:translateY(-2px) rotate(-1.5deg)}
 .bench .btns button:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #1d1b1a}
 .pol .cap{margin-top:10px}

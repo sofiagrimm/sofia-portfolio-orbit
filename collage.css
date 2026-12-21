@@ -30,7 +30,7 @@ a{color:var(--navy)}
   transform:rotate(-2deg);box-shadow:0 6px 12px -4px rgba(29,27,36,.35)}
 .name .bow{position:absolute;left:-22px;top:-16px;width:44px}
 .tags ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 10px}
-.tags a{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font:400 27px/1 var(--hand);padding:8px 14px 4px;
+.tags a{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font:400 26px/1 var(--hand);padding:8px 14px 4px;
   transform:rotate(var(--r,-1.5deg));box-shadow:0 5px 10px -4px rgba(29,27,36,.35);transition:transform .2s}
 .tags li:nth-child(2n) a{--r:1.8deg}.tags li:nth-child(3n) a{--r:-.4deg}
 .tags a:hover{transform:rotate(0deg) translateY(-2px)}
@@ -49,7 +49,7 @@ a{color:var(--navy)}
 .script{font-family:var(--script)}
 
 .foot{position:relative;z-index:5;max-width:1240px;margin:70px auto 0;padding:20px 28px 40px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.foot a,.foot span{background:var(--paper);padding:6px 12px 3px;font:400 24px/1 var(--hand);color:var(--ink);box-shadow:0 5px 10px -4px rgba(29,27,36,.35)}
+.foot a,.foot span{background:var(--paper);padding:6px 12px 3px;font:400 26px/1 var(--hand);color:var(--ink);box-shadow:0 5px 10px -4px rgba(29,27,36,.35)}
 .foot span{margin-left:auto;font:400 13px var(--typed);padding:7px 10px}
 
 @media (max-width:720px){

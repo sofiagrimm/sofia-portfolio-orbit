@@ -119,7 +119,7 @@ function notFoundPage() {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/paper.css">
 <style>.lost{display:grid;grid-template-columns:auto 1fr;gap:20px 50px;align-items:center;max-width:980px;margin:50px auto 0}
-.lost .rec{width:min(320px,70vw);transform:rotate(-8deg);filter:drop-shadow(8px 9px 0 #f6c3d6)}
+.lost .rec{width:min(320px,70vw);transform:rotate(-8deg);filter:drop-shadow(0 11px 16px rgba(110,26,36,.3))}
 .lost p{font:400 24px/1.3 var(--hand);letter-spacing:-.02em;margin-top:18px}
 .lost a{text-underline-offset:4px}
 @media (max-width:720px){.lost{grid-template-columns:1fr}}</style>

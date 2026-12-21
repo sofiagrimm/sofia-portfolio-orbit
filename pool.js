@@ -36,9 +36,9 @@
   #pool .meter b{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#f3d38a,#cf4a3c)}
   #pool .meter small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font:12px 'EB Garamond',Georgia,serif;color:#f1e6cf;white-space:nowrap}
   #pool .tag{position:absolute;font:400 clamp(24px,2.2vw,32px) 'EB Garamond',Georgia,serif;color:#f3eee4;pointer-events:none;text-shadow:0 0 18px rgba(159,216,214,.5)}
-  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,36px);font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .skip{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(var(--matb,34px) + clamp(12px,2vw,24px));font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
   #pool .skip:hover,#pool .skip:focus-visible{background:#f4c3d1;outline:none}
-  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(clamp(18px,3vw,36px) + 38px);font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
+  #pool .snd{position:absolute;right:clamp(18px,3vw,36px);bottom:calc(var(--matb,34px) + clamp(12px,2vw,24px) + 40px);font:400 22px/1 'EB Garamond',Georgia,serif;color:#1d1b24;background:#fffaf2;border:1px solid rgba(29,27,36,.25);border-radius:999px;padding:5px 14px 3px;cursor:pointer;z-index:5}
   #pool .shade{position:absolute;left:50%;top:0;width:min(46vw,560px);transform:translate(-50%,-42%);pointer-events:none;z-index:1;transform-origin:50% -200px;animation:sway 6s ease-in-out infinite alternate;transition:top 1.4s cubic-bezier(.6,0,.3,1),opacity 1s}
   #pool .shade.gone{top:-40vh;opacity:0}
   @keyframes sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
@@ -51,12 +51,12 @@
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(1.6)}
   #pool .pdie{cursor:pointer}
   #pool .grain,#pool .lamp,#pool .lamp-old,#pool .dof,#pool .film,#pool .motes{display:none!important}
-  #pool .banner{font:400 clamp(36px,4vw,60px)/1 'Pinyon Script',cursive;color:#f6ead2;text-shadow:3px 4px 0 #2d241d}
-  #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#ebab15;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a}
+  #pool .banner{font:400 clamp(36px,4vw,60px)/1 'Pinyon Script',cursive;color:#f6ead2;text-shadow:0 4px 7px rgba(20,4,2,.55)}
+  #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#ebab15;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32)}
   #pool .prompt{font-family:'Sofia Hand',cursive;color:#f6ead2;letter-spacing:-.02em}
   #pool .prompt b{font-family:'EB Garamond',Georgia,serif;color:#f3c969}
-  #pool .skip,#pool .snd{font-family:'Sofia Hand',cursive;border:2px solid #1d1b1a;box-shadow:3px 3px 0 #1d1b1a;background:#fffdf8}
-  #pool .stamp{font-family:'EB Garamond',Georgia,serif;font-style:normal;letter-spacing:.12em;color:#f6ead2;text-shadow:5px 6px 0 #2d241d}
+  #pool .skip,#pool .snd{font-family:'Sofia Hand',cursive;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32);background:#fffdf8}
+  #pool .stamp{font-family:'EB Garamond',Georgia,serif;font-style:normal;letter-spacing:.12em;color:#f6ead2;text-shadow:0 6px 9px rgba(20,4,2,.55)}
   #pool .meter{border-color:#1d1b1a;background:#fffdf8}#pool .meter small{color:#1d1b1a;font-family:'Sofia Hand',cursive}
   #pool.cine .bar{height:0}
 
