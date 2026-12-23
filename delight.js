@@ -53,6 +53,47 @@
   }
   window.sgPop = pop;
 
+  // stickers stuck around each page title, and patterned washi tape on the cards (Pretty OK / scrapbook pins)
+  var PAIRS = [[PAL.pink, '#fde3ec'], [PAL.blue, '#e2eafb'], [PAL.butter, '#fff5d6'], [PAL.mint, '#e3f5ea'], [PAL.lilac, '#efe7fb'], [PAL.tomato, '#fde6e0']];
+  var st2 = document.createElement('style');
+  st2.textContent =
+    '.ttl{position:relative}.ttl-stk{position:absolute;pointer-events:auto;cursor:pointer;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.8,.5,1)}' +
+    '.ttl-stk svg{display:block;width:100%;height:100%;overflow:visible;filter:url(#sgGrain) drop-shadow(0 3px 2px rgba(110,26,36,.25))}' +
+    '.ttl-stk:hover{transform:rotate(calc(var(--r) + 18deg)) scale(1.18)}' +
+    '.tape.washi{border-color:transparent;opacity:.93;box-shadow:0 2px 3px rgba(60,20,30,.15)}' +
+    '@media (max-width:640px){.ttl-stk.s2{display:none}}';
+  document.head.appendChild(st2);
+  function sticker(h1, k, c, x, y, size, rot, cls) {
+    var w = document.createElement('span'); w.className = 'ttl-stk ' + cls; w.setAttribute('aria-hidden', 'true'); w.setAttribute('data-pop', '');
+    w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size + 'px;--r:' + rot + 'deg';
+    w.appendChild(doodle(k, c)); h1.appendChild(w);
+  }
+  function rectOf(node) { var r = document.createRange(); r.selectNodeContents(node); var rs = r.getClientRects(); return rs.length ? rs[rs.length - 1] : null; }
+  function dress() {
+    var h1 = document.querySelector('h1.ttl'); if (!h1 || h1.querySelector('.ttl-stk') || page === 'crossword') return;
+    var hr = h1.getBoundingClientRect(), tn = h1.firstChild, sub = h1.querySelector('i');
+    var a = tn && tn.nodeType === 3 ? rectOf(tn) : null, b = sub ? rectOf(sub) : null;
+    if (a) sticker(h1, 'star', lead, a.right - hr.left + 6, a.top - hr.top - 10, 58, 12, 's1');
+    if (b) sticker(h1, 'heart', PAL.pink === lead ? PAL.butter : PAL.pink, b.right - hr.left + 10, b.top - hr.top + 2, 42, -14, 's2');
+    if (a) sticker(h1, 'spark', PAL.butter === lead ? PAL.blue : PAL.butter, a.left - hr.left - 26, a.top - hr.top - 18, 36, 0, 's3');
+  }
+  function washi() {
+    var i = 0;
+    document.querySelectorAll('.tape').forEach(function (t) {
+      if (t.classList.contains('washi')) return;
+      var pr = PAIRS[(i++ * 7 + page.length) % PAIRS.length], c = pr[0], bg = pr[1], kind = i % 3;
+      t.classList.add('washi');
+      t.style.backgroundColor = bg;
+      t.style.backgroundImage = kind === 0 ? 'repeating-linear-gradient(-45deg,' + c + ' 0 6px,transparent 6px 13px)'
+        : kind === 1 ? 'linear-gradient(90deg,' + c + '88 50%,transparent 50%),linear-gradient(' + c + '88 50%,transparent 50%)'
+        : 'radial-gradient(circle,' + c + ' 3.2px,transparent 3.8px)';
+      t.style.backgroundSize = kind === 1 ? '12px 12px' : kind === 2 ? '11px 11px' : '';
+    });
+  }
+  washi();
+  function go() { dress(); washi(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(go, 60); }); else addEventListener('load', go);
+
   var HIT = 'a,button,[role="button"],summary,label,input[type="checkbox"],input[type="radio"],.leaf,.tk,[data-sfx-click],[data-pop]';
   var last = 0;
   document.addEventListener('pointerdown', function (e) {
