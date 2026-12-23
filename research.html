@@ -74,6 +74,22 @@ main.file>.ttl i{white-space:nowrap}
   .globe{grid-column:1}
 }
 @media (prefers-reduced-motion:reduce){.folder,.tab,.cab .dr{transition:none}.folder.front.flip{animation:none}}
+
+/* every folder at a glance, under the cabinet */
+.index{grid-column:1/-1;margin-top:80px}
+.ix-h{font:400 clamp(28px,3vw,40px)/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px}
+.ixg{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 26px}
+.ixg li{transform:rotate(var(--r))}
+.ixc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;height:100%;background:#fffaf2;border:2.5px solid #1d1b1a;padding:44px 18px 18px;position:relative;box-shadow:0 1px 1px rgba(60,20,30,.12),0 9px 20px -6px rgba(110,26,36,.3)}
+.ixc:focus-visible{outline:2px dashed var(--plum);outline-offset:5px}
+.ix-tab{position:absolute;left:14px;top:-2px;transform:translateY(-60%);background:var(--c);border:2px solid #1d1b1a;border-bottom:0;padding:5px 12px 6px;font:400 15px/1 var(--hand);border-radius:8px 8px 0 0}
+.ix-pic{position:absolute;right:12px;top:10px;width:56px;height:56px;border-radius:50%;background:var(--c);border:2px solid #1d1b1a;overflow:hidden;display:grid;place-items:center}
+.ix-pic svg{width:120%;height:auto}
+.ix-pic .tag,.ix-pic span{display:none}
+.ix-t{font:400 22px/1.15 var(--serif);margin-top:2px}
+.ix-w{font:italic 400 15px/1.3 var(--serif);color:#6e1a24;margin-top:6px}
+.ix-s{font:400 16px/1.45 var(--serif);margin-top:10px;color:#3a2f2f;flex:1}
+.ix-o{font:400 16px/1 var(--hand);color:#c23a35;margin-top:14px}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 <script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
@@ -152,8 +168,8 @@ main.file>.ttl i{white-space:nowrap}
 </article><article class="folder" id="f-cushing" role="tabpanel" aria-labelledby="t-cushing" data-k="cushing" style="--c:#e8cfd2;--i:1">
   <div class="in">
     <figure class="pic"><svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#7d8a94" stroke-width="3.2" stroke-linecap="round"/><path d="M10 70 L10 14 Q10 6 17 6 Q24 6 24 14 L24 60 Q24 66 18 66 Q12 66 12 60 L12 22" fill="none" stroke="#1d1b1a" stroke-width="1" stroke-linecap="round" opacity=".6"/></svg><span class="cv"><svg class="riso" viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#fbeaea"/><g filter="url(#rwob)"><g><path d="M12 108 L12 44 Q12 16 45 16 Q78 16 78 44 L78 108Z" fill="#f1c4cc"/></g><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g><g transform="translate(.6 .45)" opacity=".42"><g fill="none" stroke="#9c1f33" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 92 L70 92 L76 86 L24 86 Z M18 92 L18 98 L70 98 L70 92 M70 98 L76 92 L76 86"/><path d="M20 86 L22 78 L74 78 L76 86 M22 78 L26 71 L74 71 L74 78 M26 71 L24 64 L72 64 L74 71"/><path d="M24 64 L27 60 L40 60 L42 64"/><path d="M46 60 Q45 78 44 98 M20 82 Q48 80 76 82"/><path d="M46 66 Q37 57 41 54 Q45 53 46 62 Q47 53 51 54 Q55 57 46 66"/><path d="M30 30 L60 26 L62 48 L32 52 Z M35 34 L55 31.5 M35.6 39 L56 36.5 M36.2 44 L48 42.5"/><path d="M22 98 l-1.2 -5 M28 98 l-1.2 -5 M34 98 l-1.2 -5 M40 98 l-1.2 -5 M52 98 l-1.2 -5 M58 98 l-1.2 -5 M64 98 l-1.2 -5"/></g></g></g></svg></span></figure>
-    <div class="idx"><h2>Harvey Cushing Brain Tumor Registry</h2><p class="where">History of Medicine, Yale. New Haven, CT.</p><p class="sum">Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’ve transcribed all 420 case files and am building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p></div>
-    <p class="note" aria-hidden="true">I read every one.</p>
+    <div class="idx"><h2>Harvey Cushing Brain Tumor Registry</h2><p class="where">History of Medicine, Yale. New Haven, CT.</p><p class="sum">Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry. I’m working through its 420 case files and building a cross-referenced record of the patients behind them. An abstract from this work is headed to the American Association for the History of Medicine meeting in 2027.</p></div>
+    <p class="note" aria-hidden="true">420 case files, one at a time</p>
   </div>
 </article><article class="folder" id="f-pcdd" role="tabpanel" aria-labelledby="t-pcdd" data-k="pcdd" style="--c:#ecd896;--i:2">
   <div class="in">
@@ -200,6 +216,7 @@ main.file>.ttl i{white-space:nowrap}
 </article></div>
 </div></section>
 <p class="globe">the spinning globe version is in <a href="/research-globe">the lab</a></p>
+<section class="index" aria-labelledby="ix-h"><h2 id="ix-h" class="ix-h">the whole cabinet</h2><ul class="ixg"><li style="--c:#c8e3e9;--r:-1.6deg"><button type="button" class="ixc" data-d="yale" data-k="higley"><span class="ix-tab">now, at Yale</span><span class="ix-t">Higley Lab, Locus Coeruleus</span><span class="ix-w">Neuroscience, Yale School of Medicine. New Haven, CT.</span><span class="ix-s">Characterizing locus coeruleus axon degeneration in PPT1-deficient mice to investigate norepinephrine dysfunction in Parkinson’s disease.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#e8cfd2;--r:1.2deg"><button type="button" class="ixc" data-d="yale" data-k="cushing"><span class="ix-tab">now, at Yale</span><span class="ix-t">Harvey Cushing Brain Tumor Registry</span><span class="ix-w">History of Medicine, Yale. New Haven, CT.</span><span class="ix-s">Archival research with Dr. Megann Licskai on Cushing’s brain tumor registry.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#ecd896;--r:-0.8deg"><button type="button" class="ixc" data-d="yale" data-k="pcdd"><span class="ix-tab">now, at Yale</span><span class="ix-t">PCDD, Activated-Carbon Screening</span><span class="ix-w">Biomedical Engineering, Yale SEAS. New Haven, CT.</span><span class="ix-s">Biomedical Engineering Innovation Fellow on a patient-controlled drug deactivation device under Dr. Dan Wiznia.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#cfd0ec;--r:1.8deg"><button type="button" class="ixc" data-d="summers" data-k="fermi"><span class="ix-tab">summers</span><span class="ix-t">Gravitational Lens CNN</span><span class="ix-w">Astrophysics, Fermilab. Batavia, IL.</span><span class="ix-s">Generated 40,000-image benchmark datasets of double-source plane gravitational lenses and Einstein rings.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#c4dfb0;--r:-1.2deg"><button type="button" class="ixc" data-d="summers" data-k="sun"><span class="ix-tab">summers</span><span class="ix-t">Sun Lab, Top-Down Proteomics</span><span class="ix-w">Proteomics, Michigan State. East Lansing, MI.</span><span class="ix-s">Established the first solid-phase microextraction CZE-MS/MS system for top-down proteomics of mass-limited samples.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#f1e6d6;--r:0.9deg"><button type="button" class="ixc" data-d="summers" data-k="stanx"><span class="ix-tab">summers</span><span class="ix-t">Stan-X, Enhancer Trap Line</span><span class="ix-w">Genetics, Stanford. Palo Alto, CA.</span><span class="ix-s">Developed an enhancer-trapped Drosophila line on the LexA-LexAop binary expression system, now deposited at the Bloomington Drosophila Stock Center.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#e9bea8;--r:-1.9deg"><button type="button" class="ixc" data-d="abroad" data-k="ccir"><span class="ix-tab">abroad</span><span class="ix-t">Cambridge Centre for International Research</span><span class="ix-w">STEM Research, CCIR. Cambridge, UK.</span><span class="ix-s">Built a mixed-integer programming model in Julia for routing low-emission public transit.</span><span class="ix-o">open the folder</span></button></li><li style="--c:#dcd8d1;--r:1.4deg"><button type="button" class="ixc" data-d="abroad" data-k="sevilla"><span class="ix-tab">abroad</span><span class="ix-t">Clínica Santa Isabel, Medical Shadowing</span><span class="ix-w">Medical Shadowing. Sevilla, Spain.</span><span class="ix-s">Shadowed doctors at Clínica Santa Isabel in Sevilla, Spain, all in Spanish.</span><span class="ix-o">open the folder</span></button></li></ul></section>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
@@ -244,6 +261,10 @@ main.file>.ttl i{white-space:nowrap}
   }
   drs.forEach(function (b) { b.addEventListener('click', function () { openDrawer(b.dataset.d); }); });
   openDrawer('yale');
+  document.querySelectorAll('.ixc').forEach(function (c) { c.addEventListener('click', function () {
+    openDrawer(c.dataset.d); var t = document.getElementById('t-' + c.dataset.k); if (t) t.click();
+    var f = document.querySelector('.files'); f && f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }); });
 })();
 </script>
 <script src="/sfx.js"></script>
