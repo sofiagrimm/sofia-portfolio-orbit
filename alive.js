@@ -72,7 +72,7 @@
     '': ['hi!']
   };
   var hints = HINTS[page] || HINTS[''];
-  if (page !== 'world' && !document.querySelector('.sg-cat')) {
+  if (!document.querySelector('.sg-cat')) {
     var left = true; // bottom left, beside the sound switch: the right edge holds lists and tickets on most pages
     var cat = document.createElement('button');
     cat.type = 'button'; cat.className = 'sg-cat' + (left ? ' left' : '');

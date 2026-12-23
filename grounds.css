@@ -6,15 +6,14 @@ html[data-page] body{background-attachment:fixed!important}
    so the eight pages read as eight sites. Now every page is the home page's blush grid sheet inside one oxblood mat,
    after the framed-sheet portfolio pins on her grokathon board (Yasmeen Afifi: one frame, one sheet, ~4 colours).
    Tracks keep their colour only in their objects (cabinet, globe, phone, glassware). */
-html[data-page]:not([data-page="projects"]):not([data-page="world"]) body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
+html[data-page]:not([data-page="projects"]) body{background-color:#fdeaf1!important;background-image:linear-gradient(rgba(219,93,146,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(219,93,146,.16) 1px,transparent 1px)!important;background-size:30px 30px!important}
 html[data-page="contact"] .foot,html[data-page="contact"] .foot a{color:#1d1b1a}
 /* the mat: oxblood, from the card backs and the felt, with a wobbly ink line where it meets the sheet */
 html{--mat:#6e1a24;--matw:14px;--matb:34px}
 /* bottom-weighted, like a real mat: the bottom edge is wider (optical centre sits above true centre), and it carries the site's quiet controls */
 .sg-frame{position:fixed;inset:0;z-index:590;pointer-events:none;border:var(--matw) solid var(--mat);border-bottom-width:var(--matb)}
 .sg-frame::after{content:"";position:absolute;inset:-1px;border:2px solid #1d1b1a;border-radius:3px;filter:url(#sgFrameWob)}
-html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) body{padding:var(--matw) var(--matw) var(--matb)}
-html[data-page="world"] .sg-frame{display:none}
+html[data-page]:not([data-page="projects"]):not([data-page="home"]) body{padding:var(--matw) var(--matw) var(--matb)}
 @media (max-width:720px){html{--matw:8px;--matb:30px}}
 /* projects: the card room. One big hand-inked felt (img/felt-red.webp, drawn by work/felt.py): a wobbling
    printed lattice and a suit in every diamond, after the suit-pattern fabric pin. No glow. */
@@ -35,7 +34,7 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
 
 /* phones: room under the content so the cat and the mat never sit on the last lines; nothing bleeds past the side padding */
 @media (max-width:640px){
-  html[data-page]:not([data-page="projects"]):not([data-page="world"]):not([data-page="home"]) main{padding-bottom:84px}
+  html[data-page]:not([data-page="projects"]):not([data-page="home"]) main{padding-bottom:84px}
   html[data-page] main{overflow-x:clip}
   .anno.t1{display:none}
 }

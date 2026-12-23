@@ -3,7 +3,7 @@
 // in the corner. The book shows what's still missing and where to look. Saved in localStorage (sg_stk).
 (function () {
   var page = document.documentElement.getAttribute('data-page') || '';
-  if (page === 'world' || document.querySelector('.stk-pill')) return;
+  if (document.querySelector('.stk-pill')) return;
   var STK = [
     { k: 'research', name: 'the microscope', page: 'research', sel: '.tab, .drb', hint: 'open a folder in research', href: '/research', r: -6 },
     { k: 'cushing', name: 'the case files', page: 'research', sel: '#t-cushing, .tab[data-k="cushing"]', hint: 'find the Cushing files', href: '/research', r: 4 },

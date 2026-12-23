@@ -4,91 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The world | Sofia Grimm</title>
-<meta name="description" content="Roll a cue ball round a walled track past little models of the places in Sofia Grimm's life: Hong Kong, Chicago, Fermilab, Old Campus, Saybrook and more.">
+<meta name="description" content="A board game of the places in Sofia Grimm's life: roll the die and hop the cat from Hong Kong to Chicago, Fermilab, Old Campus, Saybrook and the rest of the site.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sofia Grimm">
-<meta property="og:title" content="The world | Sofia Grimm"><meta property="og:description" content="Roll a cue ball around a paper world, one object per page.">
+<meta property="og:title" content="The world | Sofia Grimm"><meta property="og:description" content="Roll the die and hop the cat around a board of the places in my life.">
 <meta property="og:url" content="https://www.sofiagrimm.com/world"><meta property="og:image" content="https://www.sofiagrimm.com/og.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fdf6ee">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fdeaf1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jost:wght@400;500;700&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="/paper.css">
 <style>
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:#fdf6ee}
-#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .8s}
-.ready #world{opacity:1}
-.top{position:fixed;left:0;right:0;top:0;z-index:5;max-width:none;pointer-events:none}
-.top a{pointer-events:auto}
-.isa{position:fixed;left:32px;top:84px;z-index:5;font:400 30px/1 var(--script);color:var(--ink);pointer-events:none}
-.isa b{font:400 26px/1 var(--hand);letter-spacing:-.02em;font-weight:400;margin-left:.3em;background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 90%,transparent 90%);padding:0 .2em}
-.here{position:fixed;left:50%;bottom:34px;z-index:6;transform:translate(-50%,calc(100% + 60px)) rotate(-1.5deg);transition:transform .45s cubic-bezier(.2,.9,.2,1);
-  background:#fffdf8;padding:16px 22px 14px;min-width:260px;text-align:center;border:2.5px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 9px 22px -4px rgba(110,26,36,.32)}
-.here.on{transform:translate(-50%,0) rotate(-1.5deg)}
-.here .tape{left:42%;top:-13px}
-.here h2{font:400 40px/1 var(--script);color:var(--plum)}
-.here p{font:400 20px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);margin-top:4px}
-.here a[hidden]{display:none}
-.here a{display:inline-block;margin-top:10px;font:400 20px/1 var(--hand);letter-spacing:-.02em;color:var(--ink);text-underline-offset:4px}
-.here kbd{font:500 11px/1 var(--label);border:1px solid #bbb;border-radius:3px;padding:2px 4px;margin-left:6px;color:var(--soft)}
-.hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;font:400 20px/1.2 var(--hand);letter-spacing:-.02em;color:var(--soft);transition:opacity .6s;pointer-events:none;text-align:center}
-.hint.gone{opacity:0}
-.hud{position:fixed;right:32px;top:84px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.hud p{font:400 20px/1 var(--hand);letter-spacing:-.02em;background:#fffdf8;padding:6px 12px 8px;transform:rotate(2deg);border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 6px 16px -3px rgba(110,26,36,.32);white-space:pre}
-.hud p:nth-child(2){transform:rotate(-1.5deg)}
-.toast{position:fixed;left:50%;top:40%;z-index:7;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:.3s;background:#f4c3d6;border:2.5px solid #1d1b1a;padding:10px 18px 12px;font:400 26px/1 var(--hand);letter-spacing:-.02em;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
-#stick{position:fixed;z-index:4;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px dashed rgba(29,27,26,.35);opacity:0;pointer-events:none;transition:opacity .2s}
-#stick::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(239,160,192,.85);transform:translate(var(--kx,0),var(--ky,0))}
-#stick.on{opacity:1}
-.hop{display:none;position:fixed;right:22px;bottom:110px;z-index:6;width:64px;height:64px;border-radius:50%;border:2.5px solid #1d1b1a;background:#f6d36b;font:400 20px/1 var(--hand);box-shadow:0 1px 1px rgba(60,20,30,.12),0 7px 18px -3px rgba(110,26,36,.32)}
-@media (pointer:coarse){.hop{display:block}}
-.places{position:fixed;left:14px;bottom:44px;z-index:5;font:400 16px/1.5 var(--hand);letter-spacing:-.02em}
-.places summary{cursor:pointer;color:var(--soft)}
-.places ul{list-style:none;background:#fffdf8;padding:8px 14px;margin-top:6px;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 6px 16px -3px rgba(110,26,36,.32)}
-.nogl{display:none;position:fixed;inset:0;z-index:9;place-content:center;text-align:center;padding:30px}
-.no-gl .nogl{display:grid}
-.no-gl #world{display:none}
-@media (max-width:720px){.top nav{display:none}.isa{left:18px;top:118px;font-size:24px}.isa b{font-size:21px}.hud{right:12px;top:118px}.hud p{font-size:16px}.here{bottom:22px;min-width:220px}.places{bottom:40px}}
+.wrap{position:relative}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+@media (min-width:761px){.head .ttl{flex:none}.isa{flex:1;min-width:280px}}
+.isa{font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif);padding-bottom:14px;max-width:560px;text-align:right}
+.isa span{font:italic 400 .8em/1 var(--serif);margin-right:.3em}
+.isa b{font:400 .78em/1 var(--hand);letter-spacing:-.02em;display:inline-block;margin:.12em .1em;padding:.12em .45em .2em;border:2px solid #1d1b1a;background:var(--c,#f7b3cb);transform:rotate(var(--r,-2deg))}
+.isa .blank{opacity:.45}
+.board{position:relative;margin-top:14px;display:flex;align-items:flex-end;gap:14px}
+#bd{flex:1;min-width:0;max-height:max(420px,calc(100vh - 340px))}
+#bd{display:block;width:100%;height:auto;overflow:visible}
+#bd text{font-family:var(--serif)}
+.sq{cursor:default}
+.sq .lbl{font:400 17px/1 var(--hand);letter-spacing:-.02em;fill:#1d1b1a}
+.sq .num{font:italic 400 15px/1 var(--serif);fill:#8a7a7a}
+.sq.lm .lbl{font-size:19px}
+.sq .spc{font:400 15px/1 var(--hand);fill:#c23a35}
+.sq.seen .stamp{opacity:1;transform:scale(1) rotate(-12deg)}
+.stamp{opacity:0;transform:scale(1.6) rotate(-12deg);transform-box:fill-box;transform-origin:50% 50%;transition:.4s cubic-bezier(.3,1.7,.5,1)}
+#cat{transition:none;pointer-events:none}
+.ctrl{flex:0 0 110px;padding-bottom:30px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}
+.die{all:unset;cursor:pointer;width:92px;height:92px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.die svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(110,26,36,.28))}
+.die:focus-visible{outline:2px dashed var(--plum);outline-offset:6px;border-radius:14px}
+.die[disabled]{cursor:default}
+.ctrl .say{font:400 20px/1 var(--hand);letter-spacing:-.02em;color:#c23a35;transform:rotate(-3deg)}
+.card{position:absolute;left:50%;top:50%;z-index:5;width:min(360px,86%);background:#fffaf2;border:2.5px solid #1d1b1a;padding:22px 24px 20px;text-align:center;
+  transform:translate(-50%,-50%) scale(.6) rotate(-6deg);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s;box-shadow:0 12px 26px -6px rgba(110,26,36,.35)}
+.card.on{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1;pointer-events:auto}
+.card .pic{width:86px;height:86px;margin:-62px auto 6px;background:var(--c,#f7b3cb);border:2.5px solid #1d1b1a;border-radius:50%;display:grid;place-items:center}
+.card .pic svg{width:64px;height:64px}
+.card h2{font:400 34px/1 var(--serif)}
+.card .fact{font:italic 400 21px/1.25 var(--serif);margin-top:10px}
+.card .got{font:400 18px/1 var(--hand);color:#c23a35;margin-top:12px}
+.card .row{display:flex;justify-content:center;gap:22px;margin-top:16px;font:400 18px/1 var(--serif)}
+.card .row a,.card .row button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.card .row a[hidden]{display:none}
+.card .row :focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+.anno.w1{right:20px;bottom:150px;transform:rotate(4deg);white-space:normal;width:110px;text-align:center}
+.anno.w1 svg{left:40%;top:100%;width:36px;height:40px}
+.places{margin:26px 0 0 150px;font:400 17px/1.6 var(--serif)}@media (max-width:760px){.places{margin-left:0}}
+.places summary{cursor:pointer;font:400 18px/1 var(--hand);color:#8a6a6a}
+.places ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+@media (max-width:760px){.card{position:fixed;top:50vh}#bd{max-height:none}.isa{text-align:left}.board{flex-direction:column;align-items:stretch}.ctrl{flex:none;padding:0;flex-direction:row;justify-content:center;margin-top:10px;order:-1}.anno.w1{display:none}.die{width:76px;height:76px}}
+@media (prefers-reduced-motion:reduce){.card,.stamp{transition:none}}
 </style>
 <link rel="stylesheet" href="/grounds.css">
-<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
 </head>
 <body>
-<a class="skip" href="#places">Skip to the list of pages</a>
-<canvas id="world" aria-label="A 3D paper world. Roll the cue ball to an object to open its page. A plain list of pages is below."></canvas>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="name" href="/" aria-label="Sofia Grimm, back to the title page"><span class="lg-w">S<svg class="lg-o" viewBox="0 0 40 40" aria-hidden="true"><g class="lg-ears" stroke="#1d1b1a" stroke-width="2.4" stroke-linejoin="round"><path class="lg-el" d="M7.5 16 L8 3.5 L17 10.5 Z" fill="#1d1b1a"/><path class="lg-er" d="M32.5 16 L32 3.5 L23 10.5 Z" fill="#fffaf2"/><path d="M29.6 8.6 L30 13" stroke="#ef5f93" stroke-width="2.2" stroke-linecap="round"/></g><path d="M20 8.4 C 30.5 8.2, 35.6 15.5, 35.2 23.2 C 34.7 31.6, 28.2 36.4, 20 36.3 C 11.4 36.4, 4.9 31.4, 4.9 23.1 C 4.7 15.3, 10.2 8.6, 20.6 8.6" fill="#fffaf2" stroke="#1d1b1a" stroke-width="2.4" stroke-linecap="round"/><path d="M8 13.6 C 11 10.2, 15.5 9, 18 9.4 C 15 13.4, 11.6 17, 6.6 17.6 Z" fill="#1d1b1a"/><g class="lg-eyes" fill="#1d1b1a"><ellipse cx="14.2" cy="22.6" rx="1.9" ry="2.4"/><ellipse cx="25.8" cy="22.6" rx="1.9" ry="2.4"/></g><path d="M18 27.2 q2 2 4 0" fill="none" stroke="#1d1b1a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="10" cy="27.6" rx="2.6" ry="1.5" fill="#f7b3cb"/><ellipse cx="30" cy="27.6" rx="2.6" ry="1.5" fill="#f7b3cb"/></svg>FIA</span><i>Grimm</i><svg class="lg-spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C 12.8 8.6, 15.2 11, 22 12 C 15.2 13, 12.8 15.4, 12 22 C 11.2 15.4, 8.8 13, 2 12 C 8.8 11, 11.2 8.6, 12 2 Z" fill="#f5c544" stroke="#1d1b1a" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
   <nav aria-label="Site"><ul class="trk">
-    <li><a href="/research">research</a></li>
-    <li><a href="/projects">projects</a></li>
-    <li><a href="/travel">travel</a></li>
-    <li><a href="/crossword">crossword</a></li>
+    <li><a href="/research" data-sfx-hover="paper">research</a></li>
+    <li><a href="/projects" data-sfx-hover="paper">projects</a></li>
+    <li><a href="/travel" data-sfx-hover="paper">travel</a></li>
+    <li><a href="/crossword" data-sfx-hover="paper">crossword</a></li>
     <li><a href="/about">about</a></li>
-    <li><a href="/lab/">the lab</a></li>
-    <li><a href="/contact">contact</a></li>
-    <li><a href="/world" aria-current="page" data-sfx-hover="paper">the world</a></li>
+    <li><a href="/lab/" data-sfx-hover="paper">the lab</a></li>
+    <li><a href="/contact" data-sfx-hover="paper">contact</a></li>
+    <li><a href="/world" aria-current="page">the world</a></li>
   </ul></nav>
 </header>
-<p class="isa" aria-live="polite">is a<b id="word">___</b></p>
-<div class="hud"><p id="timer">lap</p><p id="facts" hidden>coins 0 of 10</p><p id="next">roll through departures to start</p></div>
-<div class="here" id="here" aria-live="polite"><span class="tape" aria-hidden="true"></span><h2 id="here-t"></h2><p id="here-n"></p><a id="here-a" href="/">open it<kbd>enter</kbd></a></div>
-<p class="hint" id="hint">a lap past the places in my life. roll through departures to start.</p>
-<p class="toast" id="toast" role="status"></p>
-<div id="stick" aria-hidden="true"></div>
-<button class="hop" id="hop" type="button">hop</button>
-<details class="places" id="places"><summary>all the places</summary><ul>
-  <li><a href="/research">the archive: research</a></li>
-  <li><a href="/lab/">Science Hill: the lab</a></li>
-  <li><a href="/crossword">the crossword</a></li>
-  <li><a href="/projects">the pool hall: projects</a></li>
-  <li><a href="/contact">the phone booth: contact</a></li>
-  <li><a href="/about">Saybrook: about</a></li>
-  <li><a href="/travel">every flight, on a globe</a></li>
-</ul></details>
-<div class="nogl"><p class="note">This one needs WebGL, which your browser has turned off.<br>Every page is in the menu above.</p></div>
+
+<main id="main" class="wrap">
+  <div class="head"><h1 class="ttl">THE WORLD<i>a board game</i></h1>
+    <p class="isa" aria-live="polite"><span>sofia is a</span><b class="blank" style="--c:#fffaf2">roll to find out</b></p></div>
+  <div class="board">
+    <span class="anno w1" aria-hidden="true">roll the die, the cat hops<svg viewBox="0 0 40 46"><path d="M10 4 C 20 14, 24 26, 20 42 M12 34 L20 43 L28 34"/></svg></span>
+    <svg id="bd" role="img" aria-label="A board game path of the places in Sofia's life, from Hong Kong to the phone booth. Use the die button to move the cat."></svg>
+    <div class="ctrl"><button class="die" id="die" type="button" aria-label="Roll the die"><svg viewBox="-50 -50 100 100" id="dieSvg"></svg></button><p class="say" id="say" aria-live="polite">roll!</p></div>
+    <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardT"><div class="pic" id="cardPic"></div><h2 id="cardT"></h2><p class="fact" id="cardF"></p><p class="got" id="cardG"></p>
+      <p class="row"><a id="cardA" href="/">go there</a><button type="button" id="cardX">keep rolling</button></p></div>
+  </div>
+  <details class="places"><summary>or skip the game: every place</summary><ul>
+    <li><a href="/about">Saybrook: about</a></li><li><a href="/research">the archive: research</a></li><li><a href="/lab/">Science Hill: the lab</a></li>
+    <li><a href="/crossword">the crossword</a></li><li><a href="/projects">the pool hall: projects</a></li><li><a href="/contact">the phone booth: contact</a></li><li><a href="/travel">every flight: travel</a></li></ul></details>
+</main>
 <script src="/sfx.js"></script>
-<script type="module" src="/world.js"></script>
+<script src="/world2.js" defer></script>
 <script src="/alive.js" defer></script>
 </body>
 </html>
