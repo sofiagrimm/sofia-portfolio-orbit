@@ -53,6 +53,27 @@
   }
   window.sgPop = pop;
 
+  // easter egg: pat the cat eight times and a magic 8 ball answers
+  var ANSWERS = [['PICK','A CARD'], ['SIGNS','POINT TO','YES'], ['IT IS','CERTAIN'], ['ASK THE','CAT'], ['OUTLOOK','GOOD'], ['TRY THE','LAB'], ['YES,','DEFINITELY'], ['ASK','AGAIN','LATER']];
+  var pats = 0, patT = 0;
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.sg-cat')) return;
+    var now = performance.now(); if (now - patT > 5000) pats = 0; patT = now; pats++;
+    if (pats < 8) return; pats = 0;
+    var a = ANSWERS[Math.floor(R() * ANSWERS.length)], f = document.createElement('div');
+    f.setAttribute('role', 'status');
+    f.style.cssText = 'position:fixed;left:50%;top:46%;width:min(260px,60vw);z-index:660;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(60,20,30,.4))';
+    var lines = a.map(function (w, i) { return '<text x="0" y="' + (-6 + i * 13 - (a.length - 2) * 6) + '" text-anchor="middle">' + w + '</text>'; }).join('');
+    f.innerHTML = '<svg viewBox="-100 -100 200 200" style="display:block;width:100%;height:auto" aria-label="Magic 8 ball says: ' + a.join(' ').toLowerCase() + '"><circle r="92" fill="#1d1b1a"/><circle cx="-30" cy="-40" r="22" fill="#fff" opacity=".08"/>' +
+      '<circle r="52" fill="#0f1830" stroke="#3a4a7a" stroke-width="3"/><path d="M0 -40 L38 26 L-38 26 Z" fill="#2c4cc4" stroke="#7d95f0" stroke-width="1.5"/>' +
+      '<g fill="#e9eeff" font-family="Jost, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6">' + lines + '</g></svg>';
+    document.body.appendChild(f);
+    try { window.sfx && sfx.play('done'); } catch (er) {}
+    f.animate([{ transform: 'translate(-50%,-50%) scale(.15) rotate(-200deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.08) rotate(8deg)', opacity: 1, offset: .2 },
+      { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1, offset: .85 },
+      { transform: 'translate(-50%,-50%) scale(.2) rotate(120deg)', opacity: 0 }], { duration: 3200, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }).onfinish = function () { f.remove(); };
+  });
+
   // stickers stuck around each page title, and patterned washi tape on the cards (Pretty OK / scrapbook pins)
   var PAIRS = [[PAL.pink, '#fde3ec'], [PAL.blue, '#e2eafb'], [PAL.butter, '#fff5d6'], [PAL.mint, '#e3f5ea'], [PAL.lilac, '#efe7fb'], [PAL.tomato, '#fde6e0']];
   var st2 = document.createElement('style');

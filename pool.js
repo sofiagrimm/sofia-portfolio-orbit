@@ -51,7 +51,7 @@
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(1.6)}
   #pool .pdie{cursor:pointer}
   #pool .grain,#pool .lamp,#pool .lamp-old,#pool .dof,#pool .film,#pool .motes{display:none!important}
-  #pool .fortune{position:absolute;left:50%;top:48%;width:min(300px,62vw);z-index:6;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(20,4,2,.5))}\n  #pool .fortune svg{display:block;width:100%;height:auto}\n  #pool .banner{font:italic 400 clamp(26px,2.8vw,40px)/1 'EB Garamond',Georgia,serif;color:#f6ead2;text-shadow:0 4px 7px rgba(20,4,2,.55)}
+  #pool .banner{font:italic 400 clamp(26px,2.8vw,40px)/1 'EB Garamond',Georgia,serif;color:#f6ead2;text-shadow:0 4px 7px rgba(20,4,2,.55)}
   #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#ebab15;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32)}
   #pool .prompt{font-family:'Sofia Hand',cursive;color:#f6ead2;letter-spacing:-.02em}
   #pool .prompt b{font-family:'EB Garamond',Georgia,serif;color:#f3c969}
@@ -393,7 +393,7 @@
   function cruise(now) {
     state = 'cruise'; audio.roll(true); audio.bass(true); pool.classList.remove('cine'); pool.querySelector('.shade').classList.add('gone');
     var wall = R * 2.1 + R * .45 + R, b0 = land ? { u: eight.x, v: eight.y } : { u: eight.y, v: eight.x };
-    // shorter and punchier (Dec 22): about 5 seconds from break to card table, then a magic-8-ball fortune
+    // shorter and punchier (Dec 22): about 5 seconds from break to card table, then the cards
     path = [b0, { u: SU * 1.6, v: wall }, { u: END - R * 2.8, v: SV * .6 }, { u: END + SU * .32, v: SV * .64 }, { u: END + SU * .32, v: SV * .64 }, { u: END + SU * 1.5, v: SV * .7 }];
     legs = [{ d: 1000, e: 'out' }, { d: 1300, e: 'lin' }, { d: 850, e: 'hop' }, { d: 1700, e: 'wait' }, { d: 700, e: 'lin' }];
     heart = null;
@@ -466,27 +466,12 @@
     var tgt = legIdx >= 2 ? END : Math.max(0, Math.min(END, u - SU * .42)), rate = legIdx >= 2 ? 3.2 : 2.6;
     cam.u += (tgt - cam.u) * (1 - Math.exp(-rate * cdt));
     if (legIdx === 0 && t >= 1 && !bounced) { bounced = true; audio.cushion(); cam.shake = R * .15; }
-    if (legIdx === 2 && t > .82 && !landed) { landed = true; audio.thump(); cam.shake = R * .3; fortune();
+    if (legIdx === 2 && t > .82 && !landed) { landed = true; audio.thump(); cam.shake = R * .3;
       pool.querySelector('.lamp').style.opacity = 0; pool.querySelector('.dof').style.opacity = 0; pool.querySelector('.film').style.opacity = 0; pool.querySelector('.motes').style.opacity = 0;
       document.querySelectorAll('#memoryGrid .card-scene').forEach(function (sc, i) { sc.animate([{ translate: '0 0' }, { translate: '0 -22px' }, { translate: '0 0' }], { duration: 520, delay: 250 + i * 70, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }); }
     if (t >= 1) { legIdx++; legT0 = now; if (legIdx >= legs.length) { legIdx = legs.length - 1; legT0 = now - leg.d; if (END - cam.u < 2) finish(); } }
   }
 
-  // the 8 ball turns over like a magic 8 ball and answers
-  var ANSWERS = [['PICK','A CARD'], ['SIGNS','POINT TO','YES'], ['IT IS','CERTAIN'], ['ASK THE','CAT'], ['OUTLOOK','GOOD'], ['TRY THE','LAB'], ['YES,','DEFINITELY']];
-  function fortune() {
-    var a = ANSWERS[Math.floor(Math.random() * ANSWERS.length)], f = document.createElement('div');
-    f.className = 'fortune'; f.setAttribute('role', 'status');
-    var lines = a.map(function (w, i) { return '<text x="0" y="' + (-10 + i * 13 - (a.length - 2) * 6) + '" text-anchor="middle">' + w + '</text>'; }).join('');
-    f.innerHTML = '<svg viewBox="-100 -100 200 200" aria-label="Magic 8 ball says: ' + a.join(' ').toLowerCase() + '"><circle r="92" fill="#1d1b1a"/><circle r="92" fill="none" stroke="#f6ead2" stroke-width="3" opacity=".25"/>' +
-      '<circle r="52" fill="#0f1830" stroke="#3a4a7a" stroke-width="3"/><path d="M0 -40 L38 26 L-38 26 Z" fill="#2c4cc4" stroke="#7d95f0" stroke-width="1.5"/>' +
-      '<g fill="#e9eeff" font-family="Jost, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6">' + lines + '</g></svg>';
-    pool.appendChild(f);
-    if (audio.twinkle) audio.twinkle();
-    f.animate([{ transform: 'translate(-50%,-50%) scale(.15) rotate(-200deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.08) rotate(8deg)', opacity: 1, offset: .25 },
-      { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1, offset: .35 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1, offset: .82 },
-      { transform: 'translate(-50%,-50%) scale(.2) rotate(120deg)', opacity: 0 }], { duration: 2100, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
-  }
   function cleanup() {
     document.documentElement.classList.remove('pool-moving');
     document.documentElement.style.overflow = ''; pool.remove(); st.remove();
