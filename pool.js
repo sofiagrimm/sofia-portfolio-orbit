@@ -51,7 +51,7 @@
     text-shadow:0.045em 0 0 #f3b6c8,0.039em 0.022em 0 #f3b6c8,0.022em 0.039em 0 #f3b6c8,0 0.045em 0 #f3b6c8,-0.022em 0.039em 0 #f3b6c8,-0.039em 0.022em 0 #f3b6c8,-0.045em 0 0 #f3b6c8,-0.039em -0.022em 0 #f3b6c8,-0.022em -0.039em 0 #f3b6c8,0 -0.045em 0 #f3b6c8,0.022em -0.039em 0 #f3b6c8,0.039em -0.022em 0 #f3b6c8,0 .09em .12em rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(1.6)}
   #pool .pdie{cursor:pointer}
   #pool .grain,#pool .lamp,#pool .lamp-old,#pool .dof,#pool .film,#pool .motes{display:none!important}
-  #pool .fortune{position:absolute;left:50%;top:48%;width:min(300px,62vw);z-index:6;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(20,4,2,.5))}\n  #pool .fortune svg{display:block;width:100%;height:auto}\n  #pool .banner{font:400 clamp(36px,4vw,60px)/1 'Pinyon Script',cursive;color:#f6ead2;text-shadow:0 4px 7px rgba(20,4,2,.55)}
+  #pool .fortune{position:absolute;left:50%;top:48%;width:min(300px,62vw);z-index:6;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(20,4,2,.5))}\n  #pool .fortune svg{display:block;width:100%;height:auto}\n  #pool .banner{font:italic 400 clamp(26px,2.8vw,40px)/1 'EB Garamond',Georgia,serif;color:#f6ead2;text-shadow:0 4px 7px rgba(20,4,2,.55)}
   #pool .banner span{font:400 .42em/1 'Sofia Hand',cursive;color:#1d1b1a;background:#ebab15;border:2px solid #1d1b1a;box-shadow:0 1px 1px rgba(60,20,30,.12),0 5px 14px -2px rgba(110,26,36,.32)}
   #pool .prompt{font-family:'Sofia Hand',cursive;color:#f6ead2;letter-spacing:-.02em}
   #pool .prompt b{font-family:'EB Garamond',Georgia,serif;color:#f3c969}
@@ -207,7 +207,7 @@
     var h0 = P(SU * .78, rail), h1 = P(SU * .78, SV - rail); el('line', { x1: h0.x, y1: h0.y, x2: h1.x, y2: h1.y, stroke: CREAM, 'stroke-width': 1.5, opacity: '.25', 'stroke-dasharray': '6 8' });
     var cap = function (u, v, txt, size, font, fill, rot, op) { var p = P(u, v), t = el('text', { x: p.x, y: p.y, 'text-anchor': 'middle', 'font-family': font, 'font-size': size, fill: fill, opacity: op, transform: 'rotate(' + rot + ' ' + p.x + ' ' + p.y + ')' }); t.textContent = txt; };
     var m = Math.min(SU, SV);
-    cap(SU * 1.3, SV * .76, 'sofia grimm\u2019s card table', m * .085, "'Pinyon Script',cursive", '#f6ead2', -3, .45);
+    cap(SU * 1.3, SV * .76, 'sofia grimm\u2019s card table', m * .06, "'EB Garamond',Georgia,serif", '#f6ead2', -3, .45);
     cap(SU * 2.35, SV * .3, 'this way to the cards', m * .045, "'Sofia Hand',cursive", '#f6ead2', 0, .8);
     var a0 = P(SU * 2.62, SV * .4), a1 = P(SU * 2.84, SV * .4), hs = m * .025;
     el('path', { d: 'M' + a0.x + ' ' + a0.y + ' L' + a1.x + ' ' + a1.y, stroke: '#f6ead2', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: '.8' });

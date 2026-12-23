@@ -39,3 +39,6 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
   html[data-page] main{overflow-x:clip}
   .anno.t1{display:none}
 }
+/* her handwritten red notes, one definition for every page */
+.anno{position:absolute;z-index:6;font:400 20px/1.05 var(--hand,'Sofia Hand',cursive);letter-spacing:-.02em;color:#c23a35;pointer-events:none;white-space:nowrap}
+.anno svg{position:absolute;overflow:visible;fill:none;stroke:#c23a35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sgFrameWob)}
