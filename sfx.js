@@ -9,6 +9,7 @@
   try { on = localStorage.getItem('sg_sound') !== 'off'; } catch (e) {}
   function file(name) { var g = groups[name]; return g ? g[Math.floor(Math.random() * g.length)] : name; }
   function play(name) {
+    if (name === 'done') { try { document.dispatchEvent(new CustomEvent('sg:win')); } catch (e) {} }
     if (!on || !unlocked) return;
     var f = file(name), a = cache[f];
     if (!a) { a = cache[f] = new Audio(base + 'sfx/' + f + '.mp3'); a.preload = 'auto'; }

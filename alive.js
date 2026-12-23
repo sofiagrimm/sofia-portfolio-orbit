@@ -47,6 +47,7 @@
     '@media print{.sg-cat,.sg-bub{display:none}}'
   ].join('\n');
   document.head.appendChild(css);
+  if (!document.querySelector('script[src="/delight.js"]')) { var dl = document.createElement('script'); dl.src = '/delight.js'; dl.defer = true; document.body.appendChild(dl); }
   if (!document.querySelector('script[src="/hand.js"]')) { var hd = document.createElement('script'); hd.src = '/hand.js'; hd.defer = true; document.body.appendChild(hd); }
   if (!document.querySelector('script[src="/stickers.js"]')) { var stk = document.createElement('script'); stk.src = '/stickers.js'; stk.defer = true; document.body.appendChild(stk); }
   // the mat around every page (grounds.css .sg-frame), with its own wobble filter for the inked edge

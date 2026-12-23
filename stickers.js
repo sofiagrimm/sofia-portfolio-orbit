@@ -95,7 +95,7 @@
     got.push(s.k); save(); fresh = s.k;
     if (window.sfx) window.sfx.play('place');
     var done = function () {
-      label(); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+      label(); try { document.dispatchEvent(new CustomEvent('sg:sticker', { detail: { all: got.length === STK.length } })); } catch (e) {} pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
       if (window.sfx) window.sfx.play('paperdown');
       say(got.length === STK.length ? 'that\u2019s all ' + STK.length + '! open the sticker book' : 'a sticker! ' + got.length + ' of ' + STK.length);
     };

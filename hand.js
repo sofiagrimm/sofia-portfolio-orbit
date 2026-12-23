@@ -103,7 +103,7 @@
     if (!st.over) el.style.isolation = 'isolate';
     el.style.setProperty('border-color', 'transparent', 'important');
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'hd');
-    st.svg = svg; el._hd = st;
+    st.svg = svg; el._hd = st; el.classList.add('hd-host');
     el.insertBefore(svg, el.firstChild);
     ro.observe(el); draw(el);
   }
