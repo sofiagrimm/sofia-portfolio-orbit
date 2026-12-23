@@ -51,3 +51,9 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
 .name:hover .lg-er{transform:rotate(14deg)}.name:hover .lg-eyes{animation:lgBlink .5s}.name:hover .lg-spk{transform:rotate(90deg) scale(1.3)}
 @keyframes lgBlink{40%,60%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.name:hover .lg-eyes{animation:none}}
+/* her pencil and the cat's paw as cursors */
+@media (pointer:fine){
+  html{cursor:url(/img/cur/pencil.png) 3 29,auto;cursor:-webkit-image-set(url(/img/cur/pencil.png) 1x,url(/img/cur/pencil@2x.png) 2x) 3 29,auto;cursor:image-set(url(/img/cur/pencil.png) 1x,url(/img/cur/pencil@2x.png) 2x) 3 29,auto}
+  a,button,[role="button"],summary,label,select,.leaf,.tk,.die,[data-pop],.sg-cat,.drawer,input[type="range"]{cursor:url(/img/cur/paw.png) 16 4,pointer;cursor:-webkit-image-set(url(/img/cur/paw.png) 1x,url(/img/cur/paw@2x.png) 2x) 16 4,pointer;cursor:image-set(url(/img/cur/paw.png) 1x,url(/img/cur/paw@2x.png) 2x) 16 4,pointer}
+  input[type="text"],input:not([type]),textarea,[contenteditable]{cursor:text}
+}
