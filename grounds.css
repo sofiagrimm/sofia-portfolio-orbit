@@ -42,3 +42,13 @@ html[data-page="projects"] .sfx-song{color:rgba(246,234,210,.85)!important}
 /* her handwritten red notes, one definition for every page */
 .anno{position:absolute;z-index:6;font:400 20px/1.05 var(--hand,'Sofia Hand',cursive);letter-spacing:-.02em;color:#c23a35;pointer-events:none;white-space:nowrap}
 .anno svg{position:absolute;overflow:visible;fill:none;stroke:#c23a35;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sgFrameWob)}
+
+/* the logo: the O of SOFIA is the cat */
+.name .lg-w{display:inline-flex;align-items:baseline}
+.lg-o{width:.86em;height:.86em;margin:0 .02em 0 .04em;align-self:center;transform:translateY(-.06em);overflow:visible}
+.lg-spk{width:.38em;height:.38em;vertical-align:.55em;margin-left:.02em;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.lg-er,.lg-el{transform-box:fill-box;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.lg-er{transform-origin:20% 90%}.lg-el{transform-origin:80% 90%}
+.lg-eyes{transform-box:fill-box;transform-origin:50% 50%}
+.name:hover .lg-er{transform:rotate(14deg)}.name:hover .lg-eyes{animation:lgBlink .5s}.name:hover .lg-spk{transform:rotate(90deg) scale(1.3)}
+@keyframes lgBlink{40%,60%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.name:hover .lg-eyes{animation:none}}
