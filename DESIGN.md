@@ -170,3 +170,11 @@ Measured before: 4-5 typefaces and 10-14 font sizes per page, many 1px apart; 9-
 ## Print grain and her hand (Dec 21 2026)
 - Every drawn object (home covers, cabinet, folder covers, globe, phone, lab glassware, stickers) runs through one riso grain filter (#sgGrain in alive.js): flat fills speckle so the paper shows through, dark ink lines are rebuilt on top so they stay solid. From the crayon-phone pin; flat vector fill was the giveaway.
 - Instructions are her handwriting with a drawn arrow pointing at the thing (Yagozasha pin), not boxed labels. Contact first: "drag a hole round to the stop" to the dial, "or lift me" to the handset.
+
+## Dec 22: hand, dopamine, world
+- hand.js redraws every dark-bordered box as a pen drawing (wobble, overshoot, second pass). Don't hand-draw new cards in CSS; give them a 2-2.5px #1d1b1a border and hand.js does the rest.
+- delight.js: clicks squirt riso doodles in the page's lead colour (LEAD map), stickers around each h1.ttl, washi patterns on .tape. Pencil and paw cursors in grounds.css.
+- Script (Pinyon) only in page titles. Everything else Garamond italic.
+- Logo: the O of SOFIA is the cat (lg-o in grounds.css), favicon matches.
+- The world is a 2D board game (world2.js); the 3D world.js is retired.
+- Lab ends with the "In print" flipbook of publications. Add new pieces to the pubs list in lab/index.html.

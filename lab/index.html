@@ -120,6 +120,7 @@
 .book{position:relative;width:min(100%,900px);aspect-ratio:3/2;margin:0 auto;perspective:2200px;container-type:inline-size;outline:none}
 .book:focus-visible{outline:2px dashed var(--plum);outline-offset:10px}
 .spine{position:absolute;left:50%;top:1%;bottom:1%;width:3px;margin-left:-1.5px;background:#1d1b1a;opacity:.25;z-index:0}
+.book{transition:translate .9s cubic-bezier(.45,.05,.2,1)}.book.closed{translate:-25% 0}.book.ended{translate:25% 0}
 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.2,1);z-index:var(--z);cursor:pointer}
 .leaf.turned{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -130,6 +131,7 @@
 .pg.left .art svg{display:block;width:100%;height:auto}
 .pg.cover{background:#6e1a24;color:#f6ead2;display:grid;place-items:center;text-align:center}
 .cv-in{width:80%}
+.pg.cover::after{content:"";position:absolute;right:16%;bottom:-5%;width:5%;height:16%;background:#ef5f93;border:2px solid #1d1b1a;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .cv-in .cov{width:62%;display:block;margin:0 auto 1cqw}
 .cv-t{font:400 7.4cqw/1 var(--serif);letter-spacing:.04em;text-transform:uppercase}
 .cv-s{font:italic 400 2.6cqw/1.2 var(--serif);margin-top:1.4cqw;opacity:.9}
@@ -280,7 +282,7 @@
 prev=document.getElementById('bkPrev'),next=document.getElementById('bkNext'),lab=document.getElementById('bkAt');
 function upd(){L.forEach(function(l,i){var t=i<at;l.classList.toggle('turned',t);l.style.zIndex=t?(i+1):(N-i);
  l.querySelectorAll('a').forEach(function(a){var vis=(t&&a.closest('.b'))||(!t&&a.closest('.f'));a.tabIndex=(vis&&(i==at||i==at-1))?0:-1;});});
- prev.disabled=at==0;next.disabled=at==N-1;lab.textContent=at==0?'cover':(at+' of '+(N-1));}
+ prev.disabled=at==0;next.disabled=at==N-1;bk.classList.toggle('closed',at==0);lab.textContent=at==0?'cover':(at+' of '+(N-1));}
 function go(d){var n=Math.max(0,Math.min(N-1,at+d));if(n==at)return;at=n;upd();try{window.sfx&&sfx.play('paper')}catch(e){}}
 L.forEach(function(l,i){l.addEventListener('click',function(e){if(e.target.closest('a'))return;go(l.classList.contains('turned')?-1:1);});});
 prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
