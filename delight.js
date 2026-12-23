@@ -82,9 +82,10 @@
     '.ttl-stk svg{display:block;width:100%;height:100%;overflow:visible;filter:url(#sgGrain) drop-shadow(0 3px 2px rgba(110,26,36,.25))}' +
     '.ttl-stk:hover{transform:rotate(calc(var(--r) + 18deg)) scale(1.18)}' +
     '.tape.washi{border-color:transparent;opacity:.93;box-shadow:0 2px 3px rgba(60,20,30,.15)}' +
-    '@media (max-width:640px){.ttl-stk.s2{display:none}}';
+    '@media (max-width:640px){.ttl-stk.s2,.ttl-stk.s3{display:none}.ttl-stk.s1{transform:rotate(var(--r)) scale(.7)}}';
   document.head.appendChild(st2);
   function sticker(h1, k, c, x, y, size, rot, cls) {
+    var hw = h1.clientWidth; x = Math.max(-4, Math.min(x, hw - size * .7));
     var w = document.createElement('span'); w.className = 'ttl-stk ' + cls; w.setAttribute('aria-hidden', 'true'); w.setAttribute('data-pop', '');
     w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size + 'px;--r:' + rot + 'deg';
     w.appendChild(doodle(k, c)); h1.appendChild(w);
