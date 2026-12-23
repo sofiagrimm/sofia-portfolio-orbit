@@ -54,6 +54,18 @@
   .anno{display:none}
 }
 @media (prefers-reduced-motion:reduce){.tk{transition:none}}
+
+/* every trip as a passport stamp, always visible under the globe */
+.log{margin-top:70px}
+.log-h{font:400 clamp(28px,3vw,40px)/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
+.stps{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 26px}
+.stp{position:relative;padding:18px 18px 16px;border:2.5px dashed var(--c);color:var(--c);background:#fffaf2;transform:rotate(var(--r));text-align:center;border-radius:14px}
+.stp::before{content:"";position:absolute;inset:5px;border:1.5px solid var(--c);border-radius:10px;opacity:.55;pointer-events:none}
+.st-code{display:flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1 var(--label);letter-spacing:.12em}
+.st-code svg{width:24px;height:20px}
+.stp h3{font:400 24px/1.1 var(--serif);color:#1d1b1a;margin-top:8px}
+.st-n{font:italic 400 16px/1.35 var(--serif);color:#3a2f2f;margin-top:6px}
+.st-y{font:400 17px/1 var(--hand);margin-top:8px}
 </style>
 <link rel="stylesheet" href="/grounds.css">
 <script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var v=JSON.parse(sessionStorage.getItem("sg_vt"));if(v){var s=document.documentElement.style;s.setProperty("--vtx",v[0]+"%");s.setProperty("--vty",v[1]+"%")}}catch(_){}})</script>
@@ -84,6 +96,7 @@
   <ul class="ring" id="tickets" aria-label="Tickets: pick one to fly it"></ul>
   <span class="anno t1" id="pick" aria-hidden="true">pick a ticket,<br>watch it fly<svg viewBox="0 0 70 50"><path d="M4 30 C 24 40, 48 36, 62 12 M50 12 L63 9 L62 24"/></svg></span>
 </div>
+<section class="log" aria-labelledby="log-h"><h2 id="log-h" class="log-h">the passport</h2><ul class="stps"><li class="stp" style="--c:#ef5f93;--r:-4deg"><p class="st-code">HKG<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 L22 7 L18 11 L22 15 L2 13 Z M8 12 L6 17 M12 11 L10 5"/></g></svg>ORD</p><h3>Hong Kong to Chicago</h3><p class="st-n">the big move. new school, new winters.</p></li><li class="stp" style="--c:#3d63c9;--r:3deg"><p class="st-code">CHI<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14 H21 V10 L17 6 H8 L5 10 H3 Z M6 15 a2 2 0 1 0 .1 0 M17 15 a2 2 0 1 0 .1 0"/></g></svg>BAT</p><h3>Fermilab</h3><p class="st-n">training CNNs on Einstein rings</p><p class=st-y>2023</p></li><li class="stp" style="--c:#e5493a;--r:-2deg"><p class="st-code">ORD<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 L22 7 L18 11 L22 15 L2 13 Z M8 12 L6 17 M12 11 L10 5"/></g></svg>LHR</p><h3>Cambridge</h3><p class="st-n">CCIR, a transit model in Julia</p><p class=st-y>2023</p></li><li class="stp" style="--c:#57b98a;--r:5deg"><p class="st-code">ORD<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 L22 7 L18 11 L22 15 L2 13 Z M8 12 L6 17 M12 11 L10 5"/></g></svg>SVQ</p><h3>Sevilla</h3><p class="st-n">shadowing at Clínica Santa Isabel, all in Spanish</p></li><li class="stp" style="--c:#a98be0;--r:-3deg"><p class="st-code">CHI<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14 H21 V10 L17 6 H8 L5 10 H3 Z M6 15 a2 2 0 1 0 .1 0 M17 15 a2 2 0 1 0 .1 0"/></g></svg>LAN</p><h3>East Lansing</h3><p class="st-n">the Sun Lab, top-down proteomics</p></li><li class="stp" style="--c:#c79a1e;--r:2deg"><p class="st-code">ORD<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 L22 7 L18 11 L22 15 L2 13 Z M8 12 L6 17 M12 11 L10 5"/></g></svg>SFO</p><h3>Palo Alto</h3><p class="st-n">Stan-X, a fly line of my own</p></li><li class="stp" style="--c:#ef5f93;--r:-5deg"><p class="st-code">ORD<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 L22 7 L18 11 L22 15 L2 13 Z M8 12 L6 17 M12 11 L10 5"/></g></svg>HVN</p><h3>New Haven</h3><p class="st-n">Yale, class of 2029. Saybrook.</p><p class=st-y>2025</p></li><li class="stp" style="--c:#3d63c9;--r:4deg"><p class="st-code">HVN<svg viewBox="0 0 24 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14 H21 V10 L17 6 H8 L5 10 H3 Z M6 15 a2 2 0 1 0 .1 0 M17 15 a2 2 0 1 0 .1 0"/></g></svg>LEB</p><h3>Hanover</h3><p class="st-n">HackDartmouth, NeuroPrint</p><p class=st-y>2026</p></li></ul></section>
 </main>
 <footer class="foot">
   <a href="mailto:sofia.grimm@yale.edu">sofia.grimm@yale.edu</a>
