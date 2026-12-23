@@ -17,9 +17,10 @@
 <style>
 /* traveller, after her original lab globe: a big half globe rising out of the bottom of the sheet,
    soft cartoon land with no borders, tickets in a ring around it, and a plane that flies the route you pick */
-.trip{position:relative;height:calc(100vh - 150px);min-height:620px;max-height:860px}
+.trip{position:relative;height:calc(100vh - 102px - var(--matb,34px));min-height:560px}
+.trip+*{margin-top:70px}
 .trip .ttl{position:relative;z-index:4;pointer-events:none}
-.orbit{position:absolute;inset:0;overflow:hidden;border-radius:0 0 4px 4px}
+.orbit{position:absolute;inset:0 0 -60px 0;overflow:hidden}
 #globe{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #globe:active{cursor:grabbing}
 #globe .sea{filter:url(#sgGrain)}

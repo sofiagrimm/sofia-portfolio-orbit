@@ -94,7 +94,7 @@
     if (!wide) { items.forEach((li) => { li.style.left = li.style.top = ''; li.style.removeProperty('--r'); }); return; }
     const off = orbit.offsetTop, Rt = R + 112, halfW = 104, halfH = 34;
     const sinR = Math.min(0.99, (W - cx - halfW - 6) / Rt), sinL = Math.min(0.99, (cx - halfW - 6) / Rt);
-    const cosB = Math.max(0.05, (cy - (H - halfH - 96)) / Rt);
+    const cosB = Math.max(0.05, (cy - (H - halfH - 140)) / Rt);
     const right = Math.min(Math.asin(sinR), Math.acos(cosB)), left = -Math.min(Math.asin(sinL), Math.acos(cosB));
     items.forEach((li, i) => {
       const t = left + (right - left) * (i / Math.max(1, items.length - 1)), rr = Rt + (i % 2 ? 46 : 0);
